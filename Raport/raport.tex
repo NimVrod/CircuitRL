@@ -1,0 +1,305 @@
+\documentclass[12pt]{article}
+\input{article_style.tex}
+
+\title{Raport projektowy\\Uczenie się ze wzmocnieniem}
+\author{Hubert Dec}
+\date{2026/2027}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Informacje podstawowe}
+
+\begin{center}
+\begin{tabular}{p{0.34\textwidth}p{0.56\textwidth}}
+\toprule
+Element & Informacja \\
+\midrule
+Imię i nazwisko & Hubert Dec \\
+Numer albumu & 179474 \\
+Kierunek/specjalność & Informatyka/AI \\
+Tytuł projektu & CircuitRL: agent projektujący układy logiczne bramka po bramce \\
+Link do repozytorium & \url{https://github.com/NimVrod/CircuitRL} \\
+Data oddania & Do uzupełnienia \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Temat i cel projektu}
+
+\subsection{Opis problemu}
+
+Projekt dotyczy automatycznego projektowania kombinacyjnych układów logicznych. Dana jest
+\emph{tablica prawdy} z jedną kolumną dla każdego wyjścia (np.\ sumator pełny: wejścia $a,b,c$,
+wyjścia suma i przeniesienie), a zadaniem jest zbudowanie realizującego ją układu z jak najmniejszej
+liczby bramek. Układ powstaje krok po kroku: w każdym kroku dodawana jest jedna bramka, której
+wejścia podłącza się do już istniejących sygnałów. Agent ma do dyspozycji bramki AND, OR, XOR, NAND,
+NOR, XNOR i NOT, a gotowy układ można wyeksportować do formatu
+\href{https://github.com/NimVrod/LogicGateSim}{LogicGateSim}.
+
+\subsection{Cel agenta}
+
+Agent ma zbudować układ, którego wyjścia zgadzają się z tablicą prawdy celu we wszystkich wierszach,
+używając jak najmniej bramek. Uczy się na losowanych tablicach prawdy, a oceniany jest na takich,
+których nie widział. Jakość układu oceniam po tym, w ilu wierszach tablicy prawdy jego wyjścia
+zgadzają się z celem (pełna zgodność oznacza rozwiązanie), oraz po liczbie użytych bramek
+w porównaniu z agentami bazowymi.
+
+\subsection{Uzasadnienie zastosowania uczenia się ze wzmocnieniem}
+
+\begin{itemize}
+    \item \textbf{Decyzje sekwencyjne}: układ powstaje bramka po bramce, każda bramka to jedna decyzja.
+    \item \textbf{Wpływ na przyszłość}: każda bramka tworzy nowy sygnał, z którego mogą korzystać
+          wszystkie kolejne, i zużywa część budżetu; bramki nie można usunąć.
+    \item \textbf{Wynik długoterminowy}: premia pojawia się dopiero po zbudowaniu ostatniego wyjścia,
+          a bramka niepodobna do celu (np.\ XOR wejść w sumatorze) bywa niezbędnym krokiem
+          pośrednim, więc wybór najbardziej podobnego sygnału nie wystarcza.
+    \item \textbf{Agent uczący się}: przeszukiwanie bez wiedzy o problemie gubi się w wykładniczej
+          przestrzeni układów; agent może nauczyć się ogólnych reguł (które bramki przybliżają do
+          celu) i przenieść je na nowe funkcje.
+\end{itemize}
+Nie jest to jednorazowa optymalizacja: agent nie szuka jednego układu dla jednej tablicy, lecz uczy
+się polityki, która po uczeniu projektuje układy dla nowych celów bez dalszego uczenia. Nie jest to
+też klasyfikacja, bo dla stanu nie ma jednej poprawnej etykiety, a o jakości decyzji przesądza cała
+sekwencja.
+
+Proponowane algorytmy: A2C, PPO, AHC i Q-learning.
+
+\section{Formalizacja problemu RL/MDP}
+
+\subsection{Agent i środowisko}
+
+Agentem jest projektant wybierający kolejną bramkę. Środowisko zawiera zadanie (tablice prawdy
+celu, liczbę wejść, budżet bramek i dozwolone typy bramek) oraz zbudowany dotąd układ. Każdy sygnał
+jest opisany swoją tablicą prawdy, więc wynik nowej bramki można policzyć od razu dla wszystkich
+wierszy.
+
+Jeden krok: środowisko udostępnia listę dozwolonych akcji, agent wybiera jedną, środowisko dodaje
+bramkę, oblicza nowy sygnał i zwraca nagrodę oraz informację, czy epizod się skończył. Epizod zaczyna
+się od samych sygnałów wejściowych. Środowisko jest deterministyczne; losowy jest tylko cel
+wybierany na początku epizodu.
+
+\subsection{Stan lub obserwacja}
+
+Stanem jest układ zbudowany do tej pory, opisany zbiorem tablic prawdy wszystkich jego sygnałów
+(wejść i wyjść dodanych bramek). Dwie kolejności dodawania bramek, które dają te same sygnały,
+prowadzą do tego samego stanu. Cel jest stały w całym epizodzie.
+
+To, co agent dostaje jako obserwację, zależy od algorytmu:
+\begin{itemize}
+    \item \textbf{AHC i Q-learning (tablicowe)} uczą się jednego, stałego celu, więc obserwacją
+          jest sam stan: zbiór tablic prawdy zbudowanych bramek jest kluczem w ich tablicach.
+    \item \textbf{A2C i PPO} mają działać także dla celów, których nie widziały, więc zamiast
+          samych tablic prawdy dostają cechy opisujące, jak każda możliwa akcja ma się do celu
+          (np.\ jak bardzo nowy sygnał przypomina brakujące wyjście) oraz ile budżetu zostało.
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{p{0.30\textwidth}p{0.60\textwidth}}
+\toprule
+Składowa stanu/obserwacji & Znaczenie \\
+\midrule
+Zbudowane sygnały & tablice prawdy wejść i dodanych bramek (stan; klucz tablic w AHC i Q-learningu) \\
+Brakujące wyjścia & wyjścia celu, których jeszcze nie ma w układzie \\
+Wykorzystanie budżetu & liczba użytych bramek względem limitu \\
+Cechy akcji (A2C, PPO) & typ bramki, podobieństwo nowego sygnału do brakującego wyjścia, czy z niego jedną bramką da się zbudować wyjście \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Akcje}
+
+Akcja to typ bramki i jeden lub dwa istniejące sygnały jako jej wejścia.
+
+\begin{center}
+\begin{tabular}{p{0.30\textwidth}p{0.60\textwidth}}
+\toprule
+Akcja & Opis \\
+\midrule
+$g(i,j)$ & bramka $g\in\{$AND, OR, XOR, NAND, NOR, XNOR$\}$ na sygnałach $i$ i $j$ \\
+NOT$(i)$ & negacja sygnału $i$ \\
+niedozwolone & bramka dająca stałą albo sygnał, który już istnieje (maskowane) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Bramki dające ten sam nowy sygnał traktuję jako jedną akcję. Liczba akcji rośnie w trakcie epizodu
+(dla czterech wejść od 40 do kilkuset), więc polityka ocenia każdą akcję osobno tą samą siecią.
+
+\subsection{Funkcja nagrody}
+
+\begin{equation}
+    r_t = -c_g \;+\; b\cdot[\text{zbudowano wszystkie wyjścia}] \;+\; F(S_t,S_{t+1}),
+    \qquad c_g=0{,}05,\; b=1,
+\end{equation}
+gdzie $F(S,S')=\phi(S')-\phi(S)$ (z $\phi=0$ w stanie końcowym) to kształtowanie nagrody wg Ng,
+Harady i Russella~\cite{ng1999}, a potencjał $\phi(S)$ to średnie najlepsze dopasowanie bitowe
+istniejącego sygnału do wyjść celu.
+\begin{itemize}
+    \item \textbf{Nagroda dodatnia}: $+1$ za rozwiązanie; w trakcie epizodu $F>0$, gdy nowy sygnał
+          lepiej pasuje do celu.
+    \item \textbf{Kara za krok}: $0{,}05$ za każdą bramkę, więc mniejszy układ daje większy zwrot.
+          Koszt jest mały, aby nawet duży poprawny układ miał zwrot dodatni.
+    \item \textbf{Ograniczenia}: twarde to budżet bramek i maska akcji, miękkie to koszt bramki.
+    \item \textbf{Ryzyka}: kształtowanie w tej postaci nie zmienia optymalnego układu; postać bez
+          $\phi=0$ na końcu nagradzałaby kończenie ,,blisko'' celu. Koszt $0{,}05$ słabo odróżnia
+          układy różniące się o jedną bramkę.
+\end{itemize}
+Metody porównuję na zwrocie bez kształtowania: $G=b\cdot[\text{rozwiązane}]-c_g\cdot(\text{liczba bramek})$.
+
+\subsection{Warunki zakończenia epizodu}
+
+Sukces: zbudowano wszystkie wyjścia celu. Porażka: wyczerpano budżet bramek. Budżet gwarantuje
+skończony epizod (najwyżej kilkanaście kroków), więc nie jest potrzebny osobny limit kroków
+ani dyskonto ($\gamma=1$).
+
+\subsection{Założenia i ograniczenia środowiska}
+
+Zadania mają 2--4 wejścia (5--6 tylko w testach uogólniania) i jedno lub kilka wyjść (w uczeniu
+1--2). Dostępne jest siedem typów bramek o najwyżej dwóch wejściach i jednakowym koszcie; wariantem
+środowiska jest zestaw ograniczony, np.\ same bramki NAND. Budżet bramek jest parametrem zadania,
+który ustawia się przy tworzeniu środowiska; jego wyczerpanie kończy epizod. Domyślnie wynosi
+8 bramek dla trzech wejść i 12 dla czterech, a wpływ wielkości budżetu na skuteczność agenta i rozmiar
+budowanych układów będzie osobnym eksperymentem.
+
+Środowisko obejmuje tylko układy kombinacyjne, a bramki raz dodanej nie można usunąć. Cele
+o większej liczbie wejść można sprowadzić do mniejszych przez dekompozycję Shannona: funkcję dzieli
+się względem jednego wejścia na dwie funkcje o jedno wejście mniej, buduje układ dla nich, a potem
+składa wynik dwiema--trzema bramkami.
+
+Po pierwszych testach mogą wymagać korekty koszt bramki i postać kształtowania nagrody.
+
+\section{Implementacja}
+
+\subsection{Struktura repozytorium}
+
+Należy krótko opisać strukturę repozytorium i najważniejsze pliki projektu.
+
+\begin{verbatim}
+repozytorium/
+|-- src/
+|-- experiments/
+|-- report/
+|-- results/
+`-- README.md
+\end{verbatim}
+
+\subsection{Środowisko}
+
+Należy opisać sposób implementacji środowiska, w szczególności funkcje inicjalizacji epizodu oraz wykonania kroku środowiska.
+
+\subsection{Agent bazowy}
+
+Należy opisać agenta losowego, heurystycznego albo inny baseline wykorzystany do porównania z agentem uczącym się.
+
+\subsection{Agent uczący się}
+
+Należy opisać zastosowany algorytm RL lub DRL, jego parametry oraz sposób implementacji. W przypadku Q-tab należy opisać reprezentację tablicy wartości. W przypadku DRL należy opisać wejścia modelu, wyjścia modelu, architekturę oraz sposób uczenia.
+
+\section{Plan eksperymentów}
+
+Należy opisać eksperymenty zaplanowane w celu oceny działania agenta.
+
+\begin{center}
+\begin{tabular}{p{0.24\textwidth}p{0.30\textwidth}p{0.30\textwidth}}
+\toprule
+Eksperyment & Co jest zmieniane? & Co jest mierzone? \\
+\midrule
+E1 & Do uzupełnienia & Do uzupełnienia \\
+E2 & Do uzupełnienia & Do uzupełnienia \\
+E3 & Do uzupełnienia & Do uzupełnienia \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+W tej sekcji należy wskazać:
+\begin{itemize}
+    \item liczbę epizodów uczenia,
+    \item liczbę powtórzeń eksperymentu albo uzasadnienie braku powtórzeń,
+    \item parametry uczenia,
+    \item metryki oceny,
+    \item warianty środowiska, map lub funkcji nagrody,
+    \item sposób porównania z agentem bazowym.
+\end{itemize}
+
+\section{Wyniki}
+
+W tej sekcji należy przedstawić wyniki eksperymentów. Wyniki powinny być pokazane w postaci tabel, wykresów lub czytelnych zestawień.
+
+\begin{center}
+\begin{tabular}{p{0.28\textwidth}p{0.20\textwidth}p{0.20\textwidth}p{0.20\textwidth}}
+\toprule
+Wariant & Średni zwrot & Skuteczność & Długość epizodu \\
+\midrule
+Agent bazowy & Do uzupełnienia & Do uzupełnienia & Do uzupełnienia \\
+Agent RL/DRL & Do uzupełnienia & Do uzupełnienia & Do uzupełnienia \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[h]
+    \centering
+    \fbox{\parbox{0.82\textwidth}{\centering Miejsce na wykres procesu uczenia}}
+    \caption{Przykładowy wykres procesu uczenia agenta.}
+\end{figure}
+
+\section{Analiza i wnioski}
+
+Należy zinterpretować wyniki. W tej części należy odpowiedzieć m.in. na pytania:
+\begin{itemize}
+    \item Czy agent uczący się działa lepiej niż agent bazowy?
+    \item Jak zmieniało się zachowanie agenta w trakcie uczenia?
+    \item Które elementy środowiska były najtrudniejsze?
+    \item Czy funkcja nagrody prowadziła do oczekiwanego zachowania?
+    \item Czy wystąpiły przypadki niepożądanego zachowania agenta?
+    \item Jakie są najważniejsze ograniczenia rozwiązania?
+\end{itemize}
+
+\section{Instrukcja uruchomienia}
+
+Należy opisać sposób uruchomienia projektu od czystego repozytorium. Przykładowo:
+
+\begin{verbatim}
+git clone https://github.com/...
+cd nazwa-repozytorium
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python src/main.py
+\end{verbatim}
+
+Należy również wskazać, jak odtworzyć eksperymenty oraz gdzie zapisywane są wyniki.
+
+\section{Wsparcie AI}
+
+W tej sekcji należy obowiązkowo opisać wykorzystanie narzędzi sztucznej inteligencji. Jeżeli student nie korzystał z takich narzędzi, należy wpisać jednoznaczną informację, że nie korzystano ze wsparcia AI.
+
+\begin{center}
+\begin{tabular}{p{0.13\textwidth}p{0.19\textwidth}p{0.21\textwidth}p{0.27\textwidth}}
+\toprule
+Data & Narzędzie/model & Cel użycia & Transkrypt / link / zakres \\
+\midrule
+Do uzupełnienia & Do uzupełnienia & Do uzupełnienia & Do uzupełnienia \\
+Do uzupełnienia & Do uzupełnienia & Do uzupełnienia & Do uzupełnienia \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Należy zapisać transkrypty rozmów z modelami AI wraz z datą oraz nazwą modelu. Jeżeli rozmowa odbywała się poza narzędziami programistycznymi, należy dodatkowo udostępnić całą rozmowę poprzez link, o ile użyte narzędzie umożliwia takie udostępnienie.
+
+Student powinien także wyjaśnić, które elementy wygenerowane lub zasugerowane przez AI zostały samodzielnie sprawdzone, zmodyfikowane albo odrzucone.
+
+\section{Literatura}
+
+W tej sekcji należy wskazać wykorzystane źródła: książki, artykuły naukowe, dokumentację bibliotek, materiały wykładowe oraz inne źródła użyte podczas pracy nad projektem.
+
+\begin{thebibliography}{9}
+\bibitem{sutton_barto}
+R. S. Sutton, A. G. Barto, \textit{Reinforcement Learning: An Introduction}, 2nd ed., MIT Press, 2018.
+\bibitem{ng1999}
+A. Y. Ng, D. Harada, S. Russell, ,,Policy invariance under reward transformations: theory and application to reward shaping'', \textit{ICML}, 1999.
+\end{thebibliography}
+
+\end{document}
