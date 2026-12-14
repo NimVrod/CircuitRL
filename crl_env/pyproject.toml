@@ -1,0 +1,25 @@
+[project]
+name = "crl-env"
+version = "0.1.0"
+description = "CircuitRL environment (Rust + pyo3)"
+readme = "README.md"
+authors = [
+    { name = "NimVrod", email = "hdec0759@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = []
+
+[dependency-groups]
+dev = ["maturin>=1.9"]
+
+[tool.maturin]
+module-name = "crl_env._core"
+python-packages = ["crl_env"]
+python-source = "src"
+
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { file = "src/**/*.rs" }, { file = "Cargo.toml" }, { file = "Cargo.lock" }]
+
+[build-system]
+requires = ["maturin>=1.0,<2.0"]
+build-backend = "maturin"
