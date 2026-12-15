@@ -56,6 +56,8 @@ def play(env: CircuitEnv) -> None:
         return acc
 
     for target in env.targets:
+        if target in (0, mask):  # constants can't be built (the env rejects them): skip
+            continue
         products: list[int] = []
         for values, care in cover({r for r in range(1 << n) if target >> r & 1}, n):
             literals: list[int] = []
