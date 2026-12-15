@@ -178,8 +178,9 @@ Po pierwszych testach mogą wymagać korekty koszt bramki i postać kształtowan
 
 \subsection{Struktura repozytorium}
 
-Repozytorium zawiera na razie środowisko (\texttt{crl\_env}) i ten raport. Kod agentów
-i eksperymentów zostanie dodany w kolejnych etapach.
+Repozytorium zawiera środowisko (\texttt{crl\_env}), pakiet agentów (\texttt{agent}) i ten
+raport. Agenci uczący się i skrypty eksperymentów zostaną dodane w kolejnych etapach jako kolejne
+podpakiety \texttt{agent}.
 
 \begin{verbatim}
 CircuitRL/
@@ -193,6 +194,14 @@ CircuitRL/
 |   |-- Cargo.toml         zależności Rust (pyo3, rustc-hash)
 |   |-- pyproject.toml     pakiet Pythona, budowanie przez maturin
 |   `-- README.md          budowanie i uruchomienie
+|-- agent/                 agenci (Python, uv)
+|   |-- src/agent/
+|   |   |-- __main__.py    uruchamianie agentów na zadaniu
+|   |   `-- baseline/      agenci bazowi
+|   |       |-- random_agent.py
+|   |       `-- karnaugh.py
+|   |-- pyproject.toml     zależność od crl_env (ścieżka ../crl_env)
+|   `-- README.md
 |-- Raport/                ten raport (LaTeX) i raport.pdf
 `-- README.md
 \end{verbatim}
@@ -262,24 +271,96 @@ Metoda & Działanie \\
 \end{tabular}
 \end{center}
 
-\subsection{Agent bazowy}
+\subsection{Agenci bazowi}
 
-Najprostszym agentem bazowym jest agent losowy: w każdym kroku wybiera z jednakowym
-prawdopodobieństwem jedną z dozwolonych akcji (listing~\ref{lst:losowy}). Nie korzysta z żadnej
-wiedzy o celu, więc pokazuje, jak często układ powstaje przypadkiem w ramach budżetu bramek.
+Agenci są w pakiecie \texttt{agent} (katalog \texttt{agent}), który zależy od \texttt{crl\_env}
+przez ścieżkę \texttt{../crl\_env}, więc \texttt{uv} sam buduje moduł w Rust i przebudowuje go
+po zmianach. Każdy agent to funkcja \texttt{play(env, ...)}, która rozgrywa jeden epizod na
+środowisku po \texttt{reset()}. Moduł \texttt{agent/\_\_main\_\_.py} rejestruje agentów
+w słowniku \texttt{AGENTS}, uruchamia wybranych na zadanym celu przez zadaną liczbę epizodów
+i wypisuje skuteczność, średni zwrot $G$ (bez kształtowania), liczbę bramek w rozwiązanych
+epizodach i najmniejszy znaleziony układ.
 
-\begin{lstlisting}[float=htbp,label={lst:losowy},caption={Agent losowy.}]
-from crl_env import CircuitEnv
+Zaimplementowano dwóch agentów bazowych, którzy niczego się nie uczą. Wyznaczają one dolną
+i ,,klasyczną'' granicę, z którą porównywany będzie agent uczący się.
+
+\subsubsection{Agent losowy}
+
+Agent losowy w każdym kroku wybiera z jednakowym prawdopodobieństwem jedną z dozwolonych akcji
+(listing~\ref{lst:losowy}). Nie korzysta z żadnej wiedzy o celu, więc pokazuje, jak często układ
+powstaje przypadkiem w ramach budżetu bramek. Epizod kończy się także wtedy, gdy nie ma już żadnej
+dozwolonej akcji (wszystkie możliwe sygnały istnieją), choć budżet nie jest wyczerpany.
+
+\begin{lstlisting}[float=htbp,label={lst:losowy},caption={Agent losowy (\texttt{baseline/random\_agent.py}).}]
 import random
+from crl_env import CircuitEnv
 
-env = CircuitEnv(n_in=2, targets=[0b0110], max_gates=6)   # cel: XOR
-env.reset()
-while not env.done:
-    n = env.num_legal()
-    if n == 0:         # brak nowych sygnałów, budżet niewyczerpany
-        break
-    reward, done, solved = env.step_index(random.randrange(n))
+def play(env: CircuitEnv, rng: random.Random) -> None:
+    """Plays one episode from a reset env."""
+    while not env.done and (n := env.num_legal()) > 0:
+        env.step_index(rng.randrange(n))
 \end{lstlisting}
+
+\subsubsection{Agent Karnaugha (Quine--McCluskey)}
+
+Drugi agent buduje układ klasyczną metodą minimalizacji funkcji logicznych, czyli tak, jak robi się
+to ręcznie siatką Karnaugha. Ponieważ siatki są wygodne tylko dla kilku zmiennych, implementacja
+używa równoważnego algorytmu Quine'a--McCluskeya:
+\begin{enumerate}
+    \item \textbf{Implikanty proste.} Każdy wiersz, w którym wyjście ma wartość~1, jest
+          implikantem $(v, m)$: wiersz $r$ jest pokryty, gdy \texttt{r \& m == v}. Pary implikantów
+          o tej samej masce, różniące się jednym bitem, są scalane w implikant bez tego bitu;
+          implikanty, których nie da się scalić, są proste.
+    \item \textbf{Pokrycie.} Zachłannie wybierany jest implikant prosty pokrywający najwięcej
+          niepokrytych jeszcze wierszy, aż wszystkie jedynki funkcji są pokryte. Daje to postać
+          sumy iloczynów (SOP), niekoniecznie minimalną.
+    \item \textbf{Budowa układu.} Każdy iloczyn powstaje jako łańcuch bramek AND na literałach
+          (zanegowane wejścia przez bramkę NOT), a wyjście jako łańcuch bramek OR na iloczynach.
+          Sygnał, który już istnieje (np.\ ta sama negacja albo ten sam iloczyn w innym wyjściu),
+          jest używany ponownie zamiast dodawać nową bramkę.
+\end{enumerate}
+Agent jest deterministyczny i zawsze rozwiązuje zadanie, o ile zmieści się w budżecie bramek. Używa
+jednak tylko bramek AND, OR i NOT, a sumę iloczynów buduje dla każdego wyjścia osobno, więc nie
+wykorzystuje bramek XOR ani wspólnych podukładów innych niż identyczne sygnały. Dla funkcji
+parzystości liczba iloczynów rośnie wykładniczo z liczbą wejść.
+
+\subsubsection{Wstępne wyniki agentów bazowych}
+
+Tabela~\ref{tab:baseline} pokazuje wyniki obu agentów na kilku celach (1000 epizodów, ziarno 0,
+koszt bramki $c_g=0{,}05$, premia $b=1$). Kolumna ,,optimum'' podaje najmniejszą znaną liczbę bramek
+dla danego celu.
+
+\begin{table}[htbp]
+\centering
+\caption{Agenci bazowi: skuteczność, średni zwrot $G$ i liczba bramek w rozwiązanych epizodach
+(średnia / minimum).}
+\label{tab:baseline}
+\vspace{4pt}
+\small
+\begin{tabular}{p{0.27\textwidth}cp{0.10\textwidth}rrr}
+\toprule
+Cel & Budżet & Agent & Skuteczność & Średni $G$ & Bramki \\
+\midrule
+XOR, 2 wejścia (\texttt{0x6}), & 6 & losowy & 50,1\% & 0,274 & 3,10 / 1 \\
+optimum 1 & & Karnaugh & 100\% & 0,750 & 5 / 5 \\
+\midrule
+większość, 3 wejścia & 8 & losowy & 0,5\% & $-0{,}395$ & 7,40 / 6 \\
+(\texttt{0xE8}), optimum 4 & & Karnaugh & 100\% & 0,750 & 5 / 5 \\
+\midrule
+sumator pełny & 8 & losowy & 0,1\% & $-0{,}399$ & 8 / 8 \\
+(\texttt{0x96}, \texttt{0xE8}), & & Karnaugh & 0\% & $-0{,}400$ & --- \\
+optimum 5 & 20 & losowy & 0,3\% & $-0{,}997$ & 17,33 / 17 \\
+ & & Karnaugh & 100\% & 0,100 & 18 / 18 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Agent losowy rozwiązuje proste cele (XOR dwóch wejść w połowie epizodów, czasem jedną bramką), ale
+już dla trzech wejść prawie nigdy nie trafia w cel. Agent Karnaugha zawsze daje poprawny układ, lecz
+duży: XOR buduje z pięciu bramek zamiast jednej, a sumator pełny z~18 bramek zamiast pięciu, więc
+przy domyślnym budżecie 8 bramek nie mieści się w nim wcale. Agent uczący się powinien więc
+rozwiązywać zadania częściej niż agent losowy i mniejszymi układami niż agent Karnaugha, w szczególności
+nauczyć się korzystać z bramek XOR i wspólnych podukładów.
 
 \subsection{Agent uczący się}
 
@@ -346,18 +427,24 @@ Należy zinterpretować wyniki. W tej części należy odpowiedzieć m.in. na py
 
 \section{Instrukcja uruchomienia}
 
-Należy opisać sposób uruchomienia projektu od czystego repozytorium. Przykładowo:
+Wymagane są \href{https://docs.astral.sh/uv/}{uv} oraz kompilator Rust
+(\href{https://rustup.rs/}{rustup}). Polecenie \texttt{uv sync} buduje środowisko \texttt{crl\_env}
+i instaluje wszystkie zależności.
 
 \begin{verbatim}
-git clone https://github.com/...
-cd nazwa-repozytorium
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-python src/main.py
+git clone https://github.com/NimVrod/CircuitRL
+cd CircuitRL/agent
+uv sync
+uv run python -m agent random karnaugh               # XOR, 2 wejścia
+uv run python -m agent random karnaugh --n-in 3 \
+    --targets 0x96 0xE8 --max-gates 20               # sumator pełny
+uv run python -m agent --help
 \end{verbatim}
 
-Należy również wskazać, jak odtworzyć eksperymenty oraz gdzie zapisywane są wyniki.
+Opcje \texttt{--n-in}, \texttt{--targets} (tablice prawdy wyjść, np.\ \texttt{0x96}),
+\texttt{--max-gates}, \texttt{--episodes} i \texttt{--seed} ustawiają zadanie, liczbę epizodów
+i ziarno generatora. Wyniki z tabeli~\ref{tab:baseline} odtwarza się, uruchamiając powyższe
+polecenia z budżetem i celami z tabeli; wyniki są wypisywane na standardowe wyjście.
 
 \section{Wsparcie AI}
 
