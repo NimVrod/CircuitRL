@@ -1,0 +1,22 @@
+[project]
+name = "agent"
+version = "0.1.0"
+description = "Agents for the CircuitRL environment"
+requires-python = ">=3.13"
+dependencies = ["crl-env"]
+
+[tool.uv.sources]
+crl-env = { path = "../crl_env", editable = true }
+
+[build-system]
+requires = ["uv_build>=0.8,<0.12"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "basedpyright>=1.40.2",
+]
+
+[tool.basedpyright]
+include = ["src"]
+typeCheckingMode = "standard"
