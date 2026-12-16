@@ -1,10 +1,6 @@
 """Benchmarks A2C against the baselines and the exact optimum.
 
     uv run python -m agent.a2c.bench --out results/a2c_bench.json
-
-Per-task runs: each agent searches one task for a time budget and keeps the smallest solving netlist;
-it stops early once that netlist is optimal. Generalist runs: one net trains on random 3-input functions
-and is then played greedily on held-out and training functions without further training.
 """
 
 import argparse
@@ -112,7 +108,7 @@ def run_job(job: dict) -> dict:
 
 
 def run_generalist(job: dict) -> dict:
-    """Trains one net on random 3-input functions, then plays every function greedily."""
+    """Trains on random 3-input functions, then plays each function greedily."""
     torch.set_num_threads(1)
     n, max_gates = 3, SETTINGS[3][0]
     funcs = buildable(n)

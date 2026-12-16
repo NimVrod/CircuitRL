@@ -1,11 +1,4 @@
-"""Turns env states into padded tensors for the policy network.
-
-Every truth table becomes a +-1 vector with one entry per row. A state is three sets of such vectors
-(existing signals, missing targets, candidates = the signal each legal action would add) and the
-fraction of the gate budget used. Candidates may carry extra features relating them to the targets,
-and the critic gets two scalars: the distance from the missing targets to their closest signals and
-the share of targets still missing.
-"""
+"""Env states as padded tensors: truth tables become +-1 vectors, one entry per row."""
 
 from dataclasses import dataclass
 
@@ -19,28 +12,28 @@ N_CRITIC = 2
 
 @dataclass
 class Obs:
-    """Raw observation of a batch of envs: padded uint64 truth tables and bool masks."""
+    """Padded uint64 truth tables with masks."""
     sig: np.ndarray
     sig_mask: np.ndarray
-    tgt: np.ndarray        # missing targets
+    tgt: np.ndarray  # missing targets
     tgt_mask: np.ndarray
     cand: np.ndarray
     cand_mask: np.ndarray
-    used: np.ndarray       # fraction of the gate budget used, [B]
-    n_targets: np.ndarray  # [B]
+    used: np.ndarray  # share of the gate budget used
+    n_targets: np.ndarray
     rows: int
 
 
 @dataclass
 class Batch:
-    sig: torch.Tensor        # [B, S, rows]
-    sig_mask: torch.Tensor   # [B, S] bool
-    tgt: torch.Tensor        # [B, T, rows]
-    tgt_mask: torch.Tensor   # [B, T]
-    cand: torch.Tensor       # [B, K, rows + N_EXTRAS]
-    cand_mask: torch.Tensor  # [B, K]
-    t: torch.Tensor          # [B, 1]
-    critic: torch.Tensor     # [B, N_CRITIC]
+    sig: torch.Tensor  # [B, S, rows]
+    sig_mask: torch.Tensor
+    tgt: torch.Tensor  # [B, T, rows]
+    tgt_mask: torch.Tensor
+    cand: torch.Tensor  # [B, K, rows + N_EXTRAS]
+    cand_mask: torch.Tensor
+    t: torch.Tensor  # [B, 1]
+    critic: torch.Tensor  # [B, N_CRITIC]
 
 
 def pad(lists: list[list[int]]) -> tuple[np.ndarray, np.ndarray]:
@@ -75,19 +68,18 @@ def observe_vec(vec: VecEnv) -> Obs:
 
 
 def bits(tables: np.ndarray, rows: int) -> np.ndarray:
-    """[...] uint64 -> [..., rows] float32 of +-1."""
+    """uint64 tables -> +-1 floats, one per row."""
     shifted = tables[..., None] >> np.arange(rows, dtype=np.uint64)
     return (shifted & np.uint64(1)).astype(np.float32) * 2 - 1
 
 
 def distances(a: np.ndarray, b: np.ndarray, rows: int) -> np.ndarray:
-    """Hamming distance over rows between every a[:, i] and b[:, j]: [B, I, J]."""
+    """Share of rows where a[:, i] and b[:, j] differ: [B, I, J]."""
     return np.bitwise_count(a[:, :, None] ^ b[:, None, :]).astype(np.float32) / rows
 
 
 def extras(o: Obs) -> np.ndarray:
-    """Per candidate: distance to the nearest missing target and to its complement, and whether it
-    is a missing target. [B, K, 3]"""
+    """Per candidate: distance to the nearest missing target, to its complement, and is-target."""
     full = np.uint64((1 << o.rows) - 1)
     d = np.where(o.tgt_mask[:, None, :], distances(o.cand, o.tgt, o.rows), 1.0).min(-1)
     d_comp = np.where(o.tgt_mask[:, None, :], distances(o.cand, ~o.tgt & full, o.rows), 1.0).min(-1)
@@ -95,13 +87,13 @@ def extras(o: Obs) -> np.ndarray:
 
 
 def target_gap(o: Obs) -> np.ndarray:
-    """Mean over all targets of the distance to the closest signal (0 for a built target). [B]"""
+    """Mean distance from each target to its closest signal."""
     d = np.where(o.sig_mask[:, None, :], distances(o.tgt, o.sig, o.rows), np.inf).min(-1)  # [B, T]
     return np.where(o.tgt_mask, d, 0.0).sum(-1) / o.n_targets
 
 
 def potential(o: Obs) -> np.ndarray:
-    """Shaping potential phi = -target_gap. [B]"""
+    """Shaping potential."""
     return -target_gap(o)
 
 

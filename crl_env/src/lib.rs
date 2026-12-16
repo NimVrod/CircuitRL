@@ -36,7 +36,7 @@ impl PyEnv {
         self.inner.legal()
     }
 
-    /// Truth table each legal action would add, in the same order as legal() and step_index().
+    /// Truth table each legal action would add, in legal() order.
     fn legal_signals(&mut self) -> Vec<u64> {
         self.inner.legal_with_signals().iter().map(|&(_, signal)| signal).collect()
     }
@@ -113,8 +113,7 @@ impl PyEnv {
     }
 }
 
-/// Smallest netlist building every target (exact search), or None if it needs more than max_depth gates.
-/// Raises ValueError when the search exceeds max_nodes.
+/// Smallest netlist building every target, or None above max_depth.
 #[pyfunction]
 #[pyo3(signature = (n_in, targets, max_depth, max_nodes = 2_000_000_000))]
 fn min_netlist(n_in: usize, targets: Vec<u64>, max_depth: usize, max_nodes: u64) -> PyResult<Option<Vec<Action>>> {

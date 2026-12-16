@@ -1,4 +1,4 @@
-//! A batch of envs stepped and observed in one call, to keep Python overhead out of training loops.
+//! A batch of envs, stepped and observed in one call.
 
 use crate::env::{Action, Env};
 use pyo3::exceptions::{PyIndexError, PyValueError};
@@ -14,7 +14,7 @@ pub struct PyVecEnv {
     solve_bonus: f64,
 }
 
-/// Rows of u64 padded to the longest one, as little-endian bytes, with each row's length.
+/// Rows padded to equal length, as bytes, with their lengths.
 fn padded<'py>(py: Python<'py>, rows: impl Iterator<Item = Vec<u64>>) -> (Bound<'py, PyBytes>, Vec<u32>) {
     let rows: Vec<Vec<u64>> = rows.collect();
     let width = rows.iter().map(Vec::len).max().unwrap_or(0).max(1);
@@ -64,8 +64,7 @@ impl PyVecEnv {
         Ok(())
     }
 
-    /// step_index(actions[i]) on every env. Returns (rewards, done, solved, dead_end), where dead_end
-    /// marks an env that is not done but has no legal action left.
+    /// Steps every env; returns (rewards, done, solved, no legal action left).
     fn step(&mut self, actions: Vec<usize>) -> PyResult<(Vec<f64>, Vec<bool>, Vec<bool>, Vec<bool>)> {
         if actions.len() != self.envs.len() {
             return Err(PyValueError::new_err(format!("{} actions for {} envs", actions.len(), self.envs.len())));
@@ -82,8 +81,7 @@ impl PyVecEnv {
         Ok((rewards, done, solved, dead))
     }
 
-    /// (signals, signal counts, missing targets, missing counts, candidates, candidate counts, gates used,
-    /// target counts). Each table set is a [len(self), width] array of u64 as bytes, padded with 0.
+    /// Padded signals, missing targets and candidates with their counts, gates used, target counts.
     #[allow(clippy::type_complexity)]
     fn observe<'py>(
         &mut self,

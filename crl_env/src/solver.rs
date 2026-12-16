@@ -1,4 +1,4 @@
-//! Exact minimum-gate search (iterative deepening DFS), used to score agents against the optimum.
+//! Exact minimum-gate search (iterative deepening).
 
 use crate::env::{Action, GATES, Gate, input_table, mask};
 use rustc_hash::FxHashMap;
@@ -14,7 +14,7 @@ struct Search {
 }
 
 impl Search {
-    /// New signals one gate away, in env order, each with whether some realization reads the last signal.
+    /// New signals one gate away, and whether some way to build them reads the last signal.
     fn candidates(&self) -> Vec<(Action, u64, bool)> {
         let s = &self.signals;
         let n = s.len();
@@ -60,13 +60,13 @@ impl Search {
         }
         let last = *self.signals.last().unwrap();
         let last_is_gate = self.signals.len() > self.n_in;
-        // When every remaining gate must be a missing target, nothing else is worth building.
+        // Every remaining gate must build a missing target.
         let only_targets = missing.len() == remaining;
         for (action, signal, uses_last) in self.candidates() {
             if only_targets && !missing.contains(&signal) {
                 continue;
             }
-            // Symmetry break: two adjacent independent gates appear in increasing signal order.
+            // Symmetry break: independent adjacent gates in increasing order.
             if last_is_gate && !uses_last && signal < last {
                 continue;
             }
@@ -83,8 +83,7 @@ impl Search {
     }
 }
 
-/// Smallest netlist that builds every target, or Ok(None) if none has at most `max_depth` gates.
-/// Err when the node budget runs out first.
+/// Smallest netlist building every target; None above max_depth, Err when out of nodes.
 pub fn min_netlist(n_in: usize, targets: Vec<u64>, max_depth: usize, max_nodes: u64) -> Result<Option<Vec<Action>>, String> {
     let mut search = Search {
         n_in,

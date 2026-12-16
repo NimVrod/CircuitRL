@@ -1,9 +1,4 @@
-"""Synchronous advantage actor-critic (A2C) with GAE over a batch of envs.
-
-The env reward is kept as is; reward shaping is added here. With `shaping > 0` the reward gets the
-potential-based term shaping * (gamma * phi(s') - phi(s)), where phi(s) = -(mean over targets of the
-Hamming distance, over rows, from the target to its closest existing signal).
-"""
+"""A2C with GAE and optional potential-based reward shaping."""
 
 import random
 import time
@@ -19,7 +14,7 @@ from agent.a2c.features import featurize, observe_vec, potential, to_batch
 from agent.a2c.model import ActorCritic
 
 Targets = Callable[[random.Random, float], list[int]]
-"""Picks the targets of a new episode, given the training progress in [0, 1] (for curricula)."""
+"""Targets of a new episode, given training progress in [0, 1]."""
 
 
 @dataclass
@@ -42,13 +37,13 @@ class Config:
 @dataclass
 class Result:
     net: ActorCritic
-    best: list[tuple[Gate, int, int]] | None = None   # smallest solving netlist seen while training
+    best: list[tuple[Gate, int, int]] | None = None  # smallest solving netlist
     first_solve_s: float | None = None
     best_s: float | None = None
     total_s: float = 0.0
     episodes: int = 0
     updates: int = 0
-    solve_rate: list[float] = field(default_factory=list)  # fraction of episodes solved, per update
+    solve_rate: list[float] = field(default_factory=list)  # per update
 
 
 def train(
@@ -59,7 +54,7 @@ def train(
     budget_s: float,
     stop_at: int | None = None,
 ) -> Result:
-    """Trains until `budget_s` seconds pass, or until a solution with at most `stop_at` gates is found."""
+    """Trains for budget_s seconds, or until a netlist with at most stop_at gates is found."""
     torch.manual_seed(cfg.seed)
     rng = random.Random(cfg.seed)
     net = ActorCritic(1 << n_in, cfg.hidden, cfg.critic_features)
@@ -133,7 +128,7 @@ def train(
 
 @torch.no_grad()
 def play(env: CircuitEnv, net: ActorCritic, use_extras: bool = True, greedy: bool = True) -> None:
-    """Plays one episode from a reset env with a trained net."""
+    """Plays one episode with a trained net."""
     while not env.done and env.num_legal() > 0:
         logits, _ = net(featurize([env], use_extras))
         k = int(logits.argmax(-1)) if greedy else int(Categorical(logits=logits).sample())
