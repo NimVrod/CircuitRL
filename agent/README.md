@@ -25,12 +25,10 @@ represented by the truth table it would add (`env.legal_signals()`), so the acti
 - `model.py`: Deep Sets encoder, one logit per candidate, one value per state
 - `train.py`: A2C with GAE and optional potential-based reward shaping
 - `bench.py`: compares A2C variants with the baselines and the exact optimum (`crl_env.min_netlist`)
-- `report.py`: renders the bench results as an HTML table
 - `guided.py`: 4-input experiment, policy-guided sampling vs uniform random search (JSON results)
 
 ```sh
 uv run python -m agent.a2c.bench --out results/a2c_bench.json    # ~20 min, 10 workers
-uv run python -m agent.a2c.report results/a2c_bench.json results/a2c_bench.html
 ```
 
 Type-check with `uv run basedpyright`.
