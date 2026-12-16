@@ -1,0 +1,29 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body { margin: 0; font-family: var(--font-sans, system-ui); color: var(--foreground, #111); }
+h3 { font-size: 13px; font-weight: 600; margin: 0 0 6px; }
+.note { font-size: 11.5px; color: var(--muted-foreground, #666); margin: 6px 0 18px; line-height: 1.5; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 12px; width: 100%; }
+th, td { padding: 5px 7px; text-align: right; white-space: nowrap; }
+th { font-weight: 500; color: var(--muted-foreground, #666); font-size: 11px; }
+th.grp { text-align: center; color: var(--foreground, #111); border-bottom: 1px solid var(--border, #ddd); }
+td:first-child, th:first-child { text-align: left; }
+td { font-variant-numeric: tabular-nums; font-family: var(--font-mono, monospace); font-size: 11.5px; }
+td:first-child { font-family: var(--font-sans, system-ui); font-size: 12px; }
+tbody tr { border-top: 1px solid var(--border, #ddd); }
+tr.grp td { font-family: var(--font-sans, system-ui); font-weight: 600; font-size: 12px; padding-top: 12px; }
+.best { color: var(--success, #080); font-weight: 600; }
+.dim { color: var(--muted-foreground, #888); }
+</style></head><body>
+<h3>4-input tasks: uniform random search vs policy-guided sampling (16 tasks)</h3>
+<div class="scroll"><table><thead><tr><th>method</th><th>solved</th><th>optimal</th><th>gates over opt</th><th>time / task</th><th>episodes / task</th></tr></thead><tbody><tr><td>uniform</td><td>78%</td><td>0%</td><td>+6.84</td><td>120.0 s</td><td>693,523</td></tr><tr><td>guided</td><td>100%</td><td>14%</td><td>+1.28</td><td>106.1 s</td><td>7,861</td></tr><tr><td>greedy</td><td>50%</td><td>0%</td><td>+6.56</td><td>22 ms</td><td>1</td></tr><tr><td>uniform, at guided's episode count</td><td>2%</td><td>0%</td><td>+10.00</td><td class='dim'>–</td><td>7,861</td></tr></tbody></table></div>
+<div class="note">Each search runs up to 120 s per task (max 16 gates) and stops at the optimum.
+Guided samples every action from the trained policy (batches of 256 episodes); greedy plays one argmax episode.
+2 nets (30 min, 151k episodes; 30 min, 154k episodes), trained on random 4-input targets that exclude every test target.
+Shares are over task × seed × net runs. The last row truncates each uniform run at the number of episodes its
+paired guided run played.</div>
+<h3>Smallest netlist per task (one entry per run)</h3>
+<div class="scroll"><table><thead><tr><th>task</th><th>opt</th><th>uniform</th><th>guided</th><th>greedy</th></tr></thead>
+<tbody><tr><td>0x128c</td><td>6</td><td>9 / 12</td><td>7 / 6 / 7 / 7</td><td>– / 9</td></tr><tr><td>0xd240</td><td>6</td><td>15 / 9</td><td>7 / 8 / 7 / 7</td><td>15 / –</td></tr><tr><td>0x81e8</td><td>6</td><td>12 / 13</td><td>6 / 6 / 6 / 6</td><td>– / –</td></tr><tr><td>0x269f</td><td>6</td><td>15 / 16</td><td>8 / 7 / 8 / 7</td><td>– / –</td></tr><tr><td>0x1739</td><td>6</td><td>14 / 12</td><td>7 / 7 / 7 / 7</td><td>– / –</td></tr><tr><td>0x6f04</td><td>6</td><td>13 / 14</td><td>7 / 7 / 7 / 8</td><td>13 / 16</td></tr><tr><td>0x0eda</td><td>6</td><td>16 / 15</td><td>6 / 6 / 6 / 6</td><td>9 / 9</td></tr><tr><td>0xf28d</td><td>6</td><td>10 / 9</td><td>8 / 7 / 8 / 8</td><td>13 / 15</td></tr><tr><td>0x6b0e</td><td>6</td><td>13 / 11</td><td>8 / 8 / 7 / 7</td><td>9 / –</td></tr><tr><td>0x6514</td><td>6</td><td>11 / 11</td><td>8 / 8 / 8 / 8</td><td>10 / –</td></tr><tr><td>0x8d12</td><td>6</td><td>15 / 10</td><td>8 / 8 / 8 / 8</td><td>10 / –</td></tr><tr><td>0x1fb2</td><td>6</td><td>– / –</td><td>8 / 8 / 9 / 8</td><td>– / 14</td></tr><tr><td>0x90c2</td><td>6</td><td>– / –</td><td>8 / 7 / 8 / 8</td><td>– / 16</td></tr><tr><td>0x9532</td><td>6</td><td>16 / 15</td><td>7 / 7 / 7 / 7</td><td>– / –</td></tr><tr><td>2-bit adder</td><td>7</td><td>– / 16</td><td>9 / 8 / 8 / 8</td><td>16 / 15</td></tr><tr><td>2-bit comparator</td><td>7</td><td>– / –</td><td>8 / 8 / 8 / 9</td><td>15 / –</td></tr></tbody></table></div>
+<div class="note">* optimum unknown (exact search too slow); best netlist found by any run, so an upper bound.</div>
+</body></html>

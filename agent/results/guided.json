@@ -1,0 +1,6515 @@
+{
+ "budget_s": 120.0,
+ "max_gates": 16,
+ "nets": {
+  "results/guided_net_s0.pt": {
+   "episodes": 150887,
+   "updates": 1931,
+   "train_s": 1800.5731077
+  },
+  "results/guided_net_s1.pt": {
+   "episodes": 154177,
+   "updates": 1946,
+   "train_s": 1800.083588
+  }
+ },
+ "runs": [
+  {
+   "task": "0x128c",
+   "opt": 6,
+   "method": "uniform",
+   "net": null,
+   "seed": 0,
+   "best": 9,
+   "netlist": [
+    [
+     "Gate.Nand",
+     0,
+     1
+    ],
+    [
+     "Gate.Xor",
+     1,
+     2
+    ],
+    [
+     "Gate.Xor",
+     1,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     5
+    ],
+    [
+     "Gate.Nor",
+     1,
+     7
+    ],
+    [
+     "Gate.And",
+     0,
+     3
+    ],
+    [
+     "Gate.Nand",
+     0,
+     3
+    ],
+    [
+     "Gate.Nand",
+     4,
+     7
+    ],
+    [
+     "Gate.And",
+     6,
+     11
+    ]
+   ],
+   "episodes": 794725,
+   "total_s": 120.00009600000067,
+   "trace": [
+    [
+     62968,
+     9.286421400000108,
+     16
+    ],
+    [
+     177007,
+     26.539426500000445,
+     15
+    ],
+    [
+     397560,
+     60.12603290000061,
+     14
+    ],
+    [
+     446711,
+     67.54240200000004,
+     13
+    ],
+    [
+     755834,
+     114.12248010000076,
+     9
+    ]
+   ]
+  },
+  {
+   "task": "0x128c",
+   "opt": 6,
+   "method": "uniform",
+   "net": null,
+   "seed": 1,
+   "best": 12,
+   "netlist": [
+    [
+     "Gate.Or",
+     0,
+     3
+    ],
+    [
+     "Gate.Xor",
+     1,
+     3
+    ],
+    [
+     "Gate.Nand",
+     1,
+     5
+    ],
+    [
+     "Gate.Or",
+     0,
+     1
+    ],
+    [
+     "Gate.Xnor",
+     1,
+     4
+    ],
+    [
+     "Gate.Xor",
+     2,
+     7
+    ],
+    [
+     "Gate.Xor",
+     4,
+     6
+    ],
+    [
+     "Gate.And",
+     0,
+     1
+    ],
+    [
+     "Gate.And",
+     3,
+     7
+    ],
+    [
+     "Gate.Nand",
+     0,
+     5
+    ],
+    [
+     "Gate.Or",
+     9,
+     11
+    ],
+    [
+     "Gate.And",
+     5,
+     14
+    ]
+   ],
+   "episodes": 785340,
+   "total_s": 120.00013480000052,
+   "trace": [
+    [
+     11495,
+     1.6780641000004834,
+     16
+    ],
+    [
+     71491,
+     10.690671700000166,
+     14
+    ],
+    [
+     269230,
+     41.177870800000164,
+     12
+    ]
+   ]
+  },
+  {
+   "task": "0x128c",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s0.pt",
+   "seed": 0,
+   "best": 7,
+   "netlist": [
+    [
+     "Gate.Nor",
+     2,
+     3
+    ],
+    [
+     "Gate.Xor",
+     1,
+     3
+    ],
+    [
+     "Gate.Xor",
+     1,
+     2
+    ],
+    [
+     "Gate.Xor",
+     0,
+     6
+    ],
+    [
+     "Gate.And",
+     5,
+     7
+    ],
+    [
+     "Gate.Or",
+     4,
+     8
+    ],
+    [
+     "Gate.And",
+     5,
+     9
+    ]
+   ],
+   "episodes": 11526,
+   "total_s": 120.03622389999964,
+   "trace": [
+    [
+     1,
+     0.20297539999955916,
+     7
+    ]
+   ]
+  },
+  {
+   "task": "0x128c",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s0.pt",
+   "seed": 1,
+   "best": 6,
+   "netlist": [
+    [
+     "Gate.Xor",
+     1,
+     3
+    ],
+    [
+     "Gate.Nor",
+     2,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     2
+    ],
+    [
+     "Gate.Xnor",
+     1,
+     6
+    ],
+    [
+     "Gate.Or",
+     5,
+     7
+    ],
+    [
+     "Gate.And",
+     4,
+     8
+    ]
+   ],
+   "episodes": 5428,
+   "total_s": 56.46425100000033,
+   "trace": [
+    [
+     1,
+     0.21099490000051446,
+     7
+    ],
+    [
+     5425,
+     56.463603900000635,
+     6
+    ]
+   ]
+  },
+  {
+   "task": "0x128c",
+   "opt": 6,
+   "method": "greedy",
+   "net": "results/guided_net_s0.pt",
+   "seed": 0,
+   "best": null,
+   "episodes": 1,
+   "total_s": 0.015859000000091328,
+   "trace": []
+  },
+  {
+   "task": "0x128c",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s1.pt",
+   "seed": 0,
+   "best": 7,
+   "netlist": [
+    [
+     "Gate.Xor",
+     1,
+     3
+    ],
+    [
+     "Gate.And",
+     0,
+     4
+    ],
+    [
+     "Gate.And",
+     1,
+     5
+    ],
+    [
+     "Gate.Xnor",
+     1,
+     2
+    ],
+    [
+     "Gate.Xnor",
+     5,
+     7
+    ],
+    [
+     "Gate.And",
+     4,
+     8
+    ],
+    [
+     "Gate.Or",
+     6,
+     9
+    ]
+   ],
+   "episodes": 13605,
+   "total_s": 120.03934190000018,
+   "trace": [
+    [
+     1,
+     0.21293580000019574,
+     7
+    ]
+   ]
+  },
+  {
+   "task": "0x128c",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s1.pt",
+   "seed": 1,
+   "best": 7,
+   "netlist": [
+    [
+     "Gate.Xor",
+     1,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     2,
+     3
+    ],
+    [
+     "Gate.And",
+     4,
+     5
+    ],
+    [
+     "Gate.And",
+     1,
+     6
+    ],
+    [
+     "Gate.Xor",
+     0,
+     5
+    ],
+    [
+     "Gate.And",
+     4,
+     8
+    ],
+    [
+     "Gate.Or",
+     7,
+     9
+    ]
+   ],
+   "episodes": 13690,
+   "total_s": 120.20654889999969,
+   "trace": [
+    [
+     1,
+     0.21136789999945904,
+     7
+    ]
+   ]
+  },
+  {
+   "task": "0x128c",
+   "opt": 6,
+   "method": "greedy",
+   "net": "results/guided_net_s1.pt",
+   "seed": 0,
+   "best": 9,
+   "episodes": 1,
+   "total_s": 0.008646600000247417,
+   "trace": []
+  },
+  {
+   "task": "0xd240",
+   "opt": 6,
+   "method": "uniform",
+   "net": null,
+   "seed": 0,
+   "best": 15,
+   "netlist": [
+    [
+     "Gate.Xor",
+     0,
+     3
+    ],
+    [
+     "Gate.And",
+     2,
+     3
+    ],
+    [
+     "Gate.Nand",
+     1,
+     2
+    ],
+    [
+     "Gate.Or",
+     1,
+     2
+    ],
+    [
+     "Gate.Xor",
+     0,
+     1
+    ],
+    [
+     "Gate.Xnor",
+     4,
+     7
+    ],
+    [
+     "Gate.Xnor",
+     3,
+     6
+    ],
+    [
+     "Gate.Nand",
+     4,
+     5
+    ],
+    [
+     "Gate.And",
+     0,
+     9
+    ],
+    [
+     "Gate.Or",
+     0,
+     10
+    ],
+    [
+     "Gate.Xor",
+     6,
+     12
+    ],
+    [
+     "Gate.Nor",
+     0,
+     9
+    ],
+    [
+     "Gate.Or",
+     3,
+     13
+    ],
+    [
+     "Gate.Or",
+     4,
+     14
+    ],
+    [
+     "Gate.Xor",
+     11,
+     17
+    ]
+   ],
+   "episodes": 796200,
+   "total_s": 120.00012629999947,
+   "trace": [
+    [
+     47357,
+     7.002267799999572,
+     16
+    ],
+    [
+     616778,
+     92.84960389999924,
+     15
+    ]
+   ]
+  },
+  {
+   "task": "0xd240",
+   "opt": 6,
+   "method": "uniform",
+   "net": null,
+   "seed": 1,
+   "best": 9,
+   "netlist": [
+    [
+     "Gate.And",
+     0,
+     1
+    ],
+    [
+     "Gate.Xor",
+     1,
+     4
+    ],
+    [
+     "Gate.Xor",
+     0,
+     2
+    ],
+    [
+     "Gate.And",
+     3,
+     4
+    ],
+    [
+     "Gate.And",
+     1,
+     6
+    ],
+    [
+     "Gate.Xnor",
+     4,
+     6
+    ],
+    [
+     "Gate.Nor",
+     3,
+     5
+    ],
+    [
+     "Gate.Xnor",
+     3,
+     9
+    ],
+    [
+     "Gate.Nor",
+     9,
+     10
+    ]
+   ],
+   "episodes": 795982,
+   "total_s": 120.0000512000006,
+   "trace": [
+    [
+     263601,
+     39.947234299999764,
+     11
+    ],
+    [
+     447186,
+     67.61625499999991,
+     9
+    ]
+   ]
+  },
+  {
+   "task": "0xd240",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s0.pt",
+   "seed": 0,
+   "best": 7,
+   "netlist": [
+    [
+     "Gate.Nor",
+     0,
+     1
+    ],
+    [
+     "Gate.Nor",
+     0,
+     4
+    ],
+    [
+     "Gate.Xnor",
+     1,
+     2
+    ],
+    [
+     "Gate.And",
+     2,
+     5
+    ],
+    [
+     "Gate.Xor",
+     4,
+     6
+    ],
+    [
+     "Gate.And",
+     3,
+     8
+    ],
+    [
+     "Gate.Or",
+     7,
+     9
+    ]
+   ],
+   "episodes": 9913,
+   "total_s": 120.14376399999946,
+   "trace": [
+    [
+     1,
+     0.4441142999994554,
+     9
+    ],
+    [
+     1544,
+     16.74190610000005,
+     7
+    ]
+   ]
+  },
+  {
+   "task": "0xd240",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s0.pt",
+   "seed": 1,
+   "best": 8,
+   "netlist": [
+    [
+     "Gate.Xor",
+     0,
+     2
+    ],
+    [
+     "Gate.And",
+     0,
+     1
+    ],
+    [
+     "Gate.Or",
+     4,
+     5
+    ],
+    [
+     "Gate.And",
+     3,
+     6
+    ],
+    [
+     "Gate.And",
+     1,
+     4
+    ],
+    [
+     "Gate.Xor",
+     4,
+     5
+    ],
+    [
+     "Gate.Or",
+     7,
+     8
+    ],
+    [
+     "Gate.And",
+     9,
+     10
+    ]
+   ],
+   "episodes": 10025,
+   "total_s": 120.06647720000001,
+   "trace": [
+    [
+     1,
+     0.5712924999997995,
+     10
+    ],
+    [
+     770,
+     7.339848900000106,
+     8
+    ]
+   ]
+  },
+  {
+   "task": "0xd240",
+   "opt": 6,
+   "method": "greedy",
+   "net": "results/guided_net_s0.pt",
+   "seed": 0,
+   "best": 15,
+   "episodes": 1,
+   "total_s": 0.0158038999998098,
+   "trace": []
+  },
+  {
+   "task": "0xd240",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s1.pt",
+   "seed": 0,
+   "best": 7,
+   "netlist": [
+    [
+     "Gate.Xor",
+     1,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     1,
+     2
+    ],
+    [
+     "Gate.Nand",
+     0,
+     4
+    ],
+    [
+     "Gate.Xnor",
+     2,
+     6
+    ],
+    [
+     "Gate.And",
+     3,
+     7
+    ],
+    [
+     "Gate.And",
+     5,
+     7
+    ],
+    [
+     "Gate.Or",
+     8,
+     9
+    ]
+   ],
+   "episodes": 10985,
+   "total_s": 120.20049479999943,
+   "trace": [
+    [
+     1,
+     0.4918900000002395,
+     9
+    ],
+    [
+     514,
+     4.718310399999609,
+     8
+    ],
+    [
+     842,
+     8.58054859999993,
+     7
+    ]
+   ]
+  },
+  {
+   "task": "0xd240",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s1.pt",
+   "seed": 1,
+   "best": 7,
+   "netlist": [
+    [
+     "Gate.Xor",
+     1,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     1,
+     2
+    ],
+    [
+     "Gate.And",
+     0,
+     4
+    ],
+    [
+     "Gate.Xor",
+     2,
+     6
+    ],
+    [
+     "Gate.And",
+     3,
+     7
+    ],
+    [
+     "Gate.And",
+     5,
+     7
+    ],
+    [
+     "Gate.Or",
+     8,
+     9
+    ]
+   ],
+   "episodes": 11660,
+   "total_s": 120.18389680000018,
+   "trace": [
+    [
+     1,
+     0.6084636999994473,
+     10
+    ],
+    [
+     282,
+     2.702055300000211,
+     9
+    ],
+    [
+     770,
+     7.037051299999803,
+     8
+    ],
+    [
+     7725,
+     81.36576820000028,
+     7
+    ]
+   ]
+  },
+  {
+   "task": "0xd240",
+   "opt": 6,
+   "method": "greedy",
+   "net": "results/guided_net_s1.pt",
+   "seed": 0,
+   "best": null,
+   "episodes": 1,
+   "total_s": 0.0322783999999956,
+   "trace": []
+  },
+  {
+   "task": "0x81e8",
+   "opt": 6,
+   "method": "uniform",
+   "net": null,
+   "seed": 0,
+   "best": 12,
+   "netlist": [
+    [
+     "Gate.Xor",
+     1,
+     3
+    ],
+    [
+     "Gate.Or",
+     0,
+     4
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     4
+    ],
+    [
+     "Gate.Xnor",
+     3,
+     5
+    ],
+    [
+     "Gate.Xor",
+     3,
+     5
+    ],
+    [
+     "Gate.And",
+     3,
+     8
+    ],
+    [
+     "Gate.Nand",
+     1,
+     3
+    ],
+    [
+     "Gate.Or",
+     0,
+     9
+    ],
+    [
+     "Gate.Or",
+     2,
+     6
+    ],
+    [
+     "Gate.Xor",
+     3,
+     11
+    ],
+    [
+     "Gate.Xor",
+     10,
+     12
+    ],
+    [
+     "Gate.Xor",
+     8,
+     14
+    ]
+   ],
+   "episodes": 763752,
+   "total_s": 120.01135190000059,
+   "trace": [
+    [
+     129573,
+     19.37315590000071,
+     16
+    ],
+    [
+     331062,
+     49.77966319999996,
+     15
+    ],
+    [
+     576323,
+     87.21871470000042,
+     14
+    ],
+    [
+     688976,
+     104.37432680000074,
+     12
+    ]
+   ]
+  },
+  {
+   "task": "0x81e8",
+   "opt": 6,
+   "method": "uniform",
+   "net": null,
+   "seed": 1,
+   "best": 13,
+   "netlist": [
+    [
+     "Gate.Xnor",
+     2,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     1,
+     2
+    ],
+    [
+     "Gate.Nand",
+     0,
+     2
+    ],
+    [
+     "Gate.Xor",
+     0,
+     1
+    ],
+    [
+     "Gate.And",
+     0,
+     3
+    ],
+    [
+     "Gate.Xor",
+     1,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     4
+    ],
+    [
+     "Gate.Nor",
+     6,
+     9
+    ],
+    [
+     "Gate.Nor",
+     9,
+     10
+    ],
+    [
+     "Gate.And",
+     9,
+     10
+    ],
+    [
+     "Gate.Xor",
+     6,
+     9
+    ],
+    [
+     "Gate.Or",
+     3,
+     12
+    ],
+    [
+     "Gate.Xnor",
+     6,
+     13
+    ]
+   ],
+   "episodes": 766303,
+   "total_s": 120.00015470000017,
+   "trace": [
+    [
+     18941,
+     2.8082226000005903,
+     14
+    ],
+    [
+     261399,
+     39.25285570000051,
+     13
+    ]
+   ]
+  },
+  {
+   "task": "0x81e8",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s0.pt",
+   "seed": 0,
+   "best": 6,
+   "netlist": [
+    [
+     "Gate.Xnor",
+     0,
+     2
+    ],
+    [
+     "Gate.Xnor",
+     1,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     5
+    ],
+    [
+     "Gate.Nor",
+     3,
+     5
+    ],
+    [
+     "Gate.And",
+     4,
+     6
+    ],
+    [
+     "Gate.Xor",
+     7,
+     8
+    ]
+   ],
+   "episodes": 1,
+   "total_s": 0.22544720000041707,
+   "trace": [
+    [
+     1,
+     0.22491400000035355,
+     6
+    ]
+   ]
+  },
+  {
+   "task": "0x81e8",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s0.pt",
+   "seed": 1,
+   "best": 6,
+   "netlist": [
+    [
+     "Gate.Xor",
+     1,
+     3
+    ],
+    [
+     "Gate.Xor",
+     0,
+     4
+    ],
+    [
+     "Gate.Xor",
+     2,
+     4
+    ],
+    [
+     "Gate.And",
+     5,
+     6
+    ],
+    [
+     "Gate.And",
+     1,
+     4
+    ],
+    [
+     "Gate.Xor",
+     7,
+     8
+    ]
+   ],
+   "episodes": 1,
+   "total_s": 0.265216099999634,
+   "trace": [
+    [
+     1,
+     0.2645818999999392,
+     6
+    ]
+   ]
+  },
+  {
+   "task": "0x81e8",
+   "opt": 6,
+   "method": "greedy",
+   "net": "results/guided_net_s0.pt",
+   "seed": 0,
+   "best": null,
+   "episodes": 1,
+   "total_s": 0.02107449999948585,
+   "trace": []
+  },
+  {
+   "task": "0x81e8",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s1.pt",
+   "seed": 0,
+   "best": 6,
+   "netlist": [
+    [
+     "Gate.Xor",
+     0,
+     3
+    ],
+    [
+     "Gate.Xor",
+     1,
+     4
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     1
+    ],
+    [
+     "Gate.And",
+     4,
+     6
+    ],
+    [
+     "Gate.And",
+     2,
+     5
+    ],
+    [
+     "Gate.Xor",
+     7,
+     8
+    ]
+   ],
+   "episodes": 265,
+   "total_s": 2.477901700000075,
+   "trace": [
+    [
+     1,
+     0.3728004000004148,
+     8
+    ],
+    [
+     259,
+     2.3019634000002043,
+     7
+    ],
+    [
+     260,
+     2.4747999000001073,
+     6
+    ]
+   ]
+  },
+  {
+   "task": "0x81e8",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s1.pt",
+   "seed": 1,
+   "best": 6,
+   "netlist": [
+    [
+     "Gate.Xnor",
+     0,
+     2
+    ],
+    [
+     "Gate.Xor",
+     1,
+     3
+    ],
+    [
+     "Gate.Xor",
+     0,
+     5
+    ],
+    [
+     "Gate.And",
+     4,
+     6
+    ],
+    [
+     "Gate.And",
+     1,
+     5
+    ],
+    [
+     "Gate.Xor",
+     7,
+     8
+    ]
+   ],
+   "episodes": 1,
+   "total_s": 0.2215992000001279,
+   "trace": [
+    [
+     1,
+     0.21971289999964938,
+     6
+    ]
+   ]
+  },
+  {
+   "task": "0x81e8",
+   "opt": 6,
+   "method": "greedy",
+   "net": "results/guided_net_s1.pt",
+   "seed": 0,
+   "best": null,
+   "episodes": 1,
+   "total_s": 0.014591099999961443,
+   "trace": []
+  },
+  {
+   "task": "0x269f",
+   "opt": 6,
+   "method": "uniform",
+   "net": null,
+   "seed": 0,
+   "best": 15,
+   "netlist": [
+    [
+     "Gate.Xor",
+     2,
+     3
+    ],
+    [
+     "Gate.Or",
+     0,
+     3
+    ],
+    [
+     "Gate.Nor",
+     2,
+     5
+    ],
+    [
+     "Gate.Xor",
+     0,
+     5
+    ],
+    [
+     "Gate.Nor",
+     4,
+     7
+    ],
+    [
+     "Gate.Nand",
+     1,
+     2
+    ],
+    [
+     "Gate.Xor",
+     1,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     10
+    ],
+    [
+     "Gate.Nand",
+     8,
+     9
+    ],
+    [
+     "Gate.Or",
+     1,
+     6
+    ],
+    [
+     "Gate.Xnor",
+     7,
+     12
+    ],
+    [
+     "Gate.Nand",
+     5,
+     5
+    ],
+    [
+     "Gate.Nor",
+     7,
+     13
+    ],
+    [
+     "Gate.And",
+     4,
+     11
+    ],
+    [
+     "Gate.Xnor",
+     12,
+     17
+    ]
+   ],
+   "episodes": 779099,
+   "total_s": 120.00004459999946,
+   "trace": [
+    [
+     260327,
+     38.532156100000066,
+     15
+    ]
+   ]
+  },
+  {
+   "task": "0x269f",
+   "opt": 6,
+   "method": "uniform",
+   "net": null,
+   "seed": 1,
+   "best": 16,
+   "netlist": [
+    [
+     "Gate.Xor",
+     2,
+     3
+    ],
+    [
+     "Gate.Xor",
+     0,
+     2
+    ],
+    [
+     "Gate.Nand",
+     1,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     2,
+     6
+    ],
+    [
+     "Gate.And",
+     1,
+     2
+    ],
+    [
+     "Gate.Or",
+     4,
+     7
+    ],
+    [
+     "Gate.And",
+     0,
+     3
+    ],
+    [
+     "Gate.Nand",
+     4,
+     7
+    ],
+    [
+     "Gate.Or",
+     0,
+     9
+    ],
+    [
+     "Gate.Xor",
+     8,
+     12
+    ],
+    [
+     "Gate.Xor",
+     5,
+     8
+    ],
+    [
+     "Gate.And",
+     3,
+     7
+    ],
+    [
+     "Gate.Xor",
+     0,
+     13
+    ],
+    [
+     "Gate.Or",
+     1,
+     15
+    ],
+    [
+     "Gate.Xor",
+     2,
+     16
+    ],
+    [
+     "Gate.Xor",
+     11,
+     16
+    ]
+   ],
+   "episodes": 773540,
+   "total_s": 120.00017320000006,
+   "trace": [
+    [
+     126829,
+     18.869643299999552,
+     16
+    ]
+   ]
+  },
+  {
+   "task": "0x269f",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s0.pt",
+   "seed": 0,
+   "best": 8,
+   "netlist": [
+    [
+     "Gate.Nand",
+     2,
+     3
+    ],
+    [
+     "Gate.Nor",
+     2,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     3
+    ],
+    [
+     "Gate.Xor",
+     1,
+     6
+    ],
+    [
+     "Gate.Or",
+     5,
+     7
+    ],
+    [
+     "Gate.And",
+     4,
+     8
+    ],
+    [
+     "Gate.Or",
+     0,
+     9
+    ],
+    [
+     "Gate.And",
+     8,
+     10
+    ]
+   ],
+   "episodes": 9547,
+   "total_s": 120.03405199999997,
+   "trace": [
+    [
+     1,
+     0.5610983999995369,
+     10
+    ],
+    [
+     778,
+     8.429036099999394,
+     9
+    ],
+    [
+     4657,
+     59.83725499999946,
+     8
+    ]
+   ]
+  },
+  {
+   "task": "0x269f",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s0.pt",
+   "seed": 1,
+   "best": 7,
+   "netlist": [
+    [
+     "Gate.Nand",
+     1,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     1
+    ],
+    [
+     "Gate.Nor",
+     2,
+     5
+    ],
+    [
+     "Gate.Xor",
+     3,
+     5
+    ],
+    [
+     "Gate.Or",
+     6,
+     7
+    ],
+    [
+     "Gate.And",
+     4,
+     8
+    ],
+    [
+     "Gate.Or",
+     6,
+     9
+    ]
+   ],
+   "episodes": 9571,
+   "total_s": 120.23717089999991,
+   "trace": [
+    [
+     1,
+     0.5485122999998566,
+     10
+    ],
+    [
+     514,
+     5.201580199999626,
+     9
+    ],
+    [
+     1794,
+     19.594811999999365,
+     7
+    ]
+   ]
+  },
+  {
+   "task": "0x269f",
+   "opt": 6,
+   "method": "greedy",
+   "net": "results/guided_net_s0.pt",
+   "seed": 0,
+   "best": null,
+   "episodes": 1,
+   "total_s": 0.0228449999995064,
+   "trace": []
+  },
+  {
+   "task": "0x269f",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s1.pt",
+   "seed": 0,
+   "best": 8,
+   "netlist": [
+    [
+     "Gate.Nor",
+     2,
+     3
+    ],
+    [
+     "Gate.Nand",
+     2,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     2
+    ],
+    [
+     "Gate.Xnor",
+     1,
+     6
+    ],
+    [
+     "Gate.Or",
+     0,
+     5
+    ],
+    [
+     "Gate.Xnor",
+     5,
+     7
+    ],
+    [
+     "Gate.Or",
+     4,
+     9
+    ],
+    [
+     "Gate.And",
+     8,
+     10
+    ]
+   ],
+   "episodes": 10012,
+   "total_s": 120.04554860000007,
+   "trace": [
+    [
+     1,
+     0.5994239999999991,
+     10
+    ],
+    [
+     257,
+     2.1898645999999644,
+     9
+    ],
+    [
+     1033,
+     11.269163400000252,
+     8
+    ]
+   ]
+  },
+  {
+   "task": "0x269f",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s1.pt",
+   "seed": 1,
+   "best": 7,
+   "netlist": [
+    [
+     "Gate.Xor",
+     1,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     4
+    ],
+    [
+     "Gate.Xor",
+     2,
+     5
+    ],
+    [
+     "Gate.Nand",
+     1,
+     2
+    ],
+    [
+     "Gate.And",
+     5,
+     7
+    ],
+    [
+     "Gate.Nor",
+     3,
+     6
+    ],
+    [
+     "Gate.Or",
+     8,
+     9
+    ]
+   ],
+   "episodes": 9960,
+   "total_s": 120.27063199999975,
+   "trace": [
+    [
+     1,
+     0.5403503999996246,
+     9
+    ],
+    [
+     1284,
+     14.592530500000066,
+     7
+    ]
+   ]
+  },
+  {
+   "task": "0x269f",
+   "opt": 6,
+   "method": "greedy",
+   "net": "results/guided_net_s1.pt",
+   "seed": 0,
+   "best": null,
+   "episodes": 1,
+   "total_s": 0.017924199999470147,
+   "trace": []
+  },
+  {
+   "task": "0x1739",
+   "opt": 6,
+   "method": "uniform",
+   "net": null,
+   "seed": 0,
+   "best": 14,
+   "netlist": [
+    [
+     "Gate.Nand",
+     1,
+     1
+    ],
+    [
+     "Gate.Xnor",
+     2,
+     3
+    ],
+    [
+     "Gate.Xor",
+     0,
+     3
+    ],
+    [
+     "Gate.And",
+     1,
+     2
+    ],
+    [
+     "Gate.Nor",
+     6,
+     7
+    ],
+    [
+     "Gate.Nand",
+     0,
+     6
+    ],
+    [
+     "Gate.Nand",
+     0,
+     4
+    ],
+    [
+     "Gate.Or",
+     1,
+     3
+    ],
+    [
+     "Gate.Xor",
+     2,
+     8
+    ],
+    [
+     "Gate.Or",
+     0,
+     1
+    ],
+    [
+     "Gate.And",
+     3,
+     10
+    ],
+    [
+     "Gate.Or",
+     3,
+     7
+    ],
+    [
+     "Gate.Nand",
+     12,
+     13
+    ],
+    [
+     "Gate.Xnor",
+     10,
+     16
+    ]
+   ],
+   "episodes": 691244,
+   "total_s": 120.00009279999995,
+   "trace": [
+    [
+     104767,
+     16.002357200000006,
+     14
+    ]
+   ]
+  },
+  {
+   "task": "0x1739",
+   "opt": 6,
+   "method": "uniform",
+   "net": null,
+   "seed": 1,
+   "best": 12,
+   "netlist": [
+    [
+     "Gate.And",
+     2,
+     3
+    ],
+    [
+     "Gate.Nor",
+     0,
+     1
+    ],
+    [
+     "Gate.Nor",
+     1,
+     4
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     4
+    ],
+    [
+     "Gate.And",
+     0,
+     2
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     6
+    ],
+    [
+     "Gate.Xor",
+     4,
+     7
+    ],
+    [
+     "Gate.Or",
+     0,
+     2
+    ],
+    [
+     "Gate.Xor",
+     2,
+     5
+    ],
+    [
+     "Gate.Xor",
+     3,
+     10
+    ],
+    [
+     "Gate.Or",
+     12,
+     13
+    ],
+    [
+     "Gate.Xnor",
+     6,
+     14
+    ]
+   ],
+   "episodes": 639743,
+   "total_s": 120.00004890000037,
+   "trace": [
+    [
+     130876,
+     26.061397000000397,
+     12
+    ]
+   ]
+  },
+  {
+   "task": "0x1739",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s0.pt",
+   "seed": 0,
+   "best": 7,
+   "netlist": [
+    [
+     "Gate.Nand",
+     1,
+     2
+    ],
+    [
+     "Gate.Xor",
+     2,
+     3
+    ],
+    [
+     "Gate.Nor",
+     0,
+     1
+    ],
+    [
+     "Gate.Xor",
+     1,
+     5
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     7
+    ],
+    [
+     "Gate.Or",
+     6,
+     8
+    ],
+    [
+     "Gate.And",
+     4,
+     9
+    ]
+   ],
+   "episodes": 8176,
+   "total_s": 120.22842949999995,
+   "trace": [
+    [
+     1,
+     0.5852117000004,
+     8
+    ],
+    [
+     539,
+     6.859391800000594,
+     7
+    ]
+   ]
+  },
+  {
+   "task": "0x1739",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s0.pt",
+   "seed": 1,
+   "best": 7,
+   "netlist": [
+    [
+     "Gate.Xor",
+     2,
+     3
+    ],
+    [
+     "Gate.Xor",
+     1,
+     4
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     5
+    ],
+    [
+     "Gate.Nor",
+     0,
+     1
+    ],
+    [
+     "Gate.Or",
+     6,
+     7
+    ],
+    [
+     "Gate.Nand",
+     1,
+     2
+    ],
+    [
+     "Gate.And",
+     8,
+     9
+    ]
+   ],
+   "episodes": 8031,
+   "total_s": 120.01500809999925,
+   "trace": [
+    [
+     1,
+     0.6075878999999986,
+     8
+    ],
+    [
+     777,
+     9.9965631999994,
+     7
+    ]
+   ]
+  },
+  {
+   "task": "0x1739",
+   "opt": 6,
+   "method": "greedy",
+   "net": "results/guided_net_s0.pt",
+   "seed": 0,
+   "best": null,
+   "episodes": 1,
+   "total_s": 0.01649840000027325,
+   "trace": []
+  },
+  {
+   "task": "0x1739",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s1.pt",
+   "seed": 0,
+   "best": 7,
+   "netlist": [
+    [
+     "Gate.Xor",
+     1,
+     2
+    ],
+    [
+     "Gate.Nand",
+     1,
+     2
+    ],
+    [
+     "Gate.Nor",
+     0,
+     1
+    ],
+    [
+     "Gate.Xor",
+     3,
+     4
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     7
+    ],
+    [
+     "Gate.And",
+     5,
+     8
+    ],
+    [
+     "Gate.Or",
+     6,
+     9
+    ]
+   ],
+   "episodes": 8064,
+   "total_s": 120.06371990000025,
+   "trace": [
+    [
+     1,
+     0.4329285000003438,
+     7
+    ]
+   ]
+  },
+  {
+   "task": "0x1739",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s1.pt",
+   "seed": 1,
+   "best": 7,
+   "netlist": [
+    [
+     "Gate.Nor",
+     0,
+     1
+    ],
+    [
+     "Gate.Nand",
+     1,
+     2
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     2
+    ],
+    [
+     "Gate.Xor",
+     3,
+     6
+    ],
+    [
+     "Gate.Xor",
+     1,
+     7
+    ],
+    [
+     "Gate.And",
+     5,
+     8
+    ],
+    [
+     "Gate.Or",
+     4,
+     9
+    ]
+   ],
+   "episodes": 7964,
+   "total_s": 120.08325299999979,
+   "trace": [
+    [
+     1,
+     0.4248312999998234,
+     8
+    ],
+    [
+     257,
+     2.1746063000000504,
+     7
+    ]
+   ]
+  },
+  {
+   "task": "0x1739",
+   "opt": 6,
+   "method": "greedy",
+   "net": "results/guided_net_s1.pt",
+   "seed": 0,
+   "best": null,
+   "episodes": 1,
+   "total_s": 0.031113600000026054,
+   "trace": []
+  },
+  {
+   "task": "0x6f04",
+   "opt": 6,
+   "method": "uniform",
+   "net": null,
+   "seed": 0,
+   "best": 13,
+   "netlist": [
+    [
+     "Gate.Or",
+     0,
+     3
+    ],
+    [
+     "Gate.Xor",
+     0,
+     3
+    ],
+    [
+     "Gate.Nand",
+     4,
+     5
+    ],
+    [
+     "Gate.Nand",
+     2,
+     6
+    ],
+    [
+     "Gate.Xor",
+     2,
+     3
+    ],
+    [
+     "Gate.Or",
+     1,
+     8
+    ],
+    [
+     "Gate.Nor",
+     0,
+     9
+    ],
+    [
+     "Gate.Nor",
+     5,
+     10
+    ],
+    [
+     "Gate.Xor",
+     7,
+     9
+    ],
+    [
+     "Gate.Xor",
+     6,
+     12
+    ],
+    [
+     "Gate.Xor",
+     8,
+     11
+    ],
+    [
+     "Gate.And",
+     0,
+     5
+    ],
+    [
+     "Gate.Nor",
+     12,
+     15
+    ]
+   ],
+   "episodes": 650546,
+   "total_s": 120.00013080000008,
+   "trace": [
+    [
+     208441,
+     39.2254968999996,
+     13
+    ]
+   ]
+  },
+  {
+   "task": "0x6f04",
+   "opt": 6,
+   "method": "uniform",
+   "net": null,
+   "seed": 1,
+   "best": 14,
+   "netlist": [
+    [
+     "Gate.And",
+     0,
+     3
+    ],
+    [
+     "Gate.Or",
+     2,
+     4
+    ],
+    [
+     "Gate.Or",
+     0,
+     2
+    ],
+    [
+     "Gate.And",
+     2,
+     3
+    ],
+    [
+     "Gate.Or",
+     2,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     4
+    ],
+    [
+     "Gate.Nor",
+     1,
+     8
+    ],
+    [
+     "Gate.Or",
+     8,
+     10
+    ],
+    [
+     "Gate.Or",
+     6,
+     10
+    ],
+    [
+     "Gate.And",
+     1,
+     7
+    ],
+    [
+     "Gate.Xnor",
+     12,
+     13
+    ],
+    [
+     "Gate.Or",
+     0,
+     14
+    ],
+    [
+     "Gate.And",
+     5,
+     15
+    ],
+    [
+     "Gate.Xor",
+     4,
+     14
+    ]
+   ],
+   "episodes": 649766,
+   "total_s": 120.00012239999978,
+   "trace": [
+    [
+     463928,
+     86.43528349999997,
+     14
+    ]
+   ]
+  },
+  {
+   "task": "0x6f04",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s0.pt",
+   "seed": 0,
+   "best": 7,
+   "netlist": [
+    [
+     "Gate.Nand",
+     2,
+     2
+    ],
+    [
+     "Gate.Xor",
+     0,
+     1
+    ],
+    [
+     "Gate.And",
+     1,
+     5
+    ],
+    [
+     "Gate.Or",
+     3,
+     6
+    ],
+    [
+     "Gate.And",
+     3,
+     5
+    ],
+    [
+     "Gate.And",
+     4,
+     7
+    ],
+    [
+     "Gate.Or",
+     8,
+     9
+    ]
+   ],
+   "episodes": 8813,
+   "total_s": 120.18147620000036,
+   "trace": [
+    [
+     1,
+     0.5561567000004288,
+     9
+    ],
+    [
+     257,
+     2.3407962000001135,
+     8
+    ],
+    [
+     1033,
+     11.926394099999925,
+     7
+    ]
+   ]
+  },
+  {
+   "task": "0x6f04",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s0.pt",
+   "seed": 1,
+   "best": 7,
+   "netlist": [
+    [
+     "Gate.Nor",
+     0,
+     2
+    ],
+    [
+     "Gate.Xor",
+     0,
+     1
+    ],
+    [
+     "Gate.Xor",
+     2,
+     3
+    ],
+    [
+     "Gate.And",
+     3,
+     6
+    ],
+    [
+     "Gate.Or",
+     3,
+     4
+    ],
+    [
+     "Gate.And",
+     5,
+     8
+    ],
+    [
+     "Gate.Or",
+     7,
+     9
+    ]
+   ],
+   "episodes": 8897,
+   "total_s": 120.08689909999975,
+   "trace": [
+    [
+     1,
+     0.6044414999996661,
+     9
+    ],
+    [
+     266,
+     3.102299700000003,
+     8
+    ],
+    [
+     1287,
+     15.38433569999961,
+     7
+    ]
+   ]
+  },
+  {
+   "task": "0x6f04",
+   "opt": 6,
+   "method": "greedy",
+   "net": "results/guided_net_s0.pt",
+   "seed": 0,
+   "best": 13,
+   "episodes": 1,
+   "total_s": 0.013158599999769649,
+   "trace": []
+  },
+  {
+   "task": "0x6f04",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s1.pt",
+   "seed": 0,
+   "best": 7,
+   "netlist": [
+    [
+     "Gate.Nor",
+     0,
+     2
+    ],
+    [
+     "Gate.Xor",
+     0,
+     1
+    ],
+    [
+     "Gate.Xor",
+     3,
+     4
+    ],
+    [
+     "Gate.And",
+     5,
+     6
+    ],
+    [
+     "Gate.Xnor",
+     2,
+     7
+    ],
+    [
+     "Gate.And",
+     3,
+     8
+    ],
+    [
+     "Gate.Or",
+     7,
+     9
+    ]
+   ],
+   "episodes": 8669,
+   "total_s": 120.12785230000009,
+   "trace": [
+    [
+     1,
+     0.5099601000001712,
+     8
+    ],
+    [
+     4265,
+     63.752201199999945,
+     7
+    ]
+   ]
+  },
+  {
+   "task": "0x6f04",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s1.pt",
+   "seed": 1,
+   "best": 8,
+   "netlist": [
+    [
+     "Gate.Xor",
+     2,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     2
+    ],
+    [
+     "Gate.Xor",
+     1,
+     5
+    ],
+    [
+     "Gate.Or",
+     4,
+     6
+    ],
+    [
+     "Gate.Xnor",
+     3,
+     7
+    ],
+    [
+     "Gate.And",
+     3,
+     7
+    ],
+    [
+     "Gate.And",
+     1,
+     8
+    ],
+    [
+     "Gate.Or",
+     9,
+     10
+    ]
+   ],
+   "episodes": 9839,
+   "total_s": 120.0289585999999,
+   "trace": [
+    [
+     1,
+     0.5706178000000364,
+     9
+    ],
+    [
+     1308,
+     15.605394600000182,
+     8
+    ]
+   ]
+  },
+  {
+   "task": "0x6f04",
+   "opt": 6,
+   "method": "greedy",
+   "net": "results/guided_net_s1.pt",
+   "seed": 0,
+   "best": 16,
+   "episodes": 1,
+   "total_s": 0.025004600000102073,
+   "trace": []
+  },
+  {
+   "task": "0x0eda",
+   "opt": 6,
+   "method": "uniform",
+   "net": null,
+   "seed": 0,
+   "best": 16,
+   "netlist": [
+    [
+     "Gate.Or",
+     0,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     3,
+     4
+    ],
+    [
+     "Gate.Nor",
+     1,
+     5
+    ],
+    [
+     "Gate.Xnor",
+     1,
+     5
+    ],
+    [
+     "Gate.Xor",
+     2,
+     4
+    ],
+    [
+     "Gate.Nand",
+     7,
+     8
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     3
+    ],
+    [
+     "Gate.Nand",
+     8,
+     10
+    ],
+    [
+     "Gate.And",
+     9,
+     11
+    ],
+    [
+     "Gate.Xnor",
+     2,
+     12
+    ],
+    [
+     "Gate.And",
+     8,
+     13
+    ],
+    [
+     "Gate.Nand",
+     2,
+     5
+    ],
+    [
+     "Gate.Xor",
+     4,
+     9
+    ],
+    [
+     "Gate.Nor",
+     5,
+     6
+    ],
+    [
+     "Gate.Or",
+     10,
+     14
+    ],
+    [
+     "Gate.Xnor",
+     12,
+     17
+    ]
+   ],
+   "episodes": 707329,
+   "total_s": 120.00030219999917,
+   "trace": [
+    [
+     541638,
+     92.07648359999985,
+     16
+    ]
+   ]
+  },
+  {
+   "task": "0x0eda",
+   "opt": 6,
+   "method": "uniform",
+   "net": null,
+   "seed": 1,
+   "best": 15,
+   "netlist": [
+    [
+     "Gate.And",
+     1,
+     3
+    ],
+    [
+     "Gate.Or",
+     1,
+     3
+    ],
+    [
+     "Gate.Nor",
+     0,
+     4
+    ],
+    [
+     "Gate.Xnor",
+     1,
+     5
+    ],
+    [
+     "Gate.Xnor",
+     3,
+     6
+    ],
+    [
+     "Gate.Nand",
+     5,
+     8
+    ],
+    [
+     "Gate.Nand",
+     2,
+     9
+    ],
+    [
+     "Gate.Xor",
+     0,
+     7
+    ],
+    [
+     "Gate.And",
+     2,
+     8
+    ],
+    [
+     "Gate.Xnor",
+     5,
+     10
+    ],
+    [
+     "Gate.Xor",
+     0,
+     12
+    ],
+    [
+     "Gate.Xor",
+     13,
+     14
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     9
+    ],
+    [
+     "Gate.Xor",
+     1,
+     4
+    ],
+    [
+     "Gate.Xor",
+     6,
+     10
+    ]
+   ],
+   "episodes": 698727,
+   "total_s": 120.00073789999988,
+   "trace": [
+    [
+     502440,
+     87.07474269999966,
+     15
+    ]
+   ]
+  },
+  {
+   "task": "0x0eda",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s0.pt",
+   "seed": 0,
+   "best": 6,
+   "netlist": [
+    [
+     "Gate.Nand",
+     2,
+     3
+    ],
+    [
+     "Gate.Xor",
+     0,
+     2
+    ],
+    [
+     "Gate.Xor",
+     2,
+     3
+    ],
+    [
+     "Gate.And",
+     1,
+     6
+    ],
+    [
+     "Gate.And",
+     4,
+     5
+    ],
+    [
+     "Gate.Or",
+     7,
+     8
+    ]
+   ],
+   "episodes": 2,
+   "total_s": 0.25855849999970815,
+   "trace": [
+    [
+     1,
+     0.2557280000000901,
+     6
+    ]
+   ]
+  },
+  {
+   "task": "0x0eda",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s0.pt",
+   "seed": 1,
+   "best": 6,
+   "netlist": [
+    [
+     "Gate.Xor",
+     2,
+     3
+    ],
+    [
+     "Gate.Xor",
+     0,
+     2
+    ],
+    [
+     "Gate.Nand",
+     2,
+     3
+    ],
+    [
+     "Gate.And",
+     1,
+     4
+    ],
+    [
+     "Gate.Or",
+     5,
+     7
+    ],
+    [
+     "Gate.And",
+     6,
+     8
+    ]
+   ],
+   "episodes": 381,
+   "total_s": 3.1528189999999086,
+   "trace": [
+    [
+     1,
+     0.3632192999994004,
+     7
+    ],
+    [
+     381,
+     3.1525841999991826,
+     6
+    ]
+   ]
+  },
+  {
+   "task": "0x0eda",
+   "opt": 6,
+   "method": "greedy",
+   "net": "results/guided_net_s0.pt",
+   "seed": 0,
+   "best": 9,
+   "episodes": 1,
+   "total_s": 0.012949099999786995,
+   "trace": []
+  },
+  {
+   "task": "0x0eda",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s1.pt",
+   "seed": 0,
+   "best": 6,
+   "netlist": [
+    [
+     "Gate.Xor",
+     0,
+     2
+    ],
+    [
+     "Gate.Xor",
+     2,
+     3
+    ],
+    [
+     "Gate.Or",
+     1,
+     4
+    ],
+    [
+     "Gate.And",
+     5,
+     6
+    ],
+    [
+     "Gate.And",
+     0,
+     4
+    ],
+    [
+     "Gate.Or",
+     7,
+     8
+    ]
+   ],
+   "episodes": 8904,
+   "total_s": 91.7707776999996,
+   "trace": [
+    [
+     1,
+     0.3567749999992884,
+     7
+    ],
+    [
+     8900,
+     91.7694348999994,
+     6
+    ]
+   ]
+  },
+  {
+   "task": "0x0eda",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s1.pt",
+   "seed": 1,
+   "best": 6,
+   "netlist": [
+    [
+     "Gate.Xor",
+     0,
+     2
+    ],
+    [
+     "Gate.Xor",
+     2,
+     3
+    ],
+    [
+     "Gate.Nand",
+     2,
+     3
+    ],
+    [
+     "Gate.And",
+     1,
+     5
+    ],
+    [
+     "Gate.Or",
+     4,
+     7
+    ],
+    [
+     "Gate.And",
+     6,
+     8
+    ]
+   ],
+   "episodes": 2709,
+   "total_s": 27.081583500000306,
+   "trace": [
+    [
+     1,
+     0.3591528000006292,
+     7
+    ],
+    [
+     2703,
+     27.079734100000678,
+     6
+    ]
+   ]
+  },
+  {
+   "task": "0x0eda",
+   "opt": 6,
+   "method": "greedy",
+   "net": "results/guided_net_s1.pt",
+   "seed": 0,
+   "best": 9,
+   "episodes": 1,
+   "total_s": 0.015598699999827659,
+   "trace": []
+  },
+  {
+   "task": "0xf28d",
+   "opt": 6,
+   "method": "uniform",
+   "net": null,
+   "seed": 0,
+   "best": 10,
+   "netlist": [
+    [
+     "Gate.And",
+     1,
+     2
+    ],
+    [
+     "Gate.Nand",
+     0,
+     4
+    ],
+    [
+     "Gate.And",
+     3,
+     5
+    ],
+    [
+     "Gate.Nand",
+     1,
+     1
+    ],
+    [
+     "Gate.Nor",
+     2,
+     3
+    ],
+    [
+     "Gate.Nor",
+     0,
+     2
+    ],
+    [
+     "Gate.Or",
+     0,
+     4
+    ],
+    [
+     "Gate.Nand",
+     0,
+     1
+    ],
+    [
+     "Gate.Xor",
+     9,
+     11
+    ],
+    [
+     "Gate.Xnor",
+     6,
+     12
+    ]
+   ],
+   "episodes": 703150,
+   "total_s": 120.00004699999954,
+   "trace": [
+    [
+     101904,
+     17.338673199999903,
+     15
+    ],
+    [
+     170252,
+     28.77925529999993,
+     14
+    ],
+    [
+     170703,
+     28.85753079999995,
+     10
+    ]
+   ]
+  },
+  {
+   "task": "0xf28d",
+   "opt": 6,
+   "method": "uniform",
+   "net": null,
+   "seed": 1,
+   "best": 9,
+   "netlist": [
+    [
+     "Gate.Or",
+     0,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     1,
+     2
+    ],
+    [
+     "Gate.And",
+     0,
+     5
+    ],
+    [
+     "Gate.Nand",
+     1,
+     6
+    ],
+    [
+     "Gate.Xor",
+     2,
+     6
+    ],
+    [
+     "Gate.And",
+     3,
+     7
+    ],
+    [
+     "Gate.Nor",
+     0,
+     2
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     2
+    ],
+    [
+     "Gate.Xnor",
+     8,
+     9
+    ]
+   ],
+   "episodes": 702656,
+   "total_s": 120.00008040000012,
+   "trace": [
+    [
+     78626,
+     13.467823199999657,
+     15
+    ],
+    [
+     130167,
+     22.178926699999465,
+     9
+    ]
+   ]
+  },
+  {
+   "task": "0xf28d",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s0.pt",
+   "seed": 0,
+   "best": 8,
+   "netlist": [
+    [
+     "Gate.Xnor",
+     2,
+     3
+    ],
+    [
+     "Gate.Xor",
+     0,
+     4
+    ],
+    [
+     "Gate.Or",
+     0,
+     4
+    ],
+    [
+     "Gate.Or",
+     1,
+     5
+    ],
+    [
+     "Gate.And",
+     4,
+     7
+    ],
+    [
+     "Gate.Xor",
+     1,
+     3
+    ],
+    [
+     "Gate.Or",
+     8,
+     9
+    ],
+    [
+     "Gate.And",
+     6,
+     10
+    ]
+   ],
+   "episodes": 9553,
+   "total_s": 120.05339240000012,
+   "trace": [
+    [
+     1,
+     0.677331800000502,
+     10
+    ],
+    [
+     541,
+     6.247411600000305,
+     9
+    ],
+    [
+     6276,
+     81.37809329999982,
+     8
+    ]
+   ]
+  },
+  {
+   "task": "0xf28d",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s0.pt",
+   "seed": 1,
+   "best": 7,
+   "netlist": [
+    [
+     "Gate.Xnor",
+     1,
+     2
+    ],
+    [
+     "Gate.Xnor",
+     2,
+     3
+    ],
+    [
+     "Gate.Or",
+     4,
+     5
+    ],
+    [
+     "Gate.And",
+     1,
+     5
+    ],
+    [
+     "Gate.Nand",
+     0,
+     4
+    ],
+    [
+     "Gate.Xnor",
+     5,
+     8
+    ],
+    [
+     "Gate.Or",
+     7,
+     9
+    ]
+   ],
+   "episodes": 9640,
+   "total_s": 120.15763340000012,
+   "trace": [
+    [
+     1,
+     0.6990226999996594,
+     10
+    ],
+    [
+     1792,
+     21.63856719999967,
+     8
+    ],
+    [
+     4013,
+     50.73237689999951,
+     7
+    ]
+   ]
+  },
+  {
+   "task": "0xf28d",
+   "opt": 6,
+   "method": "greedy",
+   "net": "results/guided_net_s0.pt",
+   "seed": 0,
+   "best": 13,
+   "episodes": 1,
+   "total_s": 0.0191820000000007,
+   "trace": []
+  },
+  {
+   "task": "0xf28d",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s1.pt",
+   "seed": 0,
+   "best": 8,
+   "netlist": [
+    [
+     "Gate.Xnor",
+     2,
+     3
+    ],
+    [
+     "Gate.Xor",
+     1,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     5
+    ],
+    [
+     "Gate.Or",
+     4,
+     6
+    ],
+    [
+     "Gate.Or",
+     3,
+     6
+    ],
+    [
+     "Gate.And",
+     4,
+     8
+    ],
+    [
+     "Gate.Or",
+     5,
+     9
+    ],
+    [
+     "Gate.And",
+     7,
+     10
+    ]
+   ],
+   "episodes": 9942,
+   "total_s": 120.1302055999995,
+   "trace": [
+    [
+     1,
+     0.5526254999995217,
+     9
+    ],
+    [
+     517,
+     5.486944199999925,
+     8
+    ]
+   ]
+  },
+  {
+   "task": "0xf28d",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s1.pt",
+   "seed": 1,
+   "best": 8,
+   "netlist": [
+    [
+     "Gate.Xnor",
+     2,
+     3
+    ],
+    [
+     "Gate.Xor",
+     0,
+     4
+    ],
+    [
+     "Gate.Or",
+     1,
+     3
+    ],
+    [
+     "Gate.And",
+     4,
+     6
+    ],
+    [
+     "Gate.Xor",
+     1,
+     3
+    ],
+    [
+     "Gate.Or",
+     4,
+     8
+    ],
+    [
+     "Gate.And",
+     5,
+     9
+    ],
+    [
+     "Gate.Or",
+     7,
+     10
+    ]
+   ],
+   "episodes": 10061,
+   "total_s": 120.01482659999965,
+   "trace": [
+    [
+     1,
+     0.45093999999971857,
+     8
+    ]
+   ]
+  },
+  {
+   "task": "0xf28d",
+   "opt": 6,
+   "method": "greedy",
+   "net": "results/guided_net_s1.pt",
+   "seed": 0,
+   "best": 15,
+   "episodes": 1,
+   "total_s": 0.018273499999850173,
+   "trace": []
+  },
+  {
+   "task": "0x6b0e",
+   "opt": 6,
+   "method": "uniform",
+   "net": null,
+   "seed": 0,
+   "best": 13,
+   "netlist": [
+    [
+     "Gate.Or",
+     1,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     1
+    ],
+    [
+     "Gate.Xor",
+     0,
+     4
+    ],
+    [
+     "Gate.Nor",
+     3,
+     5
+    ],
+    [
+     "Gate.Or",
+     2,
+     6
+    ],
+    [
+     "Gate.Nor",
+     1,
+     8
+    ],
+    [
+     "Gate.Or",
+     2,
+     4
+    ],
+    [
+     "Gate.Nand",
+     2,
+     4
+    ],
+    [
+     "Gate.Xor",
+     0,
+     9
+    ],
+    [
+     "Gate.And",
+     4,
+     5
+    ],
+    [
+     "Gate.Xnor",
+     2,
+     7
+    ],
+    [
+     "Gate.Xor",
+     12,
+     14
+    ],
+    [
+     "Gate.Xor",
+     1,
+     15
+    ]
+   ],
+   "episodes": 709008,
+   "total_s": 120.00004850000005,
+   "trace": [
+    [
+     154578,
+     26.1866241000007,
+     13
+    ]
+   ]
+  },
+  {
+   "task": "0x6b0e",
+   "opt": 6,
+   "method": "uniform",
+   "net": null,
+   "seed": 1,
+   "best": 11,
+   "netlist": [
+    [
+     "Gate.Xnor",
+     0,
+     3
+    ],
+    [
+     "Gate.And",
+     0,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     1,
+     4
+    ],
+    [
+     "Gate.Nand",
+     3,
+     6
+    ],
+    [
+     "Gate.Or",
+     1,
+     5
+    ],
+    [
+     "Gate.Or",
+     3,
+     4
+    ],
+    [
+     "Gate.And",
+     2,
+     4
+    ],
+    [
+     "Gate.Xor",
+     7,
+     10
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     11
+    ],
+    [
+     "Gate.Or",
+     6,
+     12
+    ],
+    [
+     "Gate.Xor",
+     2,
+     13
+    ]
+   ],
+   "episodes": 700221,
+   "total_s": 120.00016070000038,
+   "trace": [
+    [
+     157064,
+     26.603725699999814,
+     11
+    ]
+   ]
+  },
+  {
+   "task": "0x6b0e",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s0.pt",
+   "seed": 0,
+   "best": 8,
+   "netlist": [
+    [
+     "Gate.Xor",
+     0,
+     2
+    ],
+    [
+     "Gate.Xor",
+     1,
+     3
+    ],
+    [
+     "Gate.Xor",
+     4,
+     5
+    ],
+    [
+     "Gate.Or",
+     4,
+     5
+    ],
+    [
+     "Gate.Xor",
+     2,
+     7
+    ],
+    [
+     "Gate.And",
+     3,
+     6
+    ],
+    [
+     "Gate.And",
+     7,
+     8
+    ],
+    [
+     "Gate.Or",
+     9,
+     10
+    ]
+   ],
+   "episodes": 10967,
+   "total_s": 120.27923720000035,
+   "trace": [
+    [
+     1,
+     0.41315100000065286,
+     8
+    ]
+   ]
+  },
+  {
+   "task": "0x6b0e",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s0.pt",
+   "seed": 1,
+   "best": 8,
+   "netlist": [
+    [
+     "Gate.Nand",
+     2,
+     2
+    ],
+    [
+     "Gate.Xor",
+     3,
+     4
+    ],
+    [
+     "Gate.Xnor",
+     1,
+     5
+    ],
+    [
+     "Gate.Xor",
+     0,
+     6
+    ],
+    [
+     "Gate.Or",
+     3,
+     4
+    ],
+    [
+     "Gate.And",
+     4,
+     6
+    ],
+    [
+     "Gate.And",
+     7,
+     8
+    ],
+    [
+     "Gate.Or",
+     9,
+     10
+    ]
+   ],
+   "episodes": 10995,
+   "total_s": 120.28484190000017,
+   "trace": [
+    [
+     1,
+     0.430137399999694,
+     8
+    ]
+   ]
+  },
+  {
+   "task": "0x6b0e",
+   "opt": 6,
+   "method": "greedy",
+   "net": "results/guided_net_s0.pt",
+   "seed": 0,
+   "best": 9,
+   "episodes": 1,
+   "total_s": 0.009526499999992666,
+   "trace": []
+  },
+  {
+   "task": "0x6b0e",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s1.pt",
+   "seed": 0,
+   "best": 7,
+   "netlist": [
+    [
+     "Gate.Xnor",
+     0,
+     2
+    ],
+    [
+     "Gate.Xnor",
+     1,
+     4
+    ],
+    [
+     "Gate.Xor",
+     3,
+     5
+    ],
+    [
+     "Gate.Nand",
+     2,
+     5
+    ],
+    [
+     "Gate.And",
+     6,
+     7
+    ],
+    [
+     "Gate.Nor",
+     2,
+     4
+    ],
+    [
+     "Gate.Or",
+     8,
+     9
+    ]
+   ],
+   "episodes": 9595,
+   "total_s": 120.00579779999953,
+   "trace": [
+    [
+     1,
+     0.5000264000000243,
+     8
+    ],
+    [
+     4281,
+     51.253328699999656,
+     7
+    ]
+   ]
+  },
+  {
+   "task": "0x6b0e",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s1.pt",
+   "seed": 1,
+   "best": 7,
+   "netlist": [
+    [
+     "Gate.Xor",
+     0,
+     2
+    ],
+    [
+     "Gate.Xor",
+     1,
+     4
+    ],
+    [
+     "Gate.Xor",
+     3,
+     5
+    ],
+    [
+     "Gate.And",
+     0,
+     4
+    ],
+    [
+     "Gate.Or",
+     6,
+     7
+    ],
+    [
+     "Gate.Nand",
+     2,
+     5
+    ],
+    [
+     "Gate.And",
+     8,
+     9
+    ]
+   ],
+   "episodes": 9615,
+   "total_s": 120.00310399999944,
+   "trace": [
+    [
+     1,
+     0.5774995000001582,
+     8
+    ],
+    [
+     1729,
+     20.20049459999973,
+     7
+    ]
+   ]
+  },
+  {
+   "task": "0x6b0e",
+   "opt": 6,
+   "method": "greedy",
+   "net": "results/guided_net_s1.pt",
+   "seed": 0,
+   "best": null,
+   "episodes": 1,
+   "total_s": 0.0321129000003566,
+   "trace": []
+  },
+  {
+   "task": "0x6514",
+   "opt": 6,
+   "method": "uniform",
+   "net": null,
+   "seed": 0,
+   "best": 11,
+   "netlist": [
+    [
+     "Gate.Xnor",
+     1,
+     2
+    ],
+    [
+     "Gate.Xor",
+     3,
+     4
+    ],
+    [
+     "Gate.Nand",
+     5,
+     5
+    ],
+    [
+     "Gate.Nor",
+     2,
+     6
+    ],
+    [
+     "Gate.Xor",
+     0,
+     3
+    ],
+    [
+     "Gate.And",
+     1,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     7
+    ],
+    [
+     "Gate.Or",
+     3,
+     10
+    ],
+    [
+     "Gate.Xor",
+     5,
+     10
+    ],
+    [
+     "Gate.Nand",
+     3,
+     12
+    ],
+    [
+     "Gate.And",
+     11,
+     12
+    ]
+   ],
+   "episodes": 707565,
+   "total_s": 120.00016289999985,
+   "trace": [
+    [
+     521307,
+     86.9544163999999,
+     11
+    ]
+   ]
+  },
+  {
+   "task": "0x6514",
+   "opt": 6,
+   "method": "uniform",
+   "net": null,
+   "seed": 1,
+   "best": 11,
+   "netlist": [
+    [
+     "Gate.Xor",
+     1,
+     2
+    ],
+    [
+     "Gate.Nor",
+     3,
+     4
+    ],
+    [
+     "Gate.Nor",
+     0,
+     5
+    ],
+    [
+     "Gate.Xor",
+     3,
+     4
+    ],
+    [
+     "Gate.Nand",
+     2,
+     3
+    ],
+    [
+     "Gate.Nor",
+     6,
+     7
+    ],
+    [
+     "Gate.Nor",
+     1,
+     8
+    ],
+    [
+     "Gate.Nor",
+     2,
+     9
+    ],
+    [
+     "Gate.Nand",
+     0,
+     5
+    ],
+    [
+     "Gate.Xor",
+     7,
+     11
+    ],
+    [
+     "Gate.Xor",
+     6,
+     10
+    ]
+   ],
+   "episodes": 708775,
+   "total_s": 120.0007655999998,
+   "trace": [
+    [
+     260155,
+     43.293726899999456,
+     11
+    ]
+   ]
+  },
+  {
+   "task": "0x6514",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s0.pt",
+   "seed": 0,
+   "best": 8,
+   "netlist": [
+    [
+     "Gate.Xor",
+     1,
+     2
+    ],
+    [
+     "Gate.And",
+     1,
+     4
+    ],
+    [
+     "Gate.Xor",
+     3,
+     4
+    ],
+    [
+     "Gate.Xor",
+     0,
+     6
+    ],
+    [
+     "Gate.Xor",
+     5,
+     7
+    ],
+    [
+     "Gate.And",
+     6,
+     7
+    ],
+    [
+     "Gate.And",
+     3,
+     8
+    ],
+    [
+     "Gate.Or",
+     9,
+     10
+    ]
+   ],
+   "episodes": 8300,
+   "total_s": 120.13111209999988,
+   "trace": [
+    [
+     1,
+     0.5597569000001386,
+     9
+    ],
+    [
+     257,
+     2.978434699999525,
+     8
+    ]
+   ]
+  },
+  {
+   "task": "0x6514",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s0.pt",
+   "seed": 1,
+   "best": 8,
+   "netlist": [
+    [
+     "Gate.And",
+     2,
+     3
+    ],
+    [
+     "Gate.Xor",
+     1,
+     2
+    ],
+    [
+     "Gate.Xor",
+     3,
+     5
+    ],
+    [
+     "Gate.Xor",
+     0,
+     6
+    ],
+    [
+     "Gate.And",
+     6,
+     7
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     4
+    ],
+    [
+     "Gate.And",
+     5,
+     9
+    ],
+    [
+     "Gate.Or",
+     8,
+     10
+    ]
+   ],
+   "episodes": 7852,
+   "total_s": 120.1968611000002,
+   "trace": [
+    [
+     1,
+     0.6480228999998872,
+     10
+    ],
+    [
+     258,
+     2.859989000000496,
+     8
+    ]
+   ]
+  },
+  {
+   "task": "0x6514",
+   "opt": 6,
+   "method": "greedy",
+   "net": "results/guided_net_s0.pt",
+   "seed": 0,
+   "best": 10,
+   "episodes": 1,
+   "total_s": 0.018676099999538565,
+   "trace": []
+  },
+  {
+   "task": "0x6514",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s1.pt",
+   "seed": 0,
+   "best": 8,
+   "netlist": [
+    [
+     "Gate.Xor",
+     1,
+     2
+    ],
+    [
+     "Gate.Xor",
+     3,
+     4
+    ],
+    [
+     "Gate.Xor",
+     0,
+     5
+    ],
+    [
+     "Gate.And",
+     5,
+     6
+    ],
+    [
+     "Gate.Nor",
+     2,
+     5
+    ],
+    [
+     "Gate.Xor",
+     6,
+     8
+    ],
+    [
+     "Gate.And",
+     4,
+     9
+    ],
+    [
+     "Gate.Or",
+     7,
+     10
+    ]
+   ],
+   "episodes": 7859,
+   "total_s": 120.04605809999975,
+   "trace": [
+    [
+     1,
+     0.621968200000083,
+     9
+    ],
+    [
+     1701,
+     24.504186999999547,
+     8
+    ]
+   ]
+  },
+  {
+   "task": "0x6514",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s1.pt",
+   "seed": 1,
+   "best": 8,
+   "netlist": [
+    [
+     "Gate.Xor",
+     2,
+     3
+    ],
+    [
+     "Gate.Xor",
+     1,
+     4
+    ],
+    [
+     "Gate.Xor",
+     0,
+     5
+    ],
+    [
+     "Gate.And",
+     5,
+     6
+    ],
+    [
+     "Gate.Nor",
+     2,
+     5
+    ],
+    [
+     "Gate.Xor",
+     6,
+     8
+    ],
+    [
+     "Gate.And",
+     3,
+     9
+    ],
+    [
+     "Gate.Or",
+     7,
+     10
+    ]
+   ],
+   "episodes": 7991,
+   "total_s": 120.13802810000016,
+   "trace": [
+    [
+     1,
+     0.8393052000001262,
+     10
+    ],
+    [
+     1546,
+     24.162119300000086,
+     8
+    ]
+   ]
+  },
+  {
+   "task": "0x6514",
+   "opt": 6,
+   "method": "greedy",
+   "net": "results/guided_net_s1.pt",
+   "seed": 0,
+   "best": null,
+   "episodes": 1,
+   "total_s": 0.020636600000216276,
+   "trace": []
+  },
+  {
+   "task": "0x8d12",
+   "opt": 6,
+   "method": "uniform",
+   "net": null,
+   "seed": 0,
+   "best": 15,
+   "netlist": [
+    [
+     "Gate.Xor",
+     1,
+     2
+    ],
+    [
+     "Gate.Nand",
+     1,
+     1
+    ],
+    [
+     "Gate.And",
+     0,
+     3
+    ],
+    [
+     "Gate.Or",
+     0,
+     2
+    ],
+    [
+     "Gate.Xnor",
+     6,
+     7
+    ],
+    [
+     "Gate.And",
+     3,
+     8
+    ],
+    [
+     "Gate.Xor",
+     0,
+     2
+    ],
+    [
+     "Gate.And",
+     3,
+     4
+    ],
+    [
+     "Gate.Xor",
+     0,
+     6
+    ],
+    [
+     "Gate.Nor",
+     6,
+     11
+    ],
+    [
+     "Gate.Xor",
+     10,
+     11
+    ],
+    [
+     "Gate.Nor",
+     0,
+     4
+    ],
+    [
+     "Gate.Nor",
+     10,
+     15
+    ],
+    [
+     "Gate.Nand",
+     5,
+     14
+    ],
+    [
+     "Gate.Xnor",
+     9,
+     17
+    ]
+   ],
+   "episodes": 646458,
+   "total_s": 120.00012359999982,
+   "trace": [
+    [
+     57294,
+     10.979297300000326,
+     15
+    ]
+   ]
+  },
+  {
+   "task": "0x8d12",
+   "opt": 6,
+   "method": "uniform",
+   "net": null,
+   "seed": 1,
+   "best": 10,
+   "netlist": [
+    [
+     "Gate.Xnor",
+     0,
+     1
+    ],
+    [
+     "Gate.Xor",
+     0,
+     1
+    ],
+    [
+     "Gate.Xor",
+     2,
+     5
+    ],
+    [
+     "Gate.Or",
+     4,
+     6
+    ],
+    [
+     "Gate.Nor",
+     3,
+     6
+    ],
+    [
+     "Gate.Xor",
+     3,
+     6
+    ],
+    [
+     "Gate.And",
+     1,
+     6
+    ],
+    [
+     "Gate.Nand",
+     7,
+     9
+    ],
+    [
+     "Gate.And",
+     3,
+     9
+    ],
+    [
+     "Gate.Xnor",
+     10,
+     11
+    ]
+   ],
+   "episodes": 663213,
+   "total_s": 120.0000742000002,
+   "trace": [
+    [
+     169056,
+     31.094026300000223,
+     15
+    ],
+    [
+     193594,
+     35.63084239999989,
+     10
+    ]
+   ]
+  },
+  {
+   "task": "0x8d12",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s0.pt",
+   "seed": 0,
+   "best": 8,
+   "netlist": [
+    [
+     "Gate.Xnor",
+     1,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     4
+    ],
+    [
+     "Gate.Xor",
+     2,
+     5
+    ],
+    [
+     "Gate.And",
+     5,
+     6
+    ],
+    [
+     "Gate.Xor",
+     1,
+     6
+    ],
+    [
+     "Gate.And",
+     3,
+     7
+    ],
+    [
+     "Gate.And",
+     4,
+     8
+    ],
+    [
+     "Gate.Or",
+     9,
+     10
+    ]
+   ],
+   "episodes": 8441,
+   "total_s": 120.12985469999967,
+   "trace": [
+    [
+     1,
+     0.571333500000037,
+     9
+    ],
+    [
+     1657,
+     26.224889099999928,
+     8
+    ]
+   ]
+  },
+  {
+   "task": "0x8d12",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s0.pt",
+   "seed": 1,
+   "best": 8,
+   "netlist": [
+    [
+     "Gate.Xnor",
+     1,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     4
+    ],
+    [
+     "Gate.Xor",
+     2,
+     5
+    ],
+    [
+     "Gate.And",
+     3,
+     5
+    ],
+    [
+     "Gate.Xor",
+     1,
+     6
+    ],
+    [
+     "Gate.And",
+     6,
+     7
+    ],
+    [
+     "Gate.And",
+     4,
+     8
+    ],
+    [
+     "Gate.Or",
+     9,
+     10
+    ]
+   ],
+   "episodes": 8478,
+   "total_s": 120.08225130000028,
+   "trace": [
+    [
+     1,
+     0.5894606000001659,
+     9
+    ],
+    [
+     2048,
+     31.99459560000014,
+     8
+    ]
+   ]
+  },
+  {
+   "task": "0x8d12",
+   "opt": 6,
+   "method": "greedy",
+   "net": "results/guided_net_s0.pt",
+   "seed": 0,
+   "best": 10,
+   "episodes": 1,
+   "total_s": 0.027658599999995204,
+   "trace": []
+  },
+  {
+   "task": "0x8d12",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s1.pt",
+   "seed": 0,
+   "best": 8,
+   "netlist": [
+    [
+     "Gate.Xnor",
+     0,
+     1
+    ],
+    [
+     "Gate.Xnor",
+     2,
+     4
+    ],
+    [
+     "Gate.Xor",
+     2,
+     3
+    ],
+    [
+     "Gate.Xor",
+     0,
+     6
+    ],
+    [
+     "Gate.And",
+     4,
+     6
+    ],
+    [
+     "Gate.And",
+     5,
+     7
+    ],
+    [
+     "Gate.And",
+     3,
+     8
+    ],
+    [
+     "Gate.Or",
+     9,
+     10
+    ]
+   ],
+   "episodes": 8448,
+   "total_s": 120.21105410000018,
+   "trace": [
+    [
+     1,
+     0.4805694999995467,
+     8
+    ]
+   ]
+  },
+  {
+   "task": "0x8d12",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s1.pt",
+   "seed": 1,
+   "best": 8,
+   "netlist": [
+    [
+     "Gate.Xnor",
+     1,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     4
+    ],
+    [
+     "Gate.Xor",
+     2,
+     5
+    ],
+    [
+     "Gate.And",
+     3,
+     5
+    ],
+    [
+     "Gate.And",
+     6,
+     7
+    ],
+    [
+     "Gate.Xor",
+     1,
+     6
+    ],
+    [
+     "Gate.And",
+     4,
+     9
+    ],
+    [
+     "Gate.Or",
+     8,
+     10
+    ]
+   ],
+   "episodes": 8295,
+   "total_s": 120.29208870000002,
+   "trace": [
+    [
+     1,
+     0.7415205999996033,
+     8
+    ]
+   ]
+  },
+  {
+   "task": "0x8d12",
+   "opt": 6,
+   "method": "greedy",
+   "net": "results/guided_net_s1.pt",
+   "seed": 0,
+   "best": null,
+   "episodes": 1,
+   "total_s": 0.03209160000005795,
+   "trace": []
+  },
+  {
+   "task": "0x1fb2",
+   "opt": 6,
+   "method": "uniform",
+   "net": null,
+   "seed": 0,
+   "best": null,
+   "netlist": null,
+   "episodes": 654008,
+   "total_s": 120.00001840000004,
+   "trace": []
+  },
+  {
+   "task": "0x1fb2",
+   "opt": 6,
+   "method": "uniform",
+   "net": null,
+   "seed": 1,
+   "best": null,
+   "netlist": null,
+   "episodes": 647621,
+   "total_s": 120.00000499999987,
+   "trace": []
+  },
+  {
+   "task": "0x1fb2",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s0.pt",
+   "seed": 0,
+   "best": 8,
+   "netlist": [
+    [
+     "Gate.Xor",
+     2,
+     3
+    ],
+    [
+     "Gate.Nand",
+     0,
+     4
+    ],
+    [
+     "Gate.Nand",
+     1,
+     5
+    ],
+    [
+     "Gate.And",
+     4,
+     6
+    ],
+    [
+     "Gate.Or",
+     4,
+     6
+    ],
+    [
+     "Gate.Xor",
+     0,
+     3
+    ],
+    [
+     "Gate.Or",
+     7,
+     9
+    ],
+    [
+     "Gate.And",
+     8,
+     10
+    ]
+   ],
+   "episodes": 7592,
+   "total_s": 120.28561179999997,
+   "trace": [
+    [
+     1,
+     0.6627684999994017,
+     10
+    ],
+    [
+     258,
+     3.038232199999584,
+     9
+    ],
+    [
+     1567,
+     21.039682900000116,
+     8
+    ]
+   ]
+  },
+  {
+   "task": "0x1fb2",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s0.pt",
+   "seed": 1,
+   "best": 8,
+   "netlist": [
+    [
+     "Gate.Xor",
+     2,
+     3
+    ],
+    [
+     "Gate.Nand",
+     1,
+     4
+    ],
+    [
+     "Gate.And",
+     2,
+     5
+    ],
+    [
+     "Gate.Xor",
+     0,
+     6
+    ],
+    [
+     "Gate.Xor",
+     3,
+     6
+    ],
+    [
+     "Gate.Xor",
+     1,
+     5
+    ],
+    [
+     "Gate.Or",
+     7,
+     8
+    ],
+    [
+     "Gate.And",
+     9,
+     10
+    ]
+   ],
+   "episodes": 7093,
+   "total_s": 120.22498339999947,
+   "trace": [
+    [
+     1,
+     0.604798800000026,
+     9
+    ],
+    [
+     2296,
+     31.15375479999966,
+     8
+    ]
+   ]
+  },
+  {
+   "task": "0x1fb2",
+   "opt": 6,
+   "method": "greedy",
+   "net": "results/guided_net_s0.pt",
+   "seed": 0,
+   "best": null,
+   "episodes": 1,
+   "total_s": 0.01929649999965477,
+   "trace": []
+  },
+  {
+   "task": "0x1fb2",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s1.pt",
+   "seed": 0,
+   "best": 9,
+   "netlist": [
+    [
+     "Gate.Xor",
+     0,
+     3
+    ],
+    [
+     "Gate.Xor",
+     2,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     1,
+     4
+    ],
+    [
+     "Gate.Nor",
+     1,
+     6
+    ],
+    [
+     "Gate.Or",
+     5,
+     7
+    ],
+    [
+     "Gate.Nand",
+     1,
+     2
+    ],
+    [
+     "Gate.And",
+     4,
+     8
+    ],
+    [
+     "Gate.And",
+     8,
+     9
+    ],
+    [
+     "Gate.Or",
+     10,
+     11
+    ]
+   ],
+   "episodes": 6989,
+   "total_s": 120.0400080999998,
+   "trace": [
+    [
+     1,
+     0.7293181999993976,
+     10
+    ],
+    [
+     261,
+     3.3167081999999937,
+     9
+    ]
+   ]
+  },
+  {
+   "task": "0x1fb2",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s1.pt",
+   "seed": 1,
+   "best": 8,
+   "netlist": [
+    [
+     "Gate.Xor",
+     2,
+     3
+    ],
+    [
+     "Gate.Xor",
+     0,
+     3
+    ],
+    [
+     "Gate.Or",
+     0,
+     3
+    ],
+    [
+     "Gate.Or",
+     4,
+     5
+    ],
+    [
+     "Gate.And",
+     4,
+     6
+    ],
+    [
+     "Gate.Xnor",
+     1,
+     8
+    ],
+    [
+     "Gate.Or",
+     8,
+     9
+    ],
+    [
+     "Gate.And",
+     7,
+     10
+    ]
+   ],
+   "episodes": 7074,
+   "total_s": 120.13128169999982,
+   "trace": [
+    [
+     1,
+     0.7408895999997185,
+     10
+    ],
+    [
+     257,
+     2.855430699999488,
+     9
+    ],
+    [
+     3878,
+     60.40247309999995,
+     8
+    ]
+   ]
+  },
+  {
+   "task": "0x1fb2",
+   "opt": 6,
+   "method": "greedy",
+   "net": "results/guided_net_s1.pt",
+   "seed": 0,
+   "best": 14,
+   "episodes": 1,
+   "total_s": 0.019034699999792792,
+   "trace": []
+  },
+  {
+   "task": "0x90c2",
+   "opt": 6,
+   "method": "uniform",
+   "net": null,
+   "seed": 0,
+   "best": null,
+   "netlist": null,
+   "episodes": 601573,
+   "total_s": 120.00000689999979,
+   "trace": []
+  },
+  {
+   "task": "0x90c2",
+   "opt": 6,
+   "method": "uniform",
+   "net": null,
+   "seed": 1,
+   "best": null,
+   "netlist": null,
+   "episodes": 598371,
+   "total_s": 120.0000043,
+   "trace": []
+  },
+  {
+   "task": "0x90c2",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s0.pt",
+   "seed": 0,
+   "best": 8,
+   "netlist": [
+    [
+     "Gate.And",
+     0,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     1,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     5
+    ],
+    [
+     "Gate.Xor",
+     2,
+     5
+    ],
+    [
+     "Gate.Xor",
+     4,
+     7
+    ],
+    [
+     "Gate.And",
+     6,
+     8
+    ],
+    [
+     "Gate.And",
+     2,
+     8
+    ],
+    [
+     "Gate.Or",
+     9,
+     10
+    ]
+   ],
+   "episodes": 7190,
+   "total_s": 120.1953641,
+   "trace": [
+    [
+     1,
+     0.897639199999503,
+     9
+    ],
+    [
+     1032,
+     12.936066899999787,
+     8
+    ]
+   ]
+  },
+  {
+   "task": "0x90c2",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s0.pt",
+   "seed": 1,
+   "best": 7,
+   "netlist": [
+    [
+     "Gate.Xor",
+     0,
+     3
+    ],
+    [
+     "Gate.And",
+     0,
+     4
+    ],
+    [
+     "Gate.Xor",
+     1,
+     4
+    ],
+    [
+     "Gate.Or",
+     2,
+     6
+    ],
+    [
+     "Gate.And",
+     2,
+     6
+    ],
+    [
+     "Gate.Xor",
+     5,
+     8
+    ],
+    [
+     "Gate.And",
+     7,
+     9
+    ]
+   ],
+   "episodes": 7084,
+   "total_s": 120.11953059999996,
+   "trace": [
+    [
+     1,
+     0.49061989999972866,
+     8
+    ],
+    [
+     513,
+     6.335137899999609,
+     7
+    ]
+   ]
+  },
+  {
+   "task": "0x90c2",
+   "opt": 6,
+   "method": "greedy",
+   "net": "results/guided_net_s0.pt",
+   "seed": 0,
+   "best": null,
+   "episodes": 1,
+   "total_s": 0.018176999999923282,
+   "trace": []
+  },
+  {
+   "task": "0x90c2",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s1.pt",
+   "seed": 0,
+   "best": 8,
+   "netlist": [
+    [
+     "Gate.Xor",
+     1,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     2,
+     3
+    ],
+    [
+     "Gate.Xor",
+     0,
+     4
+    ],
+    [
+     "Gate.And",
+     1,
+     4
+    ],
+    [
+     "Gate.Xor",
+     5,
+     7
+    ],
+    [
+     "Gate.And",
+     6,
+     8
+    ],
+    [
+     "Gate.Or",
+     7,
+     9
+    ],
+    [
+     "Gate.And",
+     8,
+     10
+    ]
+   ],
+   "episodes": 7498,
+   "total_s": 120.0974256999998,
+   "trace": [
+    [
+     1,
+     0.5349890999996205,
+     8
+    ]
+   ]
+  },
+  {
+   "task": "0x90c2",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s1.pt",
+   "seed": 1,
+   "best": 8,
+   "netlist": [
+    [
+     "Gate.Xnor",
+     0,
+     2
+    ],
+    [
+     "Gate.Xnor",
+     1,
+     4
+    ],
+    [
+     "Gate.Nor",
+     3,
+     4
+    ],
+    [
+     "Gate.And",
+     2,
+     5
+    ],
+    [
+     "Gate.Xor",
+     6,
+     7
+    ],
+    [
+     "Gate.And",
+     5,
+     8
+    ],
+    [
+     "Gate.And",
+     2,
+     8
+    ],
+    [
+     "Gate.Or",
+     9,
+     10
+    ]
+   ],
+   "episodes": 7801,
+   "total_s": 120.10937999999987,
+   "trace": [
+    [
+     1,
+     0.9659338999999818,
+     9
+    ],
+    [
+     1810,
+     29.527695400000084,
+     8
+    ]
+   ]
+  },
+  {
+   "task": "0x90c2",
+   "opt": 6,
+   "method": "greedy",
+   "net": "results/guided_net_s1.pt",
+   "seed": 0,
+   "best": 16,
+   "episodes": 1,
+   "total_s": 0.03321979999964242,
+   "trace": []
+  },
+  {
+   "task": "0x9532",
+   "opt": 6,
+   "method": "uniform",
+   "net": null,
+   "seed": 0,
+   "best": 16,
+   "netlist": [
+    [
+     "Gate.Nor",
+     0,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     1,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     1,
+     2
+    ],
+    [
+     "Gate.Or",
+     3,
+     5
+    ],
+    [
+     "Gate.Xor",
+     2,
+     4
+    ],
+    [
+     "Gate.Or",
+     1,
+     2
+    ],
+    [
+     "Gate.Or",
+     4,
+     6
+    ],
+    [
+     "Gate.Nand",
+     2,
+     8
+    ],
+    [
+     "Gate.And",
+     4,
+     5
+    ],
+    [
+     "Gate.Xor",
+     0,
+     10
+    ],
+    [
+     "Gate.Xnor",
+     9,
+     13
+    ],
+    [
+     "Gate.Or",
+     6,
+     8
+    ],
+    [
+     "Gate.Nand",
+     11,
+     13
+    ],
+    [
+     "Gate.And",
+     2,
+     10
+    ],
+    [
+     "Gate.Nand",
+     7,
+     14
+    ],
+    [
+     "Gate.Xnor",
+     3,
+     18
+    ]
+   ],
+   "episodes": 616802,
+   "total_s": 120.00014999999985,
+   "trace": [
+    [
+     116435,
+     23.93742519999978,
+     16
+    ]
+   ]
+  },
+  {
+   "task": "0x9532",
+   "opt": 6,
+   "method": "uniform",
+   "net": null,
+   "seed": 1,
+   "best": 15,
+   "netlist": [
+    [
+     "Gate.Xor",
+     0,
+     3
+    ],
+    [
+     "Gate.And",
+     0,
+     2
+    ],
+    [
+     "Gate.Xnor",
+     1,
+     3
+    ],
+    [
+     "Gate.Or",
+     1,
+     3
+    ],
+    [
+     "Gate.Xor",
+     1,
+     4
+    ],
+    [
+     "Gate.Or",
+     0,
+     6
+    ],
+    [
+     "Gate.And",
+     3,
+     9
+    ],
+    [
+     "Gate.Xor",
+     2,
+     7
+    ],
+    [
+     "Gate.And",
+     6,
+     11
+    ],
+    [
+     "Gate.Xor",
+     6,
+     10
+    ],
+    [
+     "Gate.Xor",
+     2,
+     4
+    ],
+    [
+     "Gate.Nand",
+     4,
+     8
+    ],
+    [
+     "Gate.Nand",
+     6,
+     14
+    ],
+    [
+     "Gate.Nor",
+     8,
+     11
+    ],
+    [
+     "Gate.Nand",
+     15,
+     16
+    ]
+   ],
+   "episodes": 607351,
+   "total_s": 120.00012479999987,
+   "trace": [
+    [
+     257376,
+     52.15936189999957,
+     16
+    ],
+    [
+     368223,
+     75.44223379999949,
+     15
+    ]
+   ]
+  },
+  {
+   "task": "0x9532",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s0.pt",
+   "seed": 0,
+   "best": 7,
+   "netlist": [
+    [
+     "Gate.Xor",
+     0,
+     3
+    ],
+    [
+     "Gate.Xor",
+     1,
+     4
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     5
+    ],
+    [
+     "Gate.Xor",
+     2,
+     4
+    ],
+    [
+     "Gate.And",
+     4,
+     5
+    ],
+    [
+     "Gate.And",
+     6,
+     7
+    ],
+    [
+     "Gate.Or",
+     8,
+     9
+    ]
+   ],
+   "episodes": 7792,
+   "total_s": 120.04390489999969,
+   "trace": [
+    [
+     1,
+     0.37379799999962415,
+     7
+    ]
+   ]
+  },
+  {
+   "task": "0x9532",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s0.pt",
+   "seed": 1,
+   "best": 7,
+   "netlist": [
+    [
+     "Gate.Xor",
+     0,
+     3
+    ],
+    [
+     "Gate.Xor",
+     1,
+     4
+    ],
+    [
+     "Gate.Xor",
+     2,
+     4
+    ],
+    [
+     "Gate.And",
+     4,
+     5
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     5
+    ],
+    [
+     "Gate.And",
+     6,
+     8
+    ],
+    [
+     "Gate.Or",
+     7,
+     9
+    ]
+   ],
+   "episodes": 7856,
+   "total_s": 120.04438349999964,
+   "trace": [
+    [
+     1,
+     0.42332339999938995,
+     7
+    ]
+   ]
+  },
+  {
+   "task": "0x9532",
+   "opt": 6,
+   "method": "greedy",
+   "net": "results/guided_net_s0.pt",
+   "seed": 0,
+   "best": null,
+   "episodes": 1,
+   "total_s": 0.028513899999779824,
+   "trace": []
+  },
+  {
+   "task": "0x9532",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s1.pt",
+   "seed": 0,
+   "best": 7,
+   "netlist": [
+    [
+     "Gate.Xor",
+     0,
+     3
+    ],
+    [
+     "Gate.Xor",
+     1,
+     4
+    ],
+    [
+     "Gate.And",
+     4,
+     5
+    ],
+    [
+     "Gate.Xor",
+     2,
+     4
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     5
+    ],
+    [
+     "Gate.And",
+     7,
+     8
+    ],
+    [
+     "Gate.Or",
+     6,
+     9
+    ]
+   ],
+   "episodes": 8558,
+   "total_s": 120.02768809999998,
+   "trace": [
+    [
+     1,
+     0.6522271000003457,
+     8
+    ],
+    [
+     332,
+     4.459326300000612,
+     7
+    ]
+   ]
+  },
+  {
+   "task": "0x9532",
+   "opt": 6,
+   "method": "guided",
+   "net": "results/guided_net_s1.pt",
+   "seed": 1,
+   "best": 7,
+   "netlist": [
+    [
+     "Gate.Xnor",
+     1,
+     3
+    ],
+    [
+     "Gate.Xor",
+     0,
+     4
+    ],
+    [
+     "Gate.Xor",
+     0,
+     3
+    ],
+    [
+     "Gate.Xor",
+     2,
+     6
+    ],
+    [
+     "Gate.And",
+     4,
+     7
+    ],
+    [
+     "Gate.Nor",
+     1,
+     5
+    ],
+    [
+     "Gate.Or",
+     8,
+     9
+    ]
+   ],
+   "episodes": 8481,
+   "total_s": 120.12891949999994,
+   "trace": [
+    [
+     1,
+     0.4932834000001094,
+     7
+    ]
+   ]
+  },
+  {
+   "task": "0x9532",
+   "opt": 6,
+   "method": "greedy",
+   "net": "results/guided_net_s1.pt",
+   "seed": 0,
+   "best": null,
+   "episodes": 1,
+   "total_s": 0.022805999999945925,
+   "trace": []
+  },
+  {
+   "task": "2-bit adder",
+   "opt": 7,
+   "method": "uniform",
+   "net": null,
+   "seed": 0,
+   "best": null,
+   "netlist": null,
+   "episodes": 609533,
+   "total_s": 120.00003560000005,
+   "trace": []
+  },
+  {
+   "task": "2-bit adder",
+   "opt": 7,
+   "method": "uniform",
+   "net": null,
+   "seed": 1,
+   "best": 16,
+   "netlist": [
+    [
+     "Gate.Xnor",
+     1,
+     3
+    ],
+    [
+     "Gate.Xor",
+     0,
+     2
+    ],
+    [
+     "Gate.And",
+     0,
+     2
+    ],
+    [
+     "Gate.Xor",
+     4,
+     5
+    ],
+    [
+     "Gate.Xor",
+     1,
+     4
+    ],
+    [
+     "Gate.Or",
+     0,
+     2
+    ],
+    [
+     "Gate.Xor",
+     3,
+     6
+    ],
+    [
+     "Gate.Or",
+     4,
+     10
+    ],
+    [
+     "Gate.Nand",
+     1,
+     3
+    ],
+    [
+     "Gate.Nor",
+     2,
+     8
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     13
+    ],
+    [
+     "Gate.Xor",
+     1,
+     10
+    ],
+    [
+     "Gate.Or",
+     3,
+     14
+    ],
+    [
+     "Gate.Or",
+     0,
+     13
+    ],
+    [
+     "Gate.And",
+     0,
+     12
+    ],
+    [
+     "Gate.Xnor",
+     1,
+     11
+    ]
+   ],
+   "episodes": 602873,
+   "total_s": 120.00006029999986,
+   "trace": [
+    [
+     448019,
+     87.84356019999996,
+     16
+    ]
+   ]
+  },
+  {
+   "task": "2-bit adder",
+   "opt": 7,
+   "method": "guided",
+   "net": "results/guided_net_s0.pt",
+   "seed": 0,
+   "best": 9,
+   "netlist": [
+    [
+     "Gate.Xor",
+     0,
+     2
+    ],
+    [
+     "Gate.Nand",
+     0,
+     2
+    ],
+    [
+     "Gate.Xnor",
+     1,
+     5
+    ],
+    [
+     "Gate.Xor",
+     3,
+     6
+    ],
+    [
+     "Gate.And",
+     1,
+     3
+    ],
+    [
+     "Gate.Nand",
+     7,
+     7
+    ],
+    [
+     "Gate.Xnor",
+     5,
+     8
+    ],
+    [
+     "Gate.And",
+     9,
+     10
+    ],
+    [
+     "Gate.Or",
+     8,
+     11
+    ]
+   ],
+   "episodes": 6747,
+   "total_s": 120.08128770000076,
+   "trace": [
+    [
+     1,
+     0.6523363000005702,
+     9
+    ]
+   ]
+  },
+  {
+   "task": "2-bit adder",
+   "opt": 7,
+   "method": "guided",
+   "net": "results/guided_net_s0.pt",
+   "seed": 1,
+   "best": 8,
+   "netlist": [
+    [
+     "Gate.Xor",
+     0,
+     2
+    ],
+    [
+     "Gate.And",
+     0,
+     2
+    ],
+    [
+     "Gate.Xor",
+     3,
+     5
+    ],
+    [
+     "Gate.Xor",
+     1,
+     6
+    ],
+    [
+     "Gate.And",
+     1,
+     6
+    ],
+    [
+     "Gate.Or",
+     5,
+     8
+    ],
+    [
+     "Gate.And",
+     3,
+     9
+    ],
+    [
+     "Gate.Or",
+     8,
+     10
+    ]
+   ],
+   "episodes": 6680,
+   "total_s": 120.22195890000057,
+   "trace": [
+    [
+     1,
+     0.7340463000000454,
+     9
+    ],
+    [
+     2309,
+     34.533017499999914,
+     8
+    ]
+   ]
+  },
+  {
+   "task": "2-bit adder",
+   "opt": 7,
+   "method": "greedy",
+   "net": "results/guided_net_s0.pt",
+   "seed": 0,
+   "best": 16,
+   "episodes": 1,
+   "total_s": 0.024069600000075297,
+   "trace": []
+  },
+  {
+   "task": "2-bit adder",
+   "opt": 7,
+   "method": "guided",
+   "net": "results/guided_net_s1.pt",
+   "seed": 0,
+   "best": 8,
+   "netlist": [
+    [
+     "Gate.Xor",
+     0,
+     2
+    ],
+    [
+     "Gate.And",
+     0,
+     2
+    ],
+    [
+     "Gate.Or",
+     1,
+     3
+    ],
+    [
+     "Gate.Xor",
+     3,
+     5
+    ],
+    [
+     "Gate.Xor",
+     1,
+     7
+    ],
+    [
+     "Gate.And",
+     1,
+     7
+    ],
+    [
+     "Gate.Or",
+     5,
+     9
+    ],
+    [
+     "Gate.And",
+     6,
+     10
+    ]
+   ],
+   "episodes": 6559,
+   "total_s": 120.12895350000053,
+   "trace": [
+    [
+     1,
+     0.504937499999869,
+     8
+    ]
+   ]
+  },
+  {
+   "task": "2-bit adder",
+   "opt": 7,
+   "method": "guided",
+   "net": "results/guided_net_s1.pt",
+   "seed": 1,
+   "best": 8,
+   "netlist": [
+    [
+     "Gate.Xor",
+     0,
+     2
+    ],
+    [
+     "Gate.And",
+     0,
+     2
+    ],
+    [
+     "Gate.Xnor",
+     1,
+     5
+    ],
+    [
+     "Gate.Xnor",
+     3,
+     6
+    ],
+    [
+     "Gate.Nor",
+     6,
+     7
+    ],
+    [
+     "Gate.Or",
+     5,
+     8
+    ],
+    [
+     "Gate.And",
+     1,
+     9
+    ],
+    [
+     "Gate.Or",
+     8,
+     10
+    ]
+   ],
+   "episodes": 7345,
+   "total_s": 120.20209969999996,
+   "trace": [
+    [
+     1,
+     0.8289549000000989,
+     10
+    ],
+    [
+     1541,
+     26.5558946000001,
+     9
+    ],
+    [
+     4630,
+     83.08077690000027,
+     8
+    ]
+   ]
+  },
+  {
+   "task": "2-bit adder",
+   "opt": 7,
+   "method": "greedy",
+   "net": "results/guided_net_s1.pt",
+   "seed": 0,
+   "best": 15,
+   "episodes": 1,
+   "total_s": 0.03560079999988375,
+   "trace": []
+  },
+  {
+   "task": "2-bit comparator",
+   "opt": 7,
+   "method": "uniform",
+   "net": null,
+   "seed": 0,
+   "best": null,
+   "netlist": null,
+   "episodes": 713170,
+   "total_s": 120.00002190000032,
+   "trace": []
+  },
+  {
+   "task": "2-bit comparator",
+   "opt": 7,
+   "method": "uniform",
+   "net": null,
+   "seed": 1,
+   "best": null,
+   "netlist": null,
+   "episodes": 708084,
+   "total_s": 120.0000226000002,
+   "trace": []
+  },
+  {
+   "task": "2-bit comparator",
+   "opt": 7,
+   "method": "guided",
+   "net": "results/guided_net_s0.pt",
+   "seed": 0,
+   "best": 8,
+   "netlist": [
+    [
+     "Gate.Xnor",
+     1,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     4
+    ],
+    [
+     "Gate.Xnor",
+     2,
+     5
+    ],
+    [
+     "Gate.And",
+     4,
+     6
+    ],
+    [
+     "Gate.Nor",
+     2,
+     6
+    ],
+    [
+     "Gate.And",
+     0,
+     8
+    ],
+    [
+     "Gate.Nor",
+     3,
+     4
+    ],
+    [
+     "Gate.Or",
+     9,
+     10
+    ]
+   ],
+   "episodes": 7678,
+   "total_s": 120.09728780000023,
+   "trace": [
+    [
+     1,
+     0.9111982000003991,
+     10
+    ],
+    [
+     1025,
+     17.060335099999975,
+     9
+    ],
+    [
+     1588,
+     28.35160689999975,
+     8
+    ]
+   ]
+  },
+  {
+   "task": "2-bit comparator",
+   "opt": 7,
+   "method": "guided",
+   "net": "results/guided_net_s0.pt",
+   "seed": 1,
+   "best": 8,
+   "netlist": [
+    [
+     "Gate.Xnor",
+     1,
+     3
+    ],
+    [
+     "Gate.Xnor",
+     0,
+     4
+    ],
+    [
+     "Gate.Xnor",
+     2,
+     5
+    ],
+    [
+     "Gate.And",
+     4,
+     6
+    ],
+    [
+     "Gate.Nor",
+     2,
+     7
+    ],
+    [
+     "Gate.Nor",
+     3,
+     4
+    ],
+    [
+     "Gate.And",
+     4,
+     8
+    ],
+    [
+     "Gate.Or",
+     9,
+     10
+    ]
+   ],
+   "episodes": 7697,
+   "total_s": 120.11795359999996,
+   "trace": [
+    [
+     1,
+     0.6313978999996834,
+     9
+    ],
+    [
+     1634,
+     28.89685549999922,
+     8
+    ]
+   ]
+  },
+  {
+   "task": "2-bit comparator",
+   "opt": 7,
+   "method": "greedy",
+   "net": "results/guided_net_s0.pt",
+   "seed": 0,
+   "best": 15,
+   "episodes": 1,
+   "total_s": 0.038772400000198104,
+   "trace": []
+  },
+  {
+   "task": "2-bit comparator",
+   "opt": 7,
+   "method": "guided",
+   "net": "results/guided_net_s1.pt",
+   "seed": 0,
+   "best": 8,
+   "netlist": [
+    [
+     "Gate.Xnor",
+     0,
+     2
+    ],
+    [
+     "Gate.Xnor",
+     1,
+     3
+    ],
+    [
+     "Gate.And",
+     4,
+     5
+    ],
+    [
+     "Gate.Xor",
+     5,
+     6
+    ],
+    [
+     "Gate.Nor",
+     3,
+     5
+    ],
+    [
+     "Gate.Or",
+     7,
+     8
+    ],
+    [
+     "Gate.And",
+     0,
+     9
+    ],
+    [
+     "Gate.Or",
+     8,
+     10
+    ]
+   ],
+   "episodes": 8285,
+   "total_s": 120.07847740000034,
+   "trace": [
+    [
+     1,
+     1.2922545000001264,
+     10
+    ],
+    [
+     527,
+     9.199810099999922,
+     9
+    ],
+    [
+     2281,
+     39.23542520000046,
+     8
+    ]
+   ]
+  },
+  {
+   "task": "2-bit comparator",
+   "opt": 7,
+   "method": "guided",
+   "net": "results/guided_net_s1.pt",
+   "seed": 1,
+   "best": 9,
+   "netlist": [
+    [
+     "Gate.Xnor",
+     0,
+     2
+    ],
+    [
+     "Gate.Nor",
+     2,
+     4
+    ],
+    [
+     "Gate.Xnor",
+     1,
+     3
+    ],
+    [
+     "Gate.And",
+     4,
+     6
+    ],
+    [
+     "Gate.Nor",
+     3,
+     7
+    ],
+    [
+     "Gate.And",
+     0,
+     8
+    ],
+    [
+     "Gate.Or",
+     5,
+     8
+    ],
+    [
+     "Gate.And",
+     1,
+     10
+    ],
+    [
+     "Gate.Or",
+     9,
+     11
+    ]
+   ],
+   "episodes": 8416,
+   "total_s": 120.01327290000063,
+   "trace": [
+    [
+     1,
+     1.2920416000006298,
+     10
+    ],
+    [
+     513,
+     7.431495600000744,
+     9
+    ]
+   ]
+  },
+  {
+   "task": "2-bit comparator",
+   "opt": 7,
+   "method": "greedy",
+   "net": "results/guided_net_s1.pt",
+   "seed": 0,
+   "best": null,
+   "episodes": 1,
+   "total_s": 0.03350909999971918,
+   "trace": []
+  }
+ ]
+}

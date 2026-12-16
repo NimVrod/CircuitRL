@@ -3,7 +3,7 @@
 import torch
 from torch import nn
 
-from agent.a2c.features import N_EXTRAS, Batch
+from agent.a2c.features import N_CRITIC, N_EXTRAS, Batch
 
 
 def mlp(*sizes: int) -> nn.Sequential:
@@ -20,8 +20,9 @@ def masked_max(x: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
 
 
 class ActorCritic(nn.Module):
-    def __init__(self, rows: int, hidden: int = 64):
+    def __init__(self, rows: int, hidden: int = 64, critic_features: bool = False):
         super().__init__()
+        self.critic_features = critic_features
         self.sig = mlp(rows, hidden, hidden)
         self.tgt = mlp(rows, hidden, hidden)
         self.state = nn.Sequential(mlp(2 * hidden + 1, hidden), nn.ReLU())
@@ -29,7 +30,8 @@ class ActorCritic(nn.Module):
         self.cand_in = nn.Linear(rows + N_EXTRAS, hidden)
         self.state_in = nn.Linear(hidden, hidden, bias=False)
         self.cand_out = nn.Sequential(nn.ReLU(), mlp(hidden, hidden, 1))
-        self.value = mlp(hidden, hidden, 1)
+        # With critic_features the value head also sees the target gap and the share of targets missing.
+        self.value = mlp(hidden + (N_CRITIC if critic_features else 0), hidden, 1)
 
     def forward(self, b: Batch) -> tuple[torch.Tensor, torch.Tensor]:
         s = masked_max(self.sig(b.sig), b.sig_mask)
@@ -37,4 +39,5 @@ class ActorCritic(nn.Module):
         state = self.state(torch.cat([s, g, b.t], -1))                      # [B, h]
         x = self.cand_in(b.cand) + self.state_in(state)[:, None, :]           # [B, K, h]
         logits = self.cand_out(x).squeeze(-1).masked_fill(~b.cand_mask, float("-inf"))
-        return logits, self.value(state).squeeze(-1)
+        v_in = torch.cat([state, b.critic], -1) if self.critic_features else state
+        return logits, self.value(v_in).squeeze(-1)

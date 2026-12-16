@@ -12,14 +12,14 @@ from dataclasses import dataclass, field
 
 import numpy as np
 import torch
-from crl_env import CircuitEnv, Gate
+from crl_env import CircuitEnv, Gate, VecEnv
 from torch.distributions import Categorical
 
-from agent.a2c.features import featurize
+from agent.a2c.features import featurize, observe_vec, potential, to_batch
 from agent.a2c.model import ActorCritic
 
-Targets = Callable[[random.Random], list[int]]
-"""Picks the targets of a new episode."""
+Targets = Callable[[random.Random, float], list[int]]
+"""Picks the targets of a new episode, given the training progress in [0, 1] (for curricula)."""
 
 
 @dataclass
@@ -34,6 +34,7 @@ class Config:
     max_grad_norm: float = 0.5
     hidden: int = 64
     use_extras: bool = True
+    critic_features: bool = False
     shaping: float = 0.0
     seed: int = 0
 
@@ -50,13 +51,6 @@ class Result:
     solve_rate: list[float] = field(default_factory=list)  # fraction of episodes solved, per update
 
 
-def potential(env: CircuitEnv) -> float:
-    rows = 1 << env.n_in
-    signals = env.signals()
-    targets = env.targets
-    return -sum(min((s ^ t).bit_count() for s in signals) for t in targets) / (rows * len(targets))
-
-
 def train(
     n_in: int,
     targets: Targets,
@@ -68,52 +62,47 @@ def train(
     """Trains until `budget_s` seconds pass, or until a solution with at most `stop_at` gates is found."""
     torch.manual_seed(cfg.seed)
     rng = random.Random(cfg.seed)
-    net = ActorCritic(1 << n_in, cfg.hidden)
+    net = ActorCritic(1 << n_in, cfg.hidden, cfg.critic_features)
     opt = torch.optim.Adam(net.parameters(), lr=cfg.lr)
     res = Result(net)
 
-    def new_env() -> CircuitEnv:
-        return CircuitEnv(n_in, targets(rng), max_gates)
-
-    envs = [new_env() for _ in range(cfg.n_envs)]
-    phis = [potential(e) for e in envs]
+    vec = VecEnv(n_in, [targets(rng, 0.0) for _ in range(cfg.n_envs)], max_gates)
+    obs = observe_vec(vec)
     start = time.perf_counter()
     while (now := time.perf_counter() - start) < budget_s:
+        progress = now / budget_s
         logps, ents, values, rewards, dones = [], [], [], [], []
         solved_count = finished = 0
         for _ in range(cfg.n_steps):
-            logits, v = net(featurize(envs, cfg.use_extras))
+            logits, v = net(to_batch(obs, cfg.use_extras))
             dist = Categorical(logits=logits)
             a = dist.sample()
             logps.append(dist.log_prob(a))
             ents.append(dist.entropy())
             values.append(v)
-            r = np.zeros(cfg.n_envs, dtype=np.float32)
-            d = np.zeros(cfg.n_envs, dtype=np.float32)
-            for i, env in enumerate(envs):
-                reward, done, solved = env.step_index(int(a[i]))
-                done = done or env.num_legal() == 0  # nothing left to build: a dead end
-                phi = potential(env)
-                r[i] = reward + cfg.shaping * (cfg.gamma * phi - phis[i])
-                d[i] = done
-                phis[i] = phi
-                if done:
-                    finished += 1
-                    res.episodes += 1
-                    if solved:
-                        solved_count += 1
-                        t = time.perf_counter() - start
-                        if res.first_solve_s is None:
-                            res.first_solve_s = t
-                        if res.best is None or len(env.netlist()) < len(res.best):
-                            res.best, res.best_s = env.netlist(), t
-                    envs[i] = new_env()
-                    phis[i] = potential(envs[i])
-            rewards.append(torch.from_numpy(r))
-            dones.append(torch.from_numpy(d))
+            phi = potential(obs)
+            reward, done, solved, dead = vec.step(a.tolist())
+            obs = observe_vec(vec)
+            r = np.array(reward, dtype=np.float32) + cfg.shaping * (cfg.gamma * potential(obs) - phi)
+            d = np.array(done) | np.array(dead)
+            for i in np.flatnonzero(d):
+                finished += 1
+                res.episodes += 1
+                if solved[i]:
+                    solved_count += 1
+                    t = time.perf_counter() - start
+                    if res.first_solve_s is None:
+                        res.first_solve_s = t
+                    if res.best is None or len(vec.netlist(i)) < len(res.best):
+                        res.best, res.best_s = vec.netlist(i), t
+                vec.set(i, targets(rng, progress))
+            if d.any():
+                obs = observe_vec(vec)
+            rewards.append(torch.from_numpy(r.astype(np.float32)))
+            dones.append(torch.from_numpy(d.astype(np.float32)))
 
         with torch.no_grad():
-            _, next_v = net(featurize(envs, cfg.use_extras))
+            _, next_v = net(to_batch(obs, cfg.use_extras))
         adv = torch.zeros(cfg.n_steps, cfg.n_envs)
         gae = torch.zeros(cfg.n_envs)
         for k in reversed(range(cfg.n_steps)):

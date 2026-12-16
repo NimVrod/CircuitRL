@@ -1,5 +1,6 @@
 pub mod env;
 pub mod solver;
+pub mod vec_env;
 
 use env::{Action, Env, Gate};
 use pyo3::exceptions::PyValueError;
@@ -125,4 +126,6 @@ fn min_netlist(n_in: usize, targets: Vec<u64>, max_depth: usize, max_nodes: u64)
 mod _core {
     #[pymodule_export]
     use super::{Gate, PyEnv, min_netlist};
+    #[pymodule_export]
+    use super::vec_env::PyVecEnv;
 }

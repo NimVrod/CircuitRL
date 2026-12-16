@@ -104,7 +104,7 @@ def run_job(job: dict) -> dict:
         out = {"best": len(env.netlist()) if env.solved() else None, "first_solve_s": t, "best_s": t, "total_s": t, "episodes": 1}
     else:
         cfg = Config(**{**A2C_VARIANTS[agent].__dict__, "seed": seed})
-        r = train(task["n_in"], lambda _: task["targets"], task["max_gates"], cfg, task["budget_s"], stop_at=task["opt"])
+        r = train(task["n_in"], lambda *_: task["targets"], task["max_gates"], cfg, task["budget_s"], stop_at=task["opt"])
         out = {"best": len(r.best) if r.best else None, "first_solve_s": r.first_solve_s, "best_s": r.best_s,
                "total_s": r.total_s, "episodes": r.episodes, "updates": r.updates}
     print(f"{task['name']:>18} {agent:>24} seed {seed}: best {out['best']} opt {task['opt']} in {out['total_s']:.1f}s", flush=True)
@@ -120,7 +120,7 @@ def run_generalist(job: dict) -> dict:
     test = set(rng.sample(funcs, len(funcs) // 4))
     train_funcs = [f for f in funcs if f not in test]
     cfg = Config(**{**A2C_VARIANTS[job["agent"]].__dict__, "seed": job["seed"]})
-    r = train(n, lambda g: [g.choice(train_funcs)], max_gates, cfg, job["budget_s"])
+    r = train(n, lambda g, _: [g.choice(train_funcs)], max_gates, cfg, job["budget_s"])
     rows = []
     for f in funcs:
         opt = len(min_netlist(n, [f], 10) or [])

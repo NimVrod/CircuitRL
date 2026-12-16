@@ -1,0 +1,128 @@
+           0x128c   greedy _s0.pt seed 0: best None opt 6 in 0.0s, 1 episodes
+           0x128c   greedy _s1.pt seed 0: best 9 opt 6 in 0.0s, 1 episodes
+           0x128c   guided _s0.pt seed 1: best 6 opt 6 in 56.5s, 5428 episodes
+           0xd240   greedy _s0.pt seed 0: best 15 opt 6 in 0.0s, 1 episodes
+           0x128c  uniform        seed 1: best 12 opt 6 in 120.0s, 785340 episodes
+           0x128c  uniform        seed 0: best 9 opt 6 in 120.0s, 794725 episodes
+           0xd240   greedy _s1.pt seed 0: best None opt 6 in 0.0s, 1 episodes
+           0x128c   guided _s0.pt seed 0: best 7 opt 6 in 120.0s, 11526 episodes
+           0xd240  uniform        seed 0: best 15 opt 6 in 120.0s, 796200 episodes
+           0x128c   guided _s1.pt seed 0: best 7 opt 6 in 120.0s, 13605 episodes
+           0xd240  uniform        seed 1: best 9 opt 6 in 120.0s, 795982 episodes
+           0x81e8   greedy _s0.pt seed 0: best None opt 6 in 0.0s, 1 episodes
+           0x128c   guided _s1.pt seed 1: best 7 opt 6 in 120.2s, 13690 episodes
+           0xd240   guided _s0.pt seed 0: best 7 opt 6 in 120.1s, 9913 episodes
+           0xd240   guided _s0.pt seed 1: best 8 opt 6 in 120.1s, 10025 episodes
+           0x81e8   greedy _s1.pt seed 0: best None opt 6 in 0.0s, 1 episodes
+           0x81e8   guided _s0.pt seed 0: best 6 opt 6 in 0.2s, 1 episodes
+           0x81e8   guided _s0.pt seed 1: best 6 opt 6 in 0.3s, 1 episodes
+           0x81e8   guided _s1.pt seed 1: best 6 opt 6 in 0.2s, 1 episodes
+           0x269f   greedy _s0.pt seed 0: best None opt 6 in 0.0s, 1 episodes
+           0x81e8   guided _s1.pt seed 0: best 6 opt 6 in 2.5s, 265 episodes
+           0xd240   guided _s1.pt seed 0: best 7 opt 6 in 120.2s, 10985 episodes
+           0x269f   greedy _s1.pt seed 0: best None opt 6 in 0.0s, 1 episodes
+           0x81e8  uniform        seed 0: best 12 opt 6 in 120.0s, 763752 episodes
+           0x81e8  uniform        seed 1: best 13 opt 6 in 120.0s, 766303 episodes
+           0xd240   guided _s1.pt seed 1: best 7 opt 6 in 120.2s, 11660 episodes
+           0x269f  uniform        seed 0: best 15 opt 6 in 120.0s, 779099 episodes
+           0x269f  uniform        seed 1: best 16 opt 6 in 120.0s, 773540 episodes
+           0x1739   greedy _s0.pt seed 0: best None opt 6 in 0.0s, 1 episodes
+           0x269f   guided _s0.pt seed 0: best 8 opt 6 in 120.0s, 9547 episodes
+           0x1739   greedy _s1.pt seed 0: best None opt 6 in 0.0s, 1 episodes
+           0x269f   guided _s1.pt seed 0: best 8 opt 6 in 120.0s, 10012 episodes
+           0x269f   guided _s0.pt seed 1: best 7 opt 6 in 120.2s, 9571 episodes
+           0x269f   guided _s1.pt seed 1: best 7 opt 6 in 120.3s, 9960 episodes
+           0x1739  uniform        seed 0: best 14 opt 6 in 120.0s, 691244 episodes
+           0x6f04   greedy _s0.pt seed 0: best 13 opt 6 in 0.0s, 1 episodes
+           0x1739  uniform        seed 1: best 12 opt 6 in 120.0s, 639743 episodes
+           0x1739   guided _s0.pt seed 1: best 7 opt 6 in 120.0s, 8031 episodes
+           0x6f04   greedy _s1.pt seed 0: best 16 opt 6 in 0.0s, 1 episodes
+           0x1739   guided _s0.pt seed 0: best 7 opt 6 in 120.2s, 8176 episodes
+           0x1739   guided _s1.pt seed 0: best 7 opt 6 in 120.1s, 8064 episodes
+           0x1739   guided _s1.pt seed 1: best 7 opt 6 in 120.1s, 7964 episodes
+           0x6f04  uniform        seed 0: best 13 opt 6 in 120.0s, 650546 episodes
+           0x0eda   greedy _s0.pt seed 0: best 9 opt 6 in 0.0s, 1 episodes
+           0x6f04  uniform        seed 1: best 14 opt 6 in 120.0s, 649766 episodes
+           0x0eda   guided _s0.pt seed 0: best 6 opt 6 in 0.3s, 2 episodes
+           0x0eda   greedy _s1.pt seed 0: best 9 opt 6 in 0.0s, 1 episodes
+           0x6f04   guided _s0.pt seed 0: best 7 opt 6 in 120.2s, 8813 episodes
+           0x6f04   guided _s0.pt seed 1: best 7 opt 6 in 120.1s, 8897 episodes
+           0x0eda   guided _s0.pt seed 1: best 6 opt 6 in 3.2s, 381 episodes
+           0x0eda   guided _s1.pt seed 1: best 6 opt 6 in 27.1s, 2709 episodes
+           0xf28d   greedy _s0.pt seed 0: best 13 opt 6 in 0.0s, 1 episodes
+           0x6f04   guided _s1.pt seed 0: best 7 opt 6 in 120.1s, 8669 episodes
+           0x0eda   guided _s1.pt seed 0: best 6 opt 6 in 91.8s, 8904 episodes
+           0xf28d   greedy _s1.pt seed 0: best 15 opt 6 in 0.0s, 1 episodes
+           0x6f04   guided _s1.pt seed 1: best 8 opt 6 in 120.0s, 9839 episodes
+           0x0eda  uniform        seed 0: best 16 opt 6 in 120.0s, 707329 episodes
+           0x0eda  uniform        seed 1: best 15 opt 6 in 120.0s, 698727 episodes
+           0xf28d  uniform        seed 0: best 10 opt 6 in 120.0s, 703150 episodes
+           0x6b0e   greedy _s0.pt seed 0: best 9 opt 6 in 0.0s, 1 episodes
+           0xf28d  uniform        seed 1: best 9 opt 6 in 120.0s, 702656 episodes
+           0xf28d   guided _s0.pt seed 0: best 8 opt 6 in 120.1s, 9553 episodes
+           0x6b0e   greedy _s1.pt seed 0: best None opt 6 in 0.0s, 1 episodes
+           0xf28d   guided _s0.pt seed 1: best 7 opt 6 in 120.2s, 9640 episodes
+           0xf28d   guided _s1.pt seed 0: best 8 opt 6 in 120.1s, 9942 episodes
+           0xf28d   guided _s1.pt seed 1: best 8 opt 6 in 120.0s, 10061 episodes
+           0x6b0e  uniform        seed 0: best 13 opt 6 in 120.0s, 709008 episodes
+           0x6514   greedy _s0.pt seed 0: best 10 opt 6 in 0.0s, 1 episodes
+           0x6b0e  uniform        seed 1: best 11 opt 6 in 120.0s, 700221 episodes
+           0x6b0e   guided _s0.pt seed 0: best 8 opt 6 in 120.3s, 10967 episodes
+           0x6b0e   guided _s0.pt seed 1: best 8 opt 6 in 120.3s, 10995 episodes
+           0x6514   greedy _s1.pt seed 0: best None opt 6 in 0.0s, 1 episodes
+           0x6b0e   guided _s1.pt seed 0: best 7 opt 6 in 120.0s, 9595 episodes
+           0x6b0e   guided _s1.pt seed 1: best 7 opt 6 in 120.0s, 9615 episodes
+           0x6514  uniform        seed 0: best 11 opt 6 in 120.0s, 707565 episodes
+           0x8d12   greedy _s0.pt seed 0: best 10 opt 6 in 0.0s, 1 episodes
+           0x6514  uniform        seed 1: best 11 opt 6 in 120.0s, 708775 episodes
+           0x6514   guided _s0.pt seed 0: best 8 opt 6 in 120.1s, 8300 episodes
+           0x8d12   greedy _s1.pt seed 0: best None opt 6 in 0.0s, 1 episodes
+           0x6514   guided _s0.pt seed 1: best 8 opt 6 in 120.2s, 7852 episodes
+           0x6514   guided _s1.pt seed 0: best 8 opt 6 in 120.0s, 7859 episodes
+           0x6514   guided _s1.pt seed 1: best 8 opt 6 in 120.1s, 7991 episodes
+           0x8d12  uniform        seed 0: best 15 opt 6 in 120.0s, 646458 episodes
+           0x8d12  uniform        seed 1: best 10 opt 6 in 120.0s, 663213 episodes
+           0x1fb2   greedy _s0.pt seed 0: best None opt 6 in 0.0s, 1 episodes
+           0x8d12   guided _s0.pt seed 0: best 8 opt 6 in 120.1s, 8441 episodes
+           0x1fb2   greedy _s1.pt seed 0: best 14 opt 6 in 0.0s, 1 episodes
+           0x8d12   guided _s0.pt seed 1: best 8 opt 6 in 120.1s, 8478 episodes
+           0x8d12   guided _s1.pt seed 0: best 8 opt 6 in 120.2s, 8448 episodes
+           0x8d12   guided _s1.pt seed 1: best 8 opt 6 in 120.3s, 8295 episodes
+           0x1fb2  uniform        seed 0: best None opt 6 in 120.0s, 654008 episodes
+           0x90c2   greedy _s0.pt seed 0: best None opt 6 in 0.0s, 1 episodes
+           0x1fb2  uniform        seed 1: best None opt 6 in 120.0s, 647621 episodes
+           0x1fb2   guided _s0.pt seed 0: best 8 opt 6 in 120.3s, 7592 episodes
+           0x90c2   greedy _s1.pt seed 0: best 16 opt 6 in 0.0s, 1 episodes
+           0x1fb2   guided _s0.pt seed 1: best 8 opt 6 in 120.2s, 7093 episodes
+           0x1fb2   guided _s1.pt seed 0: best 9 opt 6 in 120.0s, 6989 episodes
+           0x1fb2   guided _s1.pt seed 1: best 8 opt 6 in 120.1s, 7074 episodes
+           0x90c2  uniform        seed 0: best None opt 6 in 120.0s, 601573 episodes
+           0x90c2  uniform        seed 1: best None opt 6 in 120.0s, 598371 episodes
+           0x9532   greedy _s0.pt seed 0: best None opt 6 in 0.0s, 1 episodes
+           0x90c2   guided _s0.pt seed 0: best 8 opt 6 in 120.2s, 7190 episodes
+           0x9532   greedy _s1.pt seed 0: best None opt 6 in 0.0s, 1 episodes
+           0x90c2   guided _s0.pt seed 1: best 7 opt 6 in 120.1s, 7084 episodes
+           0x90c2   guided _s1.pt seed 0: best 8 opt 6 in 120.1s, 7498 episodes
+           0x90c2   guided _s1.pt seed 1: best 8 opt 6 in 120.1s, 7801 episodes
+           0x9532  uniform        seed 0: best 16 opt 6 in 120.0s, 616802 episodes
+      2-bit adder   greedy _s0.pt seed 0: best 16 opt 7 in 0.0s, 1 episodes
+           0x9532  uniform        seed 1: best 15 opt 6 in 120.0s, 607351 episodes
+           0x9532   guided _s0.pt seed 0: best 7 opt 6 in 120.0s, 7792 episodes
+      2-bit adder   greedy _s1.pt seed 0: best 15 opt 7 in 0.0s, 1 episodes
+           0x9532   guided _s0.pt seed 1: best 7 opt 6 in 120.0s, 7856 episodes
+           0x9532   guided _s1.pt seed 0: best 7 opt 6 in 120.0s, 8558 episodes
+           0x9532   guided _s1.pt seed 1: best 7 opt 6 in 120.1s, 8481 episodes
+      2-bit adder  uniform        seed 0: best None opt 7 in 120.0s, 609533 episodes
+ 2-bit comparator   greedy _s0.pt seed 0: best 15 opt 7 in 0.0s, 1 episodes
+      2-bit adder  uniform        seed 1: best 16 opt 7 in 120.0s, 602873 episodes
+      2-bit adder   guided _s0.pt seed 0: best 9 opt 7 in 120.1s, 6747 episodes
+ 2-bit comparator   greedy _s1.pt seed 0: best None opt 7 in 0.0s, 1 episodes
+      2-bit adder   guided _s0.pt seed 1: best 8 opt 7 in 120.2s, 6680 episodes
+      2-bit adder   guided _s1.pt seed 0: best 8 opt 7 in 120.1s, 6559 episodes
+      2-bit adder   guided _s1.pt seed 1: best 8 opt 7 in 120.2s, 7345 episodes
+ 2-bit comparator  uniform        seed 0: best None opt 7 in 120.0s, 713170 episodes
+ 2-bit comparator  uniform        seed 1: best None opt 7 in 120.0s, 708084 episodes
+ 2-bit comparator   guided _s0.pt seed 0: best 8 opt 7 in 120.1s, 7678 episodes
+ 2-bit comparator   guided _s0.pt seed 1: best 8 opt 7 in 120.1s, 7697 episodes
+ 2-bit comparator   guided _s1.pt seed 0: best 8 opt 7 in 120.1s, 8285 episodes
+ 2-bit comparator   guided _s1.pt seed 1: best 9 opt 7 in 120.0s, 8416 episodes
