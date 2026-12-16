@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body { margin: 0; font-family: var(--font-sans, system-ui); color: var(--foreground, #111); }
+h3 { font-size: 13px; font-weight: 600; margin: 0 0 6px; }
+.note { font-size: 11.5px; color: var(--muted-foreground, #666); margin: 6px 0 18px; line-height: 1.5; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 12px; width: 100%; }
+th, td { padding: 5px 7px; text-align: right; white-space: nowrap; }
+th { font-weight: 500; color: var(--muted-foreground, #666); font-size: 11px; }
+th.grp { text-align: center; color: var(--foreground, #111); border-bottom: 1px solid var(--border, #ddd); }
+td:first-child, th:first-child { text-align: left; }
+td { font-variant-numeric: tabular-nums; font-family: var(--font-mono, monospace); font-size: 11.5px; }
+td:first-child { font-family: var(--font-sans, system-ui); font-size: 12px; }
+tbody tr { border-top: 1px solid var(--border, #ddd); }
+tr.grp td { font-family: var(--font-sans, system-ui); font-weight: 600; font-size: 12px; padding-top: 12px; }
+.best { color: var(--success, #080); font-weight: 600; }
+.dim { color: var(--muted-foreground, #888); }
+</style></head><body>
+<h3>Per-task search: each agent works on one task and keeps its smallest solving netlist</h3>
+<div class="scroll"><table><thead><tr><th>agent</th><th>solved</th><th>optimal</th><th>gates over opt</th><th>time / task</th></tr></thead><tbody><tr class="grp"><td colspan="5">2 inputs · 12 tasks</td></tr><tr><td>karnaugh</td><td><span class="best">100%</span></td><td>67%</td><td>+1.00</td><td>68 µs</td></tr><tr><td>random</td><td><span class="best">100%</span></td><td><span class="best">100%</span></td><td>+0.00</td><td>173 µs</td></tr><tr><td>a2c bits</td><td><span class="best">100%</span></td><td><span class="best">100%</span></td><td>+0.00</td><td>46 ms</td></tr><tr><td>a2c bits+shaping</td><td><span class="best">100%</span></td><td><span class="best">100%</span></td><td>+0.00</td><td>45 ms</td></tr><tr><td>a2c bits+extras</td><td><span class="best">100%</span></td><td><span class="best">100%</span></td><td>+0.00</td><td>46 ms</td></tr><tr><td>a2c bits+extras+shaping</td><td><span class="best">100%</span></td><td><span class="best">100%</span></td><td>+0.00</td><td>46 ms</td></tr><tr class="grp"><td colspan="5">3 inputs · 12 tasks</td></tr><tr><td>karnaugh</td><td>83%</td><td>8%</td><td>+2.70</td><td>859 µs</td></tr><tr><td>random</td><td><span class="best">100%</span></td><td><span class="best">100%</span></td><td>+0.00</td><td>729 ms</td></tr><tr><td>a2c bits</td><td><span class="best">100%</span></td><td>88%</td><td>+0.25</td><td>7.8 s</td></tr><tr><td>a2c bits+shaping</td><td><span class="best">100%</span></td><td>92%</td><td>+0.08</td><td>6.6 s</td></tr><tr><td>a2c bits+extras</td><td><span class="best">100%</span></td><td>88%</td><td>+0.29</td><td>8.5 s</td></tr><tr><td>a2c bits+extras+shaping</td><td><span class="best">100%</span></td><td>92%</td><td>+0.08</td><td>5.9 s</td></tr><tr class="grp"><td colspan="5">4 inputs · 7 tasks</td></tr><tr><td>karnaugh</td><td>57%</td><td>0%</td><td>+6.50</td><td>407 µs</td></tr><tr><td>random</td><td><span class="best">86%</span></td><td><span class="best">29%</span></td><td>+3.33</td><td>45.9 s</td></tr><tr><td>a2c bits</td><td>14%</td><td>14%</td><td>+0.00</td><td>56.1 s</td></tr><tr><td>a2c bits+shaping</td><td>57%</td><td><span class="best">29%</span></td><td>+3.75</td><td>54.1 s</td></tr><tr><td>a2c bits+extras</td><td>36%</td><td>7%</td><td>+6.00</td><td>59.1 s</td></tr><tr><td>a2c bits+extras+shaping</td><td>57%</td><td><span class="best">29%</span></td><td>+2.62</td><td>54.9 s</td></tr></tbody></table></div>
+<div class="note">Budget per task (2 inputs: max 6 gates, 10 s, 3 inputs: max 10 gates, 30 s, 4 inputs: max 16 gates, 60 s); a run stops early once its netlist is optimal, so time / task is the
+time to the optimum or the full budget. Optimum from exact search (<code>crl_env.min_netlist</code>). Solved and
+optimal are shares of task × seed runs (2 seeds; Karnaugh is deterministic, 1 run). Gates over opt is averaged over solved runs only.
+10 runs in parallel, 1 CPU thread each.</div>
+<h3>Generalist: one network trained on random 3-input functions, played greedily (one episode, no search)</h3>
+<div class="scroll"><table><thead><tr><th>agent</th><th>functions</th><th>solved</th><th>optimal</th><th>gates over opt</th><th>time / task</th><th>training</th></tr></thead><tbody><tr><td>a2c bits+shaping</td><td>test (62 fns)</td><td>97%</td><td>31%</td><td>+1.60</td><td>2 ms</td><td>10 min · 504k eps</td></tr><tr><td>a2c bits+shaping</td><td>train (189 fns)</td><td>100%</td><td>60%</td><td>+0.51</td><td>1 ms</td><td>10 min · 504k eps</td></tr><tr><td>a2c bits+extras+shaping</td><td>test (62 fns)</td><td>100%</td><td>52%</td><td>+0.89</td><td>2 ms</td><td>10 min · 473k eps</td></tr><tr><td>a2c bits+extras+shaping</td><td>train (189 fns)</td><td>100%</td><td>59%</td><td>+0.51</td><td>2 ms</td><td>10 min · 473k eps</td></tr></tbody></table></div>
+<div class="note">Test functions (a quarter of the 251 non-trivial ones) never appear as training targets.
+Time / task is one greedy episode.</div>
+</body></html>
