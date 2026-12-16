@@ -1,7 +1,4 @@
-"""Benchmarks A2C against the baselines and the exact optimum.
-
-    uv run python -m agent.a2c.bench --out results/a2c_bench.json
-"""
+"""Benchmarks A2C against the baselines and the exact optimum."""
 
 import argparse
 import json

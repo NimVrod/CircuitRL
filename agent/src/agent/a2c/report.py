@@ -1,7 +1,4 @@
-"""Renders bench results as an HTML table.
-
-    uv run python -m agent.a2c.report results/a2c_bench.json results/a2c_bench.html
-"""
+"""Renders bench results as an HTML table."""
 
 import json
 import sys

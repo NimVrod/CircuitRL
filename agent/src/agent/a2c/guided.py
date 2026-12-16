@@ -1,9 +1,4 @@
-"""Policy-guided sampling vs uniform random search on 4-input tasks.
-
-    uv run python -m agent.a2c.guided train --out results/guided_net_s0.pt --seed 0
-    uv run python -m agent.a2c.guided eval --nets results/guided_net_s0.pt --out results/guided.json
-    uv run python -m agent.a2c.guided greedy-eval --nets ... --labels ... --out results/greedy.json
-"""
+"""Policy-guided sampling vs uniform random search on 4-input tasks."""
 
 import argparse
 import json
