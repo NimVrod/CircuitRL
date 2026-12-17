@@ -1,3 +1,7 @@
 target/
 .venv/
 __pycache__/
+agent/results/**/*.pt
+agent/results/**/*.pt.tmp
+agent/results/**/claim
+agent/results/**/pid

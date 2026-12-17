@@ -14,36 +14,42 @@ def mean_and_max(encoded: torch.Tensor) -> torch.Tensor:
 
 
 class ActorCritic(nn.Module):
-    def __init__(self, rows: int, hidden_size: int = 64):
+    def __init__(self, rows: int, hidden_size: int = 64, encoder_layers: int = 2, head_layers: int = 1,
+                 distance_extras: bool = True):
         super().__init__()
         self.rows = rows
-        self.signal_encoder = nn.Sequential(
-            nn.Linear(rows, hidden_size), nn.ReLU(),
-            nn.Linear(hidden_size, hidden_size), nn.ReLU(),
-        )
-        self.target_encoder = nn.Sequential(
-            nn.Linear(rows, hidden_size), nn.ReLU(),
-            nn.Linear(hidden_size, hidden_size), nn.ReLU(),
-        )
+        self.distance_extras = distance_extras  # False: the candidate extras are set to 0
+        # signal and target encoders: encoder_layers layers of hidden_size each
+        # (each network is built in full before the next, so the default sizes get the same initial weights as before)
+        signal_layers: list[nn.Module] = [nn.Linear(rows, hidden_size), nn.ReLU()]
+        for _ in range(encoder_layers - 1):
+            signal_layers += [nn.Linear(hidden_size, hidden_size), nn.ReLU()]
+        self.signal_encoder = nn.Sequential(*signal_layers)
+        target_layers: list[nn.Module] = [nn.Linear(rows, hidden_size), nn.ReLU()]
+        for _ in range(encoder_layers - 1):
+            target_layers += [nn.Linear(hidden_size, hidden_size), nn.ReLU()]
+        self.target_encoder = nn.Sequential(*target_layers)
         # pooled signals (mean + max) + pooled targets (mean + max) + budget_used -> one state vector
         self.state_layer = nn.Sequential(nn.Linear(4 * hidden_size + 1, hidden_size), nn.ReLU())
         self.candidate_layer = nn.Linear(rows + N_EXTRAS, hidden_size)
         self.state_to_candidate = nn.Linear(hidden_size, hidden_size, bias=False)
-        self.score_head = nn.Sequential(
-            nn.ReLU(),
-            nn.Linear(hidden_size, hidden_size), nn.ReLU(),
-            nn.Linear(hidden_size, 1),
-        )
-        self.value_head = nn.Sequential(
-            nn.Linear(hidden_size, hidden_size), nn.ReLU(),
-            nn.Linear(hidden_size, 1),
-        )
+        # actor and critic heads: head_layers hidden layers each, then one output
+        score_layers: list[nn.Module] = [nn.ReLU()]
+        for _ in range(head_layers):
+            score_layers += [nn.Linear(hidden_size, hidden_size), nn.ReLU()]
+        self.score_head = nn.Sequential(*score_layers, nn.Linear(hidden_size, 1))
+        value_layers: list[nn.Module] = []
+        for _ in range(head_layers):
+            value_layers += [nn.Linear(hidden_size, hidden_size), nn.ReLU()]
+        self.value_head = nn.Sequential(*value_layers, nn.Linear(hidden_size, 1))
 
     def forward(self, observation: Observation) -> tuple[torch.Tensor, torch.Tensor]:
         """Returns one score per legal action and the state value []."""
         signals = torch.from_numpy(observation.signals)
         missing_targets = torch.from_numpy(observation.missing_targets)
         candidates = torch.from_numpy(observation.candidates)
+        if not self.distance_extras:
+            candidates = torch.cat([candidates[:, :self.rows], torch.zeros(candidates.shape[0], N_EXTRAS)], dim=1)
         if signals.shape[1] != self.rows:
             raise ValueError(f"model is built for {self.rows} rows, observation has {signals.shape[1]}")
 
