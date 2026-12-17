@@ -60,26 +60,33 @@ def finished_runs(experiments_csv: str) -> set[str]:
         return {row["run"] for row in csv.DictReader(file)}
 
 
+def claiming_worker_alive(claim_path: str) -> bool:
+    """Whether the process named in the claim file is a live experiments worker other than this one
+    (a PID reused after a restart by some other process does not count)."""
+    try:
+        with open(claim_path) as file:
+            claiming_pid = int(file.read())
+        with open(f"/proc/{claiming_pid}/cmdline", "rb") as file:
+            command_line = file.read()
+    except (FileNotFoundError, ValueError):
+        return False
+    return b"agent.a2c.experiments" in command_line and claiming_pid != os.getpid()
+
+
 def claim(run_directory: str) -> bool:
     """Claims a run for this process; a claim of a process that no longer runs is taken over."""
     os.makedirs(run_directory, exist_ok=True)
     claim_path = os.path.join(run_directory, "claim")
-    try:
-        with open(claim_path) as file:
-            os.kill(int(file.read()), 0)
-            return False  # another live worker has it
-    except FileNotFoundError:
-        try:  # exclusive create: if two workers race for a new run, only one wins
-            descriptor = os.open(claim_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-        except FileExistsError:
+    if os.path.exists(claim_path):
+        if claiming_worker_alive(claim_path):
             return False
-        os.write(descriptor, str(os.getpid()).encode())
-        os.close(descriptor)
-        return True
-    except (ProcessLookupError, ValueError):
-        pass
-    with open(claim_path, "w") as file:  # the claiming process is gone: take the run over
-        file.write(str(os.getpid()))
+        os.remove(claim_path)
+    try:  # exclusive create: if two workers race for a run, only one wins
+        descriptor = os.open(claim_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        return False
+    os.write(descriptor, str(os.getpid()).encode())
+    os.close(descriptor)
     return True
 
 

@@ -18,3 +18,21 @@ Branch: a2c-v2-cloud (from a2c-v2). Push only there.
 - random_budget.csv: n_in, max_gates, n_targets, episodes_per_target, episode_solve_rate, targets_solved_pct
 - timing.csv: n_in, max_gates, seconds_per_update
 - test_targets_n4.json / test_targets_n5.json
+
+## Timeline (UTC, 2026-12-17/18)
+- ~21:30 session start; main runs restarted 22:35 after reviewer fix (random_circuit crash); experiments from 22:30
+- main_n5_scratch: time limit 7.0 h -> ends ~05:30. main_n4: 3.5 h -> ends ~02:00, then start main_n5_warm (3.4 h -> ~05:30)
+- Phase 3 (final eval, report) from ~05:30.
+## Commands (from agent/)
+- status: results/status.sh ; launch/resume a run: results/launch.sh <run> (experiments1/2 for workers)
+- hourly eval: setsid nohup results/hourly_eval.sh 100 > results/runs/hourly_eval/log 2>&1 & (pid in results/runs/hourly_eval/pid)
+- final eval: results/hourly_eval.sh 200 (writes final_results.csv)
+## Decisions
+- budgets: 3 in 15 (baseline), 4 in 25, 5 in 40 (random play solves <=2% / <=1% of test episodes even at 60)
+- curriculum: k from 2; half of targets size k, half uniform 1..k; raise when >=80% of last 200 size-k episodes solved;
+  20% uniform random functions only once k = max (8 for 4 in, 12 for 5 in)
+- test sets: 200 targets, seed 12345, half random circuits (3..max k gates, every gate in the output cone), half uniform;
+  groups of 1-2-gate functions excluded from the test set; one target per group
+- partial credit uses best share of matching rows of any signal (no complement)
+- experiments: log every 25 updates; "first full solve" = first log window (400 episodes) with sampled solve rate >= 99%
+- main runs started before the reviewer finished (to save time); restart if reviewer finds a training bug

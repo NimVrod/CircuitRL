@@ -182,7 +182,8 @@ def greedy_results(targets: list[int], model: ActorCritic, n_in: int, max_gates:
             episode = play_episode(CircuitEnv(n_in, [target], max_gates), model, greedy=True)
             if episode.solved:
                 solved_gates.append(episode.gates)
-    return len(solved_gates) / len(targets), sum(solved_gates) / max(1, len(solved_gates))
+    mean_gates = sum(solved_gates) / len(solved_gates) if solved_gates else float("nan")
+    return len(solved_gates) / len(targets), mean_gates
 
 
 MODEL_OPTIONS = ["hidden_size", "encoder_layers", "head_layers", "distance_extras"]
@@ -245,7 +246,7 @@ class LogWindow:
         solved = [episode for episode in self.episodes if episode.solved]
         return {
             "sampled_solve_rate": len(solved) / max(1, len(self.episodes)),
-            "sampled_mean_gates": sum(episode.gates for episode in solved) / max(1, len(solved)),
+            "sampled_mean_gates": sum(episode.gates for episode in solved) / len(solved) if solved else float("nan"),
             "entropy": sum(losses.entropy for losses in self.losses) / max(1, len(self.losses)),
             "value_loss": sum(losses.value for losses in self.losses) / max(1, len(self.losses)),
             "policy_loss": sum(losses.policy for losses in self.losses) / max(1, len(self.losses)),
@@ -390,7 +391,8 @@ def main() -> None:
                     print(f"update {update_number}: curriculum k raised to {curriculum.k}", flush=True)
 
         wall_seconds = wall_before + time.perf_counter() - start_time
-        if update_number % args.log_every == 0 or update_number == args.updates:
+        time_is_up = args.time_limit_hours is not None and wall_seconds > 3600 * args.time_limit_hours
+        if update_number % args.log_every == 0 or update_number == args.updates or time_is_up:
             row = window.row()
             window = LogWindow()
             greedy_solve_rate, greedy_gates = greedy_results(progress_targets, model, n_in, max_gates)
@@ -405,7 +407,7 @@ def main() -> None:
                   f"{greedy_solve_rate:4.0%}, mean gates {greedy_gates:4.1f} | entropy {row['entropy']:.2f}, "
                   f"value loss {row['value_loss']:.3f}" + (f" | k {curriculum.k}" if curriculum else "") +
                   f" | {wall_seconds:5.0f} s", flush=True)
-        if args.time_limit_hours is not None and wall_seconds > 3600 * args.time_limit_hours:
+        if time_is_up:
             print(f"time limit reached at update {update_number}", flush=True)
             break
         if time.perf_counter() - last_checkpoint > 60 * args.checkpoint_minutes:

@@ -47,6 +47,8 @@ def random_circuit(n_in: int, gates: int, rng: random.Random) -> int | None:
     env = CircuitEnv(n_in, [1], gates + 1)  # the target is irrelevant here: the env only lists legal gates
     dangling: set[int] = set()
     for step in range(gates):
+        if env.done:  # the circuit built the helper env's target (0x1) early: the env takes no more gates
+            return None
         steps_left = gates - step
         candidates = [action for action in env.legal()
                       if len(dangling - {action[1], action[2]}) + 1 <= steps_left]
