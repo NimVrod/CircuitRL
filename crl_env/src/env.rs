@@ -67,7 +67,8 @@ pub struct Env {
     pub netlist: Vec<Action>,
     pub done: bool,
     mask: u64,
-    legal: Option<Vec<(Action, u64)>>,
+    legal: Vec<(Action, u64)>,
+    legal_valid: bool,
     seen: FxHashSet<u64>,
 }
 
@@ -83,17 +84,20 @@ impl Env {
         if let Some(target) = targets.iter().find(|&&target| target == 0 || target == mask) {
             return Err(format!("target {target:#x} is constant: no gate can build it"));
         }
+        // Reserve for a whole episode up front; capped so a huge max_gates does not reserve gigabytes.
+        let gates = max_gates.min(1 << 16);
         let mut env = Env {
             n_in,
             targets,
             max_gates,
             gate_cost,
             solve_bonus,
-            signals: Vec::new(),
-            netlist: Vec::new(),
+            signals: Vec::with_capacity(n_in + gates),
+            netlist: Vec::with_capacity(gates),
             done: false,
             mask,
-            legal: None,
+            legal: Vec::new(),
+            legal_valid: false,
             seen: FxHashSet::default(),
         };
         env.reset();
@@ -101,9 +105,10 @@ impl Env {
     }
 
     pub fn reset(&mut self) {
-        self.signals = (0..self.n_in).map(|i| input_table(i, self.n_in)).collect();
+        self.signals.clear();
+        self.signals.extend((0..self.n_in).map(|i| input_table(i, self.n_in)));
         self.netlist.clear();
-        self.legal = None;
+        self.legal_valid = false;
         self.done = self.solved();
     }
 
@@ -116,7 +121,7 @@ impl Env {
     }
 
     pub fn legal_with_signals(&mut self) -> &[(Action, u64)] {
-        if self.legal.is_none() {
+        if !self.legal_valid {
             let s = &self.signals;
             let n = s.len();
             let seen = &mut self.seen;
@@ -124,7 +129,8 @@ impl Env {
             seen.extend(s.iter().copied());
             seen.insert(0);
             seen.insert(self.mask);
-            let mut legal = Vec::new();
+            let legal = &mut self.legal;
+            legal.clear();
             for gate in GATES {
                 for i in 0..n {
                     let js = if gate == Gate::Not { i..i + 1 } else { i..n };
@@ -136,9 +142,9 @@ impl Env {
                     }
                 }
             }
-            self.legal = Some(legal);
+            self.legal_valid = true;
         }
-        self.legal.as_deref().unwrap()
+        &self.legal
     }
 
     pub fn legal(&mut self) -> Vec<Action> {
@@ -177,7 +183,7 @@ impl Env {
     fn push(&mut self, action: Action, signal: u64) -> (f64, bool, bool) {
         self.netlist.push(action);
         self.signals.push(signal);
-        self.legal = None;
+        self.legal_valid = false;
         let solved = self.solved();
         self.done = solved || self.netlist.len() >= self.max_gates;
         let reward = -self.gate_cost + if solved { self.solve_bonus } else { 0.0 };
