@@ -23,6 +23,7 @@ class ActorCritic(nn.Module):
     def __init__(self, rows: int, hidden: int = 64, critic_features: bool = False):
         super().__init__()
         self.critic_features = critic_features
+        self.rows = rows
         self.sig = mlp(rows, hidden, hidden)
         self.tgt = mlp(rows, hidden, hidden)
         self.state = nn.Sequential(mlp(2 * hidden + 1, hidden), nn.ReLU())
@@ -40,3 +41,16 @@ class ActorCritic(nn.Module):
         logits = self.cand_out(x).squeeze(-1).masked_fill(~b.cand_mask, float("-inf"))
         v_in = torch.cat([state, b.critic], -1) if self.critic_features else state
         return logits, self.value(v_in).squeeze(-1)
+
+
+def widen_state_dict(sd: dict, old_rows: int, new_rows: int) -> dict:
+    """Pads the truth-table inputs of a net trained on old_rows rows to new_rows. The new inputs start at
+    weight 0, so on the old input size the widened net computes exactly what the old one did."""
+    if old_rows == new_rows:
+        return sd
+    out = dict(sd)
+    pad = lambda w, at: torch.cat([w[:, :at], torch.zeros(w.shape[0], new_rows - old_rows), w[:, at:]], 1)  # noqa: E731
+    out["sig.0.weight"] = pad(sd["sig.0.weight"], old_rows)
+    out["tgt.0.weight"] = pad(sd["tgt.0.weight"], old_rows)
+    out["cand_in.weight"] = pad(sd["cand_in.weight"], old_rows)  # columns: rows bits, then extras
+    return out

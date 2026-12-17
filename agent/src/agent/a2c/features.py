@@ -67,10 +67,13 @@ def observe_vec(vec: VecEnv) -> Obs:
                np.array(gates, dtype=np.float32) / vec.max_gates, np.array(n_targets), 1 << vec.n_in)
 
 
-def bits(tables: np.ndarray, rows: int) -> np.ndarray:
-    """uint64 tables -> +-1 floats, one per row."""
+def bits(tables: np.ndarray, rows: int, width: int | None = None) -> np.ndarray:
+    """uint64 tables -> +-1 floats, one per row; zero-padded to width rows."""
     shifted = tables[..., None] >> np.arange(rows, dtype=np.uint64)
-    return (shifted & np.uint64(1)).astype(np.float32) * 2 - 1
+    out = (shifted & np.uint64(1)).astype(np.float32) * 2 - 1
+    if width is not None and width > rows:
+        out = np.concatenate([out, np.zeros((*out.shape[:-1], width - rows), np.float32)], -1)
+    return out
 
 
 def distances(a: np.ndarray, b: np.ndarray, rows: int) -> np.ndarray:
@@ -97,20 +100,21 @@ def potential(o: Obs) -> np.ndarray:
     return -target_gap(o)
 
 
-def to_batch(o: Obs, use_extras: bool = True) -> Batch:
+def to_batch(o: Obs, use_extras: bool = True, width: int | None = None) -> Batch:
+    """width: pad truth tables to this many rows so one net can serve several input counts."""
     ext = extras(o) if use_extras else np.zeros((*o.cand.shape, N_EXTRAS), np.float32)
     critic = np.stack([target_gap(o), o.tgt_mask.sum(-1) / o.n_targets], -1).astype(np.float32)
     return Batch(
-        sig=torch.from_numpy(bits(o.sig, o.rows)),
+        sig=torch.from_numpy(bits(o.sig, o.rows, width)),
         sig_mask=torch.from_numpy(o.sig_mask),
-        tgt=torch.from_numpy(bits(o.tgt, o.rows)),
+        tgt=torch.from_numpy(bits(o.tgt, o.rows, width)),
         tgt_mask=torch.from_numpy(o.tgt_mask),
-        cand=torch.from_numpy(np.concatenate([bits(o.cand, o.rows), ext], -1)),
+        cand=torch.from_numpy(np.concatenate([bits(o.cand, o.rows, width), ext], -1)),
         cand_mask=torch.from_numpy(o.cand_mask),
         t=torch.from_numpy(o.used[:, None]),
         critic=torch.from_numpy(critic),
     )
 
 
-def featurize(envs: list[CircuitEnv], use_extras: bool = True) -> Batch:
-    return to_batch(observe_envs(envs), use_extras)
+def featurize(envs: list[CircuitEnv], use_extras: bool = True, width: int | None = None) -> Batch:
+    return to_batch(observe_envs(envs), use_extras, width)

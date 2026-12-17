@@ -89,9 +89,37 @@ def run_train(out: str, seed: int, minutes: float, improved: bool, init: str | N
     print(f"saved {out}: {r.episodes} episodes, {r.updates} updates, last solve rate {mean(r.solve_rate[-50:]):.2f}")
 
 
+def run_train_multi(args: argparse.Namespace) -> None:
+    """One net for 4- and 5-input functions until both training solve rates reach their goals."""
+    from agent.a2c.model import widen_state_dict
+    from agent.a2c.multi import ROWS, Size, train_multi
+
+    torch.set_num_threads(1)
+    ckpt = torch.load(args.init)
+    old_rows = ckpt.get("rows", 1 << N_IN)
+    cfg = Config(n_envs=128, use_extras=True, shaping=1.0, critic_features=ckpt.get("critic_features", False),
+                 seed=args.seed, hidden=ckpt["hidden"])
+    sizes = [Size(4, args.max_gates4, args.goal4), Size(5, args.max_gates5, args.goal5)]
+    for z in sizes:
+        z.recent = type(z.recent)(maxlen=args.window)
+    done_before = {k: ckpt.get(k, 0) for k in ("episodes", "updates", "train_s")}
+
+    def save(net, sizes, secs, updates):
+        torch.save({"state_dict": net.state_dict(), "hidden": cfg.hidden, "critic_features": cfg.critic_features,
+                    "rows": ROWS, "episodes": done_before["episodes"] + sum(z.episodes for z in sizes),
+                    "updates": done_before["updates"] + updates, "train_s": done_before["train_s"] + secs,
+                    "solve_rate": sizes[0].history, "solve_rate_by_n": {z.n_in: z.history for z in sizes},
+                    "goals_reached": {z.n_in: z.reached() for z in sizes}}, args.out)
+
+    net, secs, updates = train_multi(sizes, cfg, widen_state_dict(ckpt["state_dict"], old_rows, ROWS),
+                                     args.max_minutes * 60, test_targets(), save)
+    print(f"saved {args.out}: {secs / 60:.1f} min, {updates} updates, " + ", ".join(
+        f"n={z.n_in} rate {z.rate():.3f} reached={z.reached()}" for z in sizes))
+
+
 def load(path: str) -> tuple[ActorCritic, dict]:
     ckpt = torch.load(path)
-    net = ActorCritic(1 << N_IN, ckpt["hidden"], ckpt.get("critic_features", False))
+    net = ActorCritic(ckpt.get("rows", 1 << N_IN), ckpt["hidden"], ckpt.get("critic_features", False))
     net.load_state_dict(ckpt["state_dict"])
     net.eval()
     return net, ckpt
@@ -128,7 +156,7 @@ def search(task: dict, policy: ActorCritic | None, seed: int, batch: int = 256) 
         envs = [CircuitEnv(N_IN, task["targets"], MAX_GATES) for _ in range(batch)]
         with torch.no_grad():
             while not done and time.perf_counter() - start < BUDGET_S:
-                logits, _ = policy(featurize(envs))
+                logits, _ = policy(featurize(envs, width=policy.rows))
                 actions = Categorical(logits=logits).sample().tolist()
                 for i, env in enumerate(envs):
                     env.step_index(actions[i])
@@ -144,7 +172,7 @@ def greedy(task: dict, policy: ActorCritic) -> dict:
     env = CircuitEnv(N_IN, task["targets"], MAX_GATES)
     start = time.perf_counter()
     while not env.done and env.num_legal() > 0:
-        logits, _ = policy(featurize([env]))
+        logits, _ = policy(featurize([env], width=policy.rows))
         env.step_index(int(logits.argmax(-1)))
     return {"best": len(env.netlist()) if env.solved() else None, "episodes": 1,
             "total_s": time.perf_counter() - start, "trace": []}
@@ -218,6 +246,16 @@ def main() -> None:
     t.add_argument("--improved", action="store_true")
     t.add_argument("--init", help="checkpoint to continue from")
     t.add_argument("--progress0", type=float, default=1.0, help="curriculum start progress with --init")
+    m = sub.add_parser("train-multi")
+    m.add_argument("--init", required=True)
+    m.add_argument("--out", required=True)
+    m.add_argument("--seed", type=int, default=0)
+    m.add_argument("--max-minutes", type=float, default=360)
+    m.add_argument("--goal4", type=float, default=0.95)
+    m.add_argument("--goal5", type=float, default=0.5)
+    m.add_argument("--max-gates4", type=int, default=16)
+    m.add_argument("--max-gates5", type=int, default=32)
+    m.add_argument("--window", type=int, default=3000, help="single-function episodes in the rolling solve rate")
     e = sub.add_parser("eval")
     e.add_argument("--nets", nargs="+", required=True)
     e.add_argument("--out", required=True)
@@ -231,6 +269,8 @@ def main() -> None:
     args = p.parse_args()
     if args.cmd == "train":
         run_train(args.out, args.seed, args.minutes, args.improved, args.init, args.progress0)
+    elif args.cmd == "train-multi":
+        run_train_multi(args)
     elif args.cmd == "eval":
         run_eval(args.nets, args.out, args.seeds, args.workers)
     else:
