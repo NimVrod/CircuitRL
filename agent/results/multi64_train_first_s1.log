@@ -3,3 +3,7 @@ warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be remo
    2.2 min  n=4: 0.872 (goal 0.95, 981 eps)  n=5: 0.115 (goal 0.5, 131 eps)
    3.3 min  n=4: 0.879 (goal 0.95, 1351 eps)  n=5: 0.076 (goal 0.5, 223 eps)
    4.5 min  n=4: 0.884 (goal 0.95, 1717 eps)  n=5: 0.055 (goal 0.5, 310 eps)
+   5.7 min  n=4: 0.886 (goal 0.95, 2018 eps)  n=5: 0.053 (goal 0.5, 337 eps)
+   6.9 min  n=4: 0.888 (goal 0.95, 2313 eps)  n=5: 0.046 (goal 0.5, 409 eps)
+   7.9 min  n=4: 0.889 (goal 0.95, 2541 eps)  n=5: 0.045 (goal 0.5, 447 eps)
+   8.9 min  n=4: 0.884 (goal 0.95, 2759 eps)  n=5: 0.043 (goal 0.5, 460 eps)
