@@ -29,6 +29,7 @@ Branch: a2c-v2-cloud (from a2c-v2). Push only there.
 - final eval: results/hourly_eval.sh 200 (writes final_results.csv)
 ## Decisions
 - budgets: 3 in 15 (baseline), 4 in 25, 5 in 40 (random play solves <=2% / <=1% of test episodes even at 60)
+- curriculum max k raised (22:47, resumed from checkpoints): 4 in -> 12 (k=8 reached after 10 min), 5 in -> 16 (scratch and warm alike)
 - curriculum: k from 2; half of targets size k, half uniform 1..k; raise when >=80% of last 200 size-k episodes solved;
   20% uniform random functions only once k = max (8 for 4 in, 12 for 5 in)
 - test sets: 200 targets, seed 12345, half random circuits (3..max k gates, every gate in the output cone), half uniform;

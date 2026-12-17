@@ -1,0 +1,9 @@
+experiment,variant,seed,run,updates,greedy_solved_pct,greedy_gates_vs_karnaugh,sampled_solved_pct,sampled_gates_vs_karnaugh,first_update_full_solve,final_entropy,wall_seconds
+baseline,default,1,baseline__default__s1,3000,100.0,-3.0,100.0,-3.444,375,0.0819,370.0
+baseline,default,0,baseline__default__s0,3000,100.0,-3.694,100.0,-3.861,425,0.1034,385.1
+E1,gate_cost=0.02,0,E1__gate_cost=0.02__s0,3000,100.0,-3.361,100.0,-3.861,375,0.2332,396.7
+E1,gate_cost=0.02,1,E1__gate_cost=0.02__s1,3000,100.0,-3.472,100.0,-3.75,400,0.2214,404.4
+E1,gate_cost=0.1,0,E1__gate_cost=0.1__s0,3000,100.0,-3.5,100.0,-3.583,425,0.0559,389.4
+E1,gate_cost=0.1,1,E1__gate_cost=0.1__s1,3000,100.0,-3.611,100.0,-3.722,425,0.0669,386.6
+E2,hidden=32,1,E2__hidden=32__s1,3000,100.0,-3.417,100.0,-3.833,550,0.1781,377.2
+E2,hidden=32,0,E2__hidden=32__s0,3000,100.0,-3.472,100.0,-3.778,600,0.1628,394.3

@@ -96,3 +96,26 @@ update  2375 | sampled: solved 100%, mean gates  4.0 | greedy on 20 train target
 update  2400 | sampled: solved 100%, mean gates  4.2 | greedy on 20 train targets: solved 100%, mean gates  4.0 | entropy 0.11, value loss 0.003 |   322 s
 update  2425 | sampled: solved 100%, mean gates  4.0 | greedy on 20 train targets: solved 100%, mean gates  4.0 | entropy 0.10, value loss 0.002 |   324 s
 update  2450 | sampled: solved 100%, mean gates  4.2 | greedy on 20 train targets: solved 100%, mean gates  4.0 | entropy 0.11, value loss 0.004 |   326 s
+update  2475 | sampled: solved 100%, mean gates  4.0 | greedy on 20 train targets: solved 100%, mean gates  4.1 | entropy 0.11, value loss 0.003 |   328 s
+update  2500 | sampled: solved 100%, mean gates  4.0 | greedy on 20 train targets: solved 100%, mean gates  3.9 | entropy 0.10, value loss 0.003 |   330 s
+update  2525 | sampled: solved 100%, mean gates  4.2 | greedy on 20 train targets: solved 100%, mean gates  4.0 | entropy 0.10, value loss 0.003 |   332 s
+update  2550 | sampled: solved 100%, mean gates  4.0 | greedy on 20 train targets: solved 100%, mean gates  4.0 | entropy 0.09, value loss 0.003 |   334 s
+update  2575 | sampled: solved 100%, mean gates  3.9 | greedy on 20 train targets: solved 100%, mean gates  3.9 | entropy 0.09, value loss 0.002 |   336 s
+update  2600 | sampled: solved 100%, mean gates  4.0 | greedy on 20 train targets: solved 100%, mean gates  3.8 | entropy 0.09, value loss 0.002 |   337 s
+update  2625 | sampled: solved 100%, mean gates  4.0 | greedy on 20 train targets: solved 100%, mean gates  3.8 | entropy 0.09, value loss 0.003 |   340 s
+update  2650 | sampled: solved 100%, mean gates  3.8 | greedy on 20 train targets: solved 100%, mean gates  3.9 | entropy 0.09, value loss 0.002 |   342 s
+update  2675 | sampled: solved 100%, mean gates  4.1 | greedy on 20 train targets: solved 100%, mean gates  4.0 | entropy 0.09, value loss 0.002 |   344 s
+update  2700 | sampled: solved 100%, mean gates  4.0 | greedy on 20 train targets: solved 100%, mean gates  4.0 | entropy 0.09, value loss 0.003 |   346 s
+update  2725 | sampled: solved 100%, mean gates  4.0 | greedy on 20 train targets: solved 100%, mean gates  3.8 | entropy 0.09, value loss 0.002 |   348 s
+update  2750 | sampled: solved 100%, mean gates  3.9 | greedy on 20 train targets: solved 100%, mean gates  4.2 | entropy 0.09, value loss 0.002 |   350 s
+update  2775 | sampled: solved 100%, mean gates  4.1 | greedy on 20 train targets: solved 100%, mean gates  3.8 | entropy 0.09, value loss 0.002 |   352 s
+update  2800 | sampled: solved 100%, mean gates  4.0 | greedy on 20 train targets: solved 100%, mean gates  3.8 | entropy 0.09, value loss 0.002 |   354 s
+update  2825 | sampled: solved 100%, mean gates  3.9 | greedy on 20 train targets: solved 100%, mean gates  3.8 | entropy 0.10, value loss 0.003 |   356 s
+update  2850 | sampled: solved 100%, mean gates  4.1 | greedy on 20 train targets: solved 100%, mean gates  3.9 | entropy 0.09, value loss 0.003 |   358 s
+update  2875 | sampled: solved 100%, mean gates  4.0 | greedy on 20 train targets: solved 100%, mean gates  4.0 | entropy 0.09, value loss 0.003 |   360 s
+update  2900 | sampled: solved 100%, mean gates  3.8 | greedy on 20 train targets: solved 100%, mean gates  3.8 | entropy 0.09, value loss 0.002 |   362 s
+update  2925 | sampled: solved 100%, mean gates  3.9 | greedy on 20 train targets: solved 100%, mean gates  4.0 | entropy 0.08, value loss 0.003 |   364 s
+update  2950 | sampled: solved 100%, mean gates  4.0 | greedy on 20 train targets: solved 100%, mean gates  3.8 | entropy 0.08, value loss 0.002 |   366 s
+update  2975 | sampled: solved 100%, mean gates  3.9 | greedy on 20 train targets: solved 100%, mean gates  4.2 | entropy 0.08, value loss 0.002 |   368 s
+update  3000 | sampled: solved 100%, mean gates  4.0 | greedy on 20 train targets: solved 100%, mean gates  3.9 | entropy 0.08, value loss 0.002 |   370 s
+saved model to results/runs/exp/baseline__default__s1/checkpoint.pt

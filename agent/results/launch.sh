@@ -7,9 +7,9 @@ dir=results/runs/$run
 mkdir -p "$dir"
 common="--checkpoint-minutes 10 --resume --log-every 20 --log-csv $dir/train.csv --save $dir/checkpoint.pt --updates 1000000"
 case $run in
-  main_n5_scratch) args="--n-in 5 --max-gates 40 --curriculum --test-targets results/test_targets_n5.json --time-limit-hours 7.0" ;;
-  main_n4)         args="--n-in 4 --max-gates 25 --curriculum --test-targets results/test_targets_n4.json --time-limit-hours 3.5" ;;
-  main_n5_warm)    args="--n-in 5 --max-gates 40 --curriculum --test-targets results/test_targets_n5.json --time-limit-hours 3.4 --init-from results/runs/main_n4/checkpoint.pt" ;;
+  main_n5_scratch) args="--n-in 5 --max-gates 40 --curriculum --test-targets results/test_targets_n5.json --curriculum-max-k 16 --time-limit-hours 7.0" ;;
+  main_n4)         args="--n-in 4 --max-gates 25 --curriculum --test-targets results/test_targets_n4.json --curriculum-max-k 12 --time-limit-hours 3.5" ;;
+  main_n5_warm)    args="--n-in 5 --max-gates 40 --curriculum --test-targets results/test_targets_n5.json --curriculum-max-k 16 --time-limit-hours 3.4 --init-from results/runs/main_n4/checkpoint.pt" ;;
   experiments*)    setsid nohup .venv/bin/python -m agent.a2c.experiments > $dir/worker.log 2>&1 < /dev/null &
                    echo $! > $dir/pid; exit 0 ;;
   *) echo "unknown run $run"; exit 1 ;;

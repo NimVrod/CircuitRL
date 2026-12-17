@@ -1,1 +1,9 @@
 22:30:03 start baseline__default__s0
+22:36:33 done baseline__default__s0: greedy 100% -3.69, sampled 100% -3.86
+22:36:33 start E1__gate_cost=0.02__s1
+22:43:23 done E1__gate_cost=0.02__s1: greedy 100% -3.47, sampled 100% -3.75
+22:43:23 start E1__gate_cost=0.1__s1
+22:49:54 done E1__gate_cost=0.1__s1: greedy 100% -3.61, sampled 100% -3.72
+22:49:54 start E2__hidden=32__s1
+22:56:16 done E2__hidden=32__s1: greedy 100% -3.42, sampled 100% -3.83
+22:56:16 start E2__hidden=128__s0
