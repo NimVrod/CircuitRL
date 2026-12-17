@@ -3,7 +3,10 @@ name = "agent"
 version = "0.1.0"
 description = "Agents for the CircuitRL environment"
 requires-python = ">=3.13"
-dependencies = ["crl-env"]
+dependencies = [
+    "crl-env",
+    "numpy>=2.0",
+]
 
 [tool.uv.sources]
 crl-env = { path = "../crl_env", editable = true }
@@ -15,6 +18,7 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "basedpyright>=1.40.2",
+    "pytest>=9.2.0",
 ]
 
 [tool.basedpyright]
