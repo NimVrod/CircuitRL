@@ -1,7 +1,9 @@
-"""Minimal A2C on one target: whole episodes, no discounting, several episodes per update."""
+"""A2C on many targets: a new target every episode, whole episodes, no discounting."""
 
 import argparse
 import math
+import os
+import random
 import time
 from dataclasses import dataclass, field
 
@@ -10,6 +12,7 @@ from crl_env import CircuitEnv
 
 from agent.a2c.features import observe
 from agent.a2c.model import ActorCritic
+from agent.a2c.targets import split_targets
 
 
 @dataclass
@@ -82,47 +85,67 @@ def update(model: ActorCritic, optimizer: torch.optim.Optimizer, episodes: list[
     return Losses(policy_loss.item(), value_loss.item(), entropy_bonus.item())
 
 
-def train(env: CircuitEnv, model: ActorCritic, updates: int, episodes_per_update: int, learning_rate: float,
-          value_coef: float, entropy_coef: float, log_every: int) -> None:
+def greedy_results(targets: list[int], model: ActorCritic, n_in: int, max_gates: int) -> tuple[float, float]:
+    """Share of targets greedy play solves, and its mean gate count on the solved ones."""
+    solved_gates = []
+    with torch.no_grad():
+        for target in targets:
+            episode = play_episode(CircuitEnv(n_in, [target], max_gates), model, greedy=True)
+            if episode.solved:
+                solved_gates.append(episode.gates)
+    return len(solved_gates) / len(targets), sum(solved_gates) / max(1, len(solved_gates))
+
+
+def train(targets: list[int], model: ActorCritic, n_in: int, max_gates: int, updates: int, episodes_per_update: int,
+          learning_rate: float, value_coef: float, entropy_coef: float, log_every: int, seed: int) -> None:
+    rng = random.Random(seed)
     optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate)
+    progress_targets = rng.sample(targets, min(20, len(targets)))  # fixed sample for greedy progress logs
     start_time = time.perf_counter()
     for update_number in range(1, updates + 1):
-        episodes = [play_episode(env, model) for _ in range(episodes_per_update)]
+        episodes = [play_episode(CircuitEnv(n_in, [rng.choice(targets)], max_gates), model)
+                    for _ in range(episodes_per_update)]
         losses = update(model, optimizer, episodes, value_coef, entropy_coef)
 
         if update_number % log_every == 0 or update_number == updates:
             solved_episodes = [episode for episode in episodes if episode.solved]
             solve_rate = len(solved_episodes) / len(episodes)
             mean_gates = sum(episode.gates for episode in solved_episodes) / max(1, len(solved_episodes))
-            with torch.no_grad():
-                greedy_episode = play_episode(env, model, greedy=True)
-            greedy_result = f"solved in {greedy_episode.gates} gates" if greedy_episode.solved else "not solved"
-            print(f"update {update_number:4d} | sampled: solved {solve_rate:4.0%}, mean gates {mean_gates:4.1f} | "
-                  f"greedy: {greedy_result:20s} | entropy {losses.entropy:.2f}, value loss {losses.value:.3f} | "
-                  f"{time.perf_counter() - start_time:5.0f} s")
+            greedy_solve_rate, greedy_gates = greedy_results(progress_targets, model, n_in, max_gates)
+            print(f"update {update_number:5d} | sampled: solved {solve_rate:4.0%}, mean gates {mean_gates:4.1f} | "
+                  f"greedy on {len(progress_targets)} train targets: solved {greedy_solve_rate:4.0%}, "
+                  f"mean gates {greedy_gates:4.1f} | entropy {losses.entropy:.2f}, value loss {losses.value:.3f} | "
+                  f"{time.perf_counter() - start_time:5.0f} s", flush=True)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--n-in", type=int, default=3)
-    parser.add_argument("--target", type=lambda text: int(text, 0), default=0xCA)
+    parser.add_argument("--targets", type=lambda text: int(text, 0), nargs="*",
+                        help="train on these targets; default: the train split of all functions")
     parser.add_argument("--max-gates", type=int, default=15)
-    parser.add_argument("--updates", type=int, default=300)
+    parser.add_argument("--updates", type=int, default=3000)
     parser.add_argument("--episodes-per-update", type=int, default=16)
     parser.add_argument("--learning-rate", type=float, default=1e-3)
     parser.add_argument("--value-coef", type=float, default=0.5)
     parser.add_argument("--entropy-coef", type=float, default=0.01)
     parser.add_argument("--hidden-size", type=int, default=64)
-    parser.add_argument("--log-every", type=int, default=10)
+    parser.add_argument("--log-every", type=int, default=50)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--save", default="results/a2c_n3.pt", help="where to save the trained model")
     args = parser.parse_args()
 
     torch.manual_seed(args.seed)
-    torch.set_num_threads(1)  # the network is small: one thread is faster than several
-    env = CircuitEnv(args.n_in, [args.target], args.max_gates)
+    torch.set_num_threads(1)  # the network is small; one thread is faster than several
+    targets = args.targets or split_targets(args.n_in)[0]
     model = ActorCritic(rows=1 << args.n_in, hidden_size=args.hidden_size)
-    train(env, model, args.updates, args.episodes_per_update, args.learning_rate,
-          args.value_coef, args.entropy_coef, args.log_every)
+    train(targets, model, args.n_in, args.max_gates, args.updates, args.episodes_per_update, args.learning_rate,
+          args.value_coef, args.entropy_coef, args.log_every, args.seed)
+
+    os.makedirs(os.path.dirname(args.save) or ".", exist_ok=True)
+    torch.save({"state_dict": model.state_dict(), "n_in": args.n_in, "hidden_size": args.hidden_size,
+                "max_gates": args.max_gates}, args.save)
+    print(f"saved model to {args.save}")
 
 
 if __name__ == "__main__":
