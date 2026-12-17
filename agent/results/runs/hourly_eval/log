@@ -1,12 +1,12 @@
 | method | solved | gates vs Karnaugh | ms per target |
 |---|---|---|---|
-| Karnaugh | 100% | +0.00 | 0.3 |
-| A2C greedy | 93% | -1.13 | 14.3 |
-| A2C sampled | 100% | -3.63 | 196.4 |
-| random search | 28% | +2.36 | 196.9 |
+| Karnaugh | 100% | +0.00 | 0.2 |
+| A2C greedy | 98% | -1.55 | 13.1 |
+| A2C sampled | 100% | -3.14 | 189.1 |
+| random search | 20% | +2.20 | 189.8 |
 | method | solved | gates vs Karnaugh | ms per target |
 |---|---|---|---|
-| Karnaugh | 100% | +0.00 | 0.6 |
-| A2C greedy | 0% | +nan | 53.5 |
-| A2C sampled | 0% | +nan | 1103.9 |
-| random search | 8% | +10.50 | 1104.9 |
+| Karnaugh | 100% | +0.00 | 0.7 |
+| A2C greedy | 29% | +3.93 | 52.7 |
+| A2C sampled | 41% | +0.80 | 770.1 |
+| random search | 5% | +11.00 | 771.2 |

@@ -7,3 +7,19 @@
 22:49:36 start E2__hidden=32__s0
 22:56:16 done E2__hidden=32__s0: greedy 100% -3.47, sampled 100% -3.78
 22:56:16 start E2__hidden=128__s1
+23:04:39 done E2__hidden=128__s1: greedy 100% -3.56, sampled 100% -3.64
+23:04:39 start E2__hidden=256__s0
+23:15:43 done E2__hidden=256__s0: greedy 100% -3.42, sampled 100% -3.64
+23:15:43 start E3__encoder=3__s1
+23:23:05 done E3__encoder=3__s1: greedy 100% -3.50, sampled 100% -3.67
+23:23:05 start E3__encoder=4__s0
+23:30:51 done E3__encoder=4__s0: greedy 100% -3.14, sampled 100% -3.64
+23:30:51 start E3__head=2__s1
+23:38:16 done E3__head=2__s1: greedy 100% -2.86, sampled 100% -3.58
+23:38:16 start E3__encoder=3+head=2__s1
+23:45:33 done E3__encoder=3+head=2__s1: greedy 100% -3.58, sampled 100% -3.81
+23:45:33 start E4__gae0.95__s1
+23:51:23 done E4__gae0.95__s1: greedy 100% -3.31, sampled 100% -3.53
+23:51:23 start E4__gae0.95+shaping__s0
+23:57:40 done E4__gae0.95+shaping__s0: greedy 100% -2.86, sampled 100% -3.69
+23:57:40 start E5__partial=0.1__s0
