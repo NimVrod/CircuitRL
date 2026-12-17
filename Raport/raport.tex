@@ -43,9 +43,8 @@ NOR, XNOR i NOT, a gotowy układ można wyeksportować do formatu
 
 Agent ma zbudować układ, którego wyjścia zgadzają się z tablicą prawdy celu we wszystkich wierszach,
 używając jak najmniej bramek. Uczy się na losowanych tablicach prawdy, a oceniany jest na takich,
-których nie widział. Jakość układu jest oceniana po tym, w ilu wierszach tablicy prawdy jego wyjścia
-zgadzają się z celem (pełna zgodność oznacza rozwiązanie), oraz po liczbie użytych bramek
-w porównaniu z agentami bazowymi.
+których nie widział. Jakość układu jest oceniana po tym, czy jego wyjścia zgadzają się z celem we wszystkich wierszach
+tablicy prawdy, oraz po liczbie użytych bramek w porównaniu z agentami bazowymi.
 
 \subsection{Uzasadnienie zastosowania uczenia się ze wzmocnieniem}
 
@@ -72,7 +71,7 @@ Proponowane algorytmy: A2C, PPO, AHC i Q-learning.
 \subsection{Agent i środowisko}
 
 Agentem jest projektant wybierający kolejną bramkę. Środowisko zawiera zadanie (tablice prawdy
-celu, liczbę wejść, budżet bramek i dozwolone typy bramek) oraz zbudowany dotąd układ. Każdy sygnał
+celu, liczbę wejść i budżet bramek) oraz zbudowany dotąd układ. Każdy sygnał
 jest opisany swoją tablicą prawdy, więc wynik nowej bramki można policzyć od razu dla wszystkich
 wierszy.
 
@@ -91,9 +90,10 @@ To, co agent dostaje jako obserwację, zależy od algorytmu (tabela~\ref{tab:sta
 \begin{itemize}
     \item \textbf{AHC i Q-learning (tablicowe)} uczą się jednego, stałego celu, więc obserwacją
           jest sam stan: zbiór tablic prawdy zbudowanych bramek jest kluczem w ich tablicach.
-    \item \textbf{A2C i PPO} mają działać także dla celów, których nie widziały, więc zamiast
-          samych tablic prawdy dostają cechy opisujące, jak każda możliwa akcja ma się do celu
-          (np.\ jak bardzo nowy sygnał przypomina brakujące wyjście) oraz ile budżetu zostało.
+    \item \textbf{A2C} ma działać także dla celów, których nie widział, więc dostaje tablice
+          prawdy sygnałów i brakujących wyjść, a dla każdej dozwolonej akcji tablicę prawdy sygnału,
+          który by dodała, wraz z jego odległością od najbliższego brakującego wyjścia i od negacji
+          tego wyjścia (sekcja~\ref{sec:a2c}).
 \end{itemize}
 
 \begin{table}[H]
@@ -108,7 +108,7 @@ Składowa stanu/obserwacji & Znaczenie \\
 Zbudowane sygnały & tablice prawdy wejść i dodanych bramek (stan; klucz tablic w AHC i Q-learningu) \\
 Brakujące wyjścia & wyjścia celu, których jeszcze nie ma w układzie \\
 Wykorzystanie budżetu & liczba użytych bramek względem limitu \\
-Cechy akcji (A2C, PPO) & typ bramki, podobieństwo nowego sygnału do brakującego wyjścia, czy z niego jedną bramką da się zbudować wyjście \\
+Kandydaci (A2C) & dla każdej dozwolonej akcji: tablica prawdy nowego sygnału oraz jego odległość od najbliższego brakującego wyjścia i od negacji tego wyjścia \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -139,23 +139,25 @@ Bramki dające ten sam nowy sygnał są traktowane jako jedna akcja. Liczba akcj
 \subsection{Funkcja nagrody}
 
 \begin{equation}
-    r_t = -c_g \;+\; b\cdot[\text{zbudowano wszystkie wyjścia}] \;+\; F(S_t,S_{t+1}),
-    \qquad c_g=0{,}05,\; b=1,
+    r_t = -c_g \;+\; b\cdot[\text{zbudowano wszystkie wyjścia}],
+    \qquad c_g=0{,}05,\; b=1.
 \end{equation}
-gdzie $F(S,S')=\phi(S')-\phi(S)$ (z $\phi=0$ w stanie końcowym) to kształtowanie nagrody wg Ng,
-Harady i Russella~\cite{ng1999}, a potencjał $\phi(S)$ to średnie najlepsze dopasowanie bitowe
-istniejącego sygnału do wyjść celu.
+Rozważane było także kształtowanie nagrody wg Ng, Harady i Russella~\cite{ng1999}:
+$F(S,S')=\phi(S')-\phi(S)$ z $\phi=0$ w stanie końcowym, gdzie potencjał $\phi(S)$ to średnie
+najlepsze dopasowanie bitowe istniejącego sygnału do wyjść celu. Nie jest ono używane: przy
+uczeniu na pełnych epizodach nie zmienia kierunku uczenia (sekcja~\ref{sec:a2c}), a potencjał
+prawie się nie zmienia wzdłuż optymalnych układów, np.\ dla multipleksera rośnie dopiero przy
+ostatniej bramce.
 \begin{itemize}
-    \item \textbf{Nagroda dodatnia}: $+1$ za rozwiązanie; w trakcie epizodu $F>0$, gdy nowy sygnał
-          lepiej pasuje do celu.
+    \item \textbf{Nagroda dodatnia}: $+1$ za rozwiązanie.
     \item \textbf{Kara za krok}: $0{,}05$ za każdą bramkę, więc mniejszy układ daje większy zwrot.
           Koszt jest mały, aby nawet duży poprawny układ miał zwrot dodatni.
     \item \textbf{Ograniczenia}: twarde to budżet bramek i maska akcji, miękkie to koszt bramki.
-    \item \textbf{Ryzyka}: kształtowanie w tej postaci nie zmienia optymalnego układu; postać bez
-          $\phi=0$ na końcu nagradzałaby kończenie ,,blisko'' celu. Koszt $0{,}05$ słabo odróżnia
-          układy różniące się o jedną bramkę.
+    \item \textbf{Ryzyka}: nagroda za rozwiązanie pojawia się dopiero na końcu epizodu, więc na
+          początku uczenia agent dostaje mało sygnału. Koszt $0{,}05$ słabo odróżnia układy
+          różniące się o jedną bramkę.
 \end{itemize}
-Metody są porównywane na zwrocie bez kształtowania:
+Zwrot epizodu wynosi
 \[
     G=b\cdot[\text{rozwiązane}]-c_g\cdot(\text{liczba bramek}).
 \]
@@ -168,27 +170,25 @@ ani dyskonto ($\gamma=1$).
 
 \subsection{Założenia i ograniczenia środowiska}
 
-Zadania mają 2--4 wejścia (5--6 tylko w testach uogólniania) i jedno lub kilka wyjść (w uczeniu
-1--2). Dostępne jest siedem typów bramek o najwyżej dwóch wejściach i jednakowym koszcie; wariantem
-środowiska jest zestaw ograniczony, np.\ same bramki NAND. Budżet bramek jest parametrem zadania,
-który ustawia się przy tworzeniu środowiska; jego wyczerpanie kończy epizod. Domyślnie wynosi
-8 bramek dla trzech wejść i 12 dla czterech, a wpływ wielkości budżetu na skuteczność agenta i rozmiar
-budowanych układów będzie osobnym eksperymentem.
+Środowisko obsługuje zadania o 1--6 wejściach i jednym lub kilku wyjściach; agent A2C jest uczony
+na zadaniach z jednym wyjściem. Wyjście celu nie może być stałą (0 albo 1 we wszystkich wierszach),
+bo żadna bramka jej nie zbuduje, więc środowisko odrzuca taki cel. Dostępne jest siedem typów bramek
+o najwyżej dwóch wejściach i jednakowym koszcie. Budżet bramek jest parametrem zadania, który ustawia
+się przy tworzeniu środowiska; jego wyczerpanie kończy epizod. Dla trzech wejść wynosi 15 bramek:
+przy takim budżecie agent losowy rozwiązuje kilka procent trudniejszych zadań (np.\ ok.\ 3\% dla
+multipleksera), więc agent uczący się czasem trafia na rozwiązanie już na początku uczenia.
 
 Środowisko obejmuje tylko układy kombinacyjne, a bramki raz dodanej nie można usunąć. Cele
 o większej liczbie wejść można sprowadzić do mniejszych przez dekompozycję Shannona: funkcję dzieli
 się względem jednego wejścia na dwie funkcje o jedno wejście mniej, buduje układ dla nich, a potem
 składa wynik dwiema--trzema bramkami.
 
-Po pierwszych testach mogą wymagać korekty koszt bramki i postać kształtowania nagrody.
-
 \section{Implementacja}
 
 \subsection{Struktura repozytorium}
 
 Repozytorium zawiera środowisko (\texttt{crl\_env}), pakiet agentów (\texttt{agent}) i ten
-raport. Agenci uczący się i skrypty eksperymentów zostaną dodane w kolejnych etapach jako kolejne
-podpakiety \texttt{agent}.
+raport. Agenci bazowi i agent A2C są osobnymi podpakietami pakietu \texttt{agent}.
 
 \begin{verbatim}
 CircuitRL/
@@ -205,10 +205,18 @@ CircuitRL/
 |-- agent/                 agenci (Python, uv)
 |   |-- src/agent/
 |   |   |-- __main__.py    uruchamianie agentów na zadaniu
-|   |   `-- baseline/      agenci bazowi
-|   |       |-- random_agent.py
-|   |       `-- karnaugh.py
-|   |-- pyproject.toml     zależność od crl_env (ścieżka ../crl_env)
+|   |   |-- baseline/      agenci bazowi
+|   |   |   |-- random_agent.py
+|   |   |   `-- karnaugh.py
+|   |   `-- a2c/           agent A2C
+|   |       |-- features.py  wejścia sieci (obserwacja)
+|   |       |-- model.py     sieć: aktor i krytyk
+|   |       |-- train.py     uczenie
+|   |       |-- targets.py   podział celów na uczące i testowe
+|   |       `-- evaluate.py  porównanie z agentami bazowymi
+|   |-- tests/             testy cech (pytest)
+|   |-- pyproject.toml     zależności: crl_env (../crl_env),
+|   |                      numpy, PyTorch
 |   `-- README.md
 |-- Raport/                ten raport (LaTeX) i raport.pdf
 `-- README.md
@@ -262,7 +270,7 @@ i \texttt{b}, a \texttt{step\_index(k)} dodaje $k$-tą akcję z listy \texttt{le
 zwraca nagrodę $r=-c_g+b\cdot[\text{rozwiązane}]$ oraz informację, czy epizod się zakończył
 i czy układ jest rozwiązany. Po każdym kroku środowisko samo sprawdza, czy każda tablica prawdy
 celu (\texttt{targets}) jest już wśród sygnałów (\texttt{signals}), więc agent nie musi tego
-robić. Epizod kończy się po zbudowaniu wszystkich wyjść celu albo po wyczerpaniu budżetu bramek. Kształtowanie nagrody $F$ liczy agent, a nie środowisko.
+robić. Epizod kończy się po zbudowaniu wszystkich wyjść celu albo po wyczerpaniu budżetu bramek.
 
 \begin{table}[H]
 \centering
@@ -275,6 +283,7 @@ Metoda & Działanie \\
 \midrule
 \texttt{reset()} & powrót do samych wejść \\
 \texttt{legal()}, \texttt{num\_legal()} & lista dozwolonych akcji \texttt{(gate, a, b)} i jej długość \\
+\texttt{legal\_signals()} & tablice prawdy sygnałów, które dodałyby kolejne akcje z \texttt{legal()} \\
 \texttt{step(action)}, \texttt{step\_index(k)} & krok; zwraca \texttt{(reward, done, solved)} \\
 \texttt{solved()}, \texttt{missing()} & czy układ jest rozwiązany, brakujące wyjścia celu \\
 \texttt{signals()}, \texttt{netlist()} & tablice prawdy sygnałów, lista dodanych bramek \\
@@ -294,8 +303,7 @@ Wyznaczają oni dolną i ,,klasyczną'' granicę, z którą porównywany będzie
 
 Agent losowy w każdym kroku wybiera z jednakowym prawdopodobieństwem jedną z dozwolonych akcji.
 Nie korzysta z żadnej wiedzy o celu, więc pokazuje, jak często układ powstaje przypadkiem w ramach
-budżetu bramek. Epizod kończy się także wtedy, gdy nie ma już żadnej dozwolonej akcji (wszystkie
-możliwe sygnały istnieją), choć budżet nie jest wyczerpany.
+budżetu bramek.
 
 \subsubsection{Agent Karnaugha (Quine--McCluskey)}
 
@@ -321,8 +329,91 @@ wykorzystuje bramek XOR ani wspólnych podukładów innych niż identyczne sygna
 parzystości liczba iloczynów rośnie wykładniczo z liczbą wejść.
 
 \subsection{Agent uczący się}
+\label{sec:a2c}
 
-Należy opisać zastosowany algorytm RL lub DRL, jego parametry oraz sposób implementacji. W przypadku Q-tab należy opisać reprezentację tablicy wartości. W przypadku DRL należy opisać wejścia modelu, wyjścia modelu, architekturę oraz sposób uczenia.
+Agentem uczącym się jest A2C (\textit{Advantage Actor-Critic})~\cite{mnih2016,sutton_barto}. Jedna sieć
+neuronowa (PyTorch) ma dwie części: \textbf{aktora}, który wybiera akcję, oraz \textbf{krytyka},
+który ocenia stan. Dla każdej liczby wejść uczona jest osobna sieć.
+
+\subsubsection{Wejścia modelu}
+
+Każda tablica prawdy jest podawana sieci jako wektor $2^n$ liczb ($n$ -- liczba wejść), po jednej
+na wiersz: $+1$, gdy sygnał ma w tym wierszu wartość~1, i $-1$, gdy ma wartość~0. Np.\ XOR dwóch
+wejść (\texttt{0110}) to wektor $[-1,+1,+1,-1]$ (wiersze 0--3). Sieć dostaje:
+\begin{itemize}
+    \item \textbf{zbudowane sygnały} (wejścia i dodane bramki),
+    \item \textbf{brakujące wyjścia} celu,
+    \item \textbf{kandydatów}: dla każdej dozwolonej akcji tablicę prawdy sygnału, który ta akcja
+          by dodała, oraz dwie liczby -- jaka część wierszy różni go od najbliższego brakującego
+          wyjścia i od negacji tego wyjścia,
+    \item \textbf{wykorzystanie budżetu}: liczbę użytych bramek podzieloną przez limit.
+\end{itemize}
+Dwie odległości są podawane wprost, bo porównanie dwóch tablic prawdy (iloczyn skalarny) jest dla
+tej architektury trudne do nauczenia. Liczba sygnałów, wyjść i kandydatów zmienia się w trakcie
+epizodu, dlatego sieć przetwarza je jako zbiory.
+
+\subsubsection{Architektura i wyjścia}
+
+\begin{enumerate}
+    \item Każdy sygnał i każde brakujące wyjście przechodzi przez osobny koder (dwie warstwy po
+          64 neurony, ReLU).
+    \item Średnia i maksimum po zbiorze zamieniają dowolną liczbę sygnałów (wyjść) na wektor stałej
+          długości. Wynik dla sygnałów, dla wyjść i wykorzystanie budżetu tworzą wektor stanu
+          (64 liczby).
+    \item \textbf{Aktor}: każdy kandydat jest łączony z wektorem stanu i oceniany przez małą sieć,
+          która zwraca jedną liczbę. Funkcja softmax po wszystkich kandydatach daje rozkład
+          prawdopodobieństwa akcji. Oceniane są tylko akcje dozwolone, więc maska akcji nie jest
+          potrzebna.
+    \item \textbf{Krytyk}: z wektora stanu sieć liczy wartość stanu $V(s)$, czyli oczekiwany zwrot
+          do końca epizodu.
+\end{enumerate}
+Sieć dla trzech wejść ma ok.\ 39 tys.\ parametrów.
+
+\subsubsection{Uczenie}
+
+Agent rozgrywa 16 pełnych epizodów, losując akcje z rozkładu aktora, a następnie wykonuje jeden krok
+uczenia. Każdy epizod ma nowy cel losowany ze zbioru uczącego. Dla każdego kroku $t$ liczony jest
+zwrot do końca epizodu $G_t$ (bez dyskonta, $\gamma=1$) i przewaga $A_t=G_t-V(s_t)$, czyli o ile
+epizod poszedł lepiej, niż przewidywał krytyk. Funkcja straty to
+\begin{equation}
+    L = -\frac{1}{T}\sum_t A_t \log\pi(a_t\mid s_t)
+        \;+\; c_v\,\frac{1}{T}\sum_t \bigl(G_t-V(s_t)\bigr)^2
+        \;-\; c_e\,\frac{1}{T}\sum_t \frac{H_t}{\ln K_t},
+\end{equation}
+gdzie $T$ to liczba kroków we wszystkich 16 epizodach, $H_t$ to entropia rozkładu akcji, a $K_t$
+liczba dozwolonych akcji. Pierwszy składnik zwiększa prawdopodobieństwo akcji lepszych niż
+oczekiwano, drugi uczy krytyka, a trzeci utrzymuje eksplorację. Entropia jest dzielona przez
+$\ln K_t$, aby jej waga nie zależała od liczby akcji. Parametry zebrano w tabeli~\ref{tab:a2c}.
+
+Kształtowanie nagrody $F$ nie jest używane. Przy pełnych epizodach i $\gamma=1$ suma składników
+$F$ od kroku $t$ do końca wynosi $-\phi(s_t)$, więc tylko przesuwa wartość stanu, którą i tak
+uczy się krytyk, i nie zmienia kierunku uczenia aktora.
+
+\begin{table}[H]
+\centering
+\caption{Parametry uczenia A2C.}
+\label{tab:a2c}
+\vspace{4pt}
+\begin{tabular}{ll}
+\toprule
+Parametr & Wartość \\
+\midrule
+Epizody na krok uczenia & 16 \\
+Liczba kroków uczenia & 3000 (48 tys.\ epizodów) \\
+Optymalizator, współczynnik uczenia & Adam, $10^{-3}$ \\
+Waga krytyka $c_v$ & 0,5 \\
+Waga entropii $c_e$ & 0,01 \\
+Dyskonto $\gamma$ & 1 \\
+Ograniczenie normy gradientu & 1 \\
+Rozmiar warstw ukrytych & 64 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Cele są dzielone na zbiór uczący i testowy grupami: funkcje, które różnią się tylko kolejnością
+wejść albo negacją wyjścia, trafiają zawsze do tego samego zbioru. Dzięki temu w teście agent
+dostaje funkcje, których nie widział nawet w innej postaci. Dla trzech wejść zbiór uczący ma 215
+funkcji, a testowy 36.
 
 \section{Plan eksperymentów}
 
@@ -397,11 +488,15 @@ uv run python -m agent random karnaugh               # XOR, 2 wejścia
 uv run python -m agent random karnaugh --n-in 3 \
     --targets 0x96 0xE8 --max-gates 20               # sumator pełny
 uv run python -m agent --help
+uv run python -m agent.a2c.train      # uczenie A2C, 3 wejścia
+uv run python -m agent.a2c.evaluate   # ocena na celach testowych
 \end{verbatim}
 
 Opcje \texttt{--n-in}, \texttt{--targets} (tablice prawdy wyjść, np.\ \texttt{0b10010110} lub \texttt{0x96}),
 \texttt{--max-gates}, \texttt{--episodes} i \texttt{--seed} ustawiają zadanie, liczbę epizodów
-i ziarno generatora. Wyniki są wypisywane na standardowe wyjście.
+i ziarno generatora. Wyniki są wypisywane na standardowe wyjście. Uczenie A2C zapisuje sieć do pliku
+\texttt{results/a2c\_n3.pt}, a ocena wypisuje tabelę porównania z agentem losowym i agentem
+Karnaugha (opcje: \texttt{--help}).
 
 \section{Wsparcie AI}
 
@@ -429,6 +524,8 @@ W tej sekcji należy wskazać wykorzystane źródła: książki, artykuły nauko
 \begin{thebibliography}{9}
 \bibitem{sutton_barto}
 R. S. Sutton, A. G. Barto, \textit{Reinforcement Learning: An Introduction}, 2nd ed., MIT Press, 2018.
+\bibitem{mnih2016}
+V. Mnih i in., ,,Asynchronous Methods for Deep Reinforcement Learning'', \textit{ICML}, 2016.
 \bibitem{ng1999}
 A. Y. Ng, D. Harada, S. Russell, ,,Policy invariance under reward transformations: theory and application to reward shaping'', \textit{ICML}, 1999.
 \end{thebibliography}
