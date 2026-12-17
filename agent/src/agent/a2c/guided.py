@@ -72,12 +72,18 @@ def sample_targets(rng: random.Random, exclude: set[int], progress: float = 1.0,
             return picked
 
 
-def run_train(out: str, seed: int, minutes: float, improved: bool) -> None:
-    """improved: critic features and curriculum."""
+def run_train(out: str, seed: int, minutes: float, improved: bool, init: str | None = None, progress0: float = 1.0) -> None:
+    """improved: critic features and curriculum. init: checkpoint to continue from (its critic_features are used)."""
     torch.set_num_threads(1)
     exclude = test_targets()
+    ckpt = torch.load(init) if init else None
+    if ckpt is not None:
+        improved = ckpt.get("critic_features", False)
     cfg = Config(n_envs=128, use_extras=True, shaping=1.0, critic_features=improved, seed=seed)
-    r = train(N_IN, lambda rng, p: sample_targets(rng, exclude, p, curriculum=improved), MAX_GATES, cfg, minutes * 60)
+    if ckpt is not None:
+        cfg.hidden = ckpt["hidden"]
+    r = train(N_IN, lambda rng, p: sample_targets(rng, exclude, p, curriculum=improved), MAX_GATES, cfg, minutes * 60,
+              init=ckpt["state_dict"] if ckpt else None, progress0=progress0 if ckpt else 0.0)
     torch.save({"state_dict": r.net.state_dict(), "hidden": cfg.hidden, "critic_features": cfg.critic_features,
                 "episodes": r.episodes, "updates": r.updates, "train_s": r.total_s, "solve_rate": r.solve_rate}, out)
     print(f"saved {out}: {r.episodes} episodes, {r.updates} updates, last solve rate {mean(r.solve_rate[-50:]):.2f}")
@@ -210,6 +216,8 @@ def main() -> None:
     t.add_argument("--seed", type=int, default=0)
     t.add_argument("--minutes", type=float, default=30)
     t.add_argument("--improved", action="store_true")
+    t.add_argument("--init", help="checkpoint to continue from")
+    t.add_argument("--progress0", type=float, default=1.0, help="curriculum start progress with --init")
     e = sub.add_parser("eval")
     e.add_argument("--nets", nargs="+", required=True)
     e.add_argument("--out", required=True)
@@ -222,7 +230,7 @@ def main() -> None:
     ge.add_argument("--random", type=int, default=500)
     args = p.parse_args()
     if args.cmd == "train":
-        run_train(args.out, args.seed, args.minutes, args.improved)
+        run_train(args.out, args.seed, args.minutes, args.improved, args.init, args.progress0)
     elif args.cmd == "eval":
         run_eval(args.nets, args.out, args.seeds, args.workers)
     else:

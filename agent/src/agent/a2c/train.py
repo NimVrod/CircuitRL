@@ -53,19 +53,25 @@ def train(
     cfg: Config,
     budget_s: float,
     stop_at: int | None = None,
+    init: dict | None = None,
+    progress0: float = 0.0,
 ) -> Result:
-    """Trains for budget_s seconds, or until a netlist with at most stop_at gates is found."""
+    """Trains for budget_s seconds, or until a netlist with at most stop_at gates is found.
+
+    init: state_dict to start from. progress0: curriculum progress at the start (ramps to 1)."""
     torch.manual_seed(cfg.seed)
     rng = random.Random(cfg.seed)
     net = ActorCritic(1 << n_in, cfg.hidden, cfg.critic_features)
+    if init is not None:
+        net.load_state_dict(init)
     opt = torch.optim.Adam(net.parameters(), lr=cfg.lr)
     res = Result(net)
 
-    vec = VecEnv(n_in, [targets(rng, 0.0) for _ in range(cfg.n_envs)], max_gates)
+    vec = VecEnv(n_in, [targets(rng, progress0) for _ in range(cfg.n_envs)], max_gates)
     obs = observe_vec(vec)
     start = time.perf_counter()
     while (now := time.perf_counter() - start) < budget_s:
-        progress = now / budget_s
+        progress = progress0 + (1 - progress0) * now / budget_s
         logps, ents, values, rewards, dones = [], [], [], [], []
         solved_count = finished = 0
         for _ in range(cfg.n_steps):
