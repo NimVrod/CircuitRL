@@ -34,6 +34,11 @@ impl PyEnv {
         self.inner.legal()
     }
 
+    /// Truth table each legal action would add, in legal() order.
+    fn legal_signals(&mut self) -> Vec<u64> {
+        self.inner.legal_with_signals().iter().map(|&(_, signal)| signal).collect()
+    }
+
     fn num_legal(&mut self) -> usize {
         self.inner.legal_with_signals().len()
     }
