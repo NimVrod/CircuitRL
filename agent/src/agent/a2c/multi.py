@@ -55,7 +55,7 @@ class Size:
 
 
 def train_multi(sizes: list[Size], cfg: Config, init: dict | None, max_s: float, exclude: set[int],
-                save, save_every_s: float = 900.0) -> tuple[ActorCritic, float, int]:
+                save, save_every_s: float = 300.0) -> tuple[ActorCritic, float, int]:
     """Round-robins one update per input count until every goal is met or max_s passes.
     save(net, sizes, seconds, updates) is called every save_every_s and at the end."""
     torch.manual_seed(cfg.seed)
