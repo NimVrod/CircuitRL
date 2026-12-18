@@ -1,0 +1,9 @@
+# Cloud notes: validation/test runs (branch a2c-validation)
+
+- Session start 2026-12-18 12:36 UTC, base commit 632b5be.
+- nproc: 4 CPUs (below 7). All 7 runs started anyway; the time limits are wall-clock, so the 4- and 5-input
+  runs get fewer updates than with one CPU per run.
+- Sanity checks: `uv run pytest -q` 5 passed; torch 2.16.0+cpu, crl_env imports.
+
+## Timeline (UTC)
+- 12:36 started main_n3_s0..s2, main_n4_s0/s1, main_n5_scratch_s0/s1
