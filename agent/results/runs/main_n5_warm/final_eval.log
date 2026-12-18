@@ -1,0 +1,9 @@
+
+200 test targets, 5 inputs, at most 40 gates (Karnaugh: 200), update 17329; gates difference = method - Karnaugh, on targets both solved
+
+| method | solved | gates vs Karnaugh | ms per target |
+|---|---|---|---|
+| Karnaugh | 100% | +0.00 | 0.4 |
+| A2C greedy | 46% | +5.01 | 32.1 |
+| A2C sampled | 78% | +2.75 | 544.7 |
+| random search | 4% | +10.29 | 545.0 |

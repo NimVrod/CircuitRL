@@ -59,3 +59,11 @@ main_n5_warm,5,12712,Karnaugh,100,100.0,0.0,0.48
 main_n5_warm,5,12712,A2C greedy,100,46.0,2.978,38.53
 main_n5_warm,5,12712,A2C sampled,100,77.0,0.961,559.1
 main_n5_warm,5,12712,random search,100,5.0,4.0,560.19
+main_n5_scratch,5,34431,Karnaugh,100,100.0,0.0,0.43
+main_n5_scratch,5,34431,A2C greedy,100,45.0,2.733,23.57
+main_n5_scratch,5,34431,A2C sampled,100,84.0,0.214,387.03
+main_n5_scratch,5,34431,random search,100,2.0,10.5,387.38
+main_n5_warm,5,17329,Karnaugh,100,100.0,0.0,0.42
+main_n5_warm,5,17329,A2C greedy,100,48.0,5.729,25.73
+main_n5_warm,5,17329,A2C sampled,100,83.0,2.819,436.51
+main_n5_warm,5,17329,random search,100,5.0,12.6,436.92

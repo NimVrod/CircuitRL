@@ -48,3 +48,4 @@ Branch: a2c-v2-cloud (from a2c-v2). Push only there.
 - 4.4 tab:a2c "3000 kroków (48 tys. epizodów)" - holds for 3 inputs; 4/5 inputs trained much longer with curriculum
 - 4.4 "Dla każdej liczby wejść uczona jest osobna sieć" - still true, but the warm-start 5-input net is initialised from the 4-input one
 - 4.4 split train/test by groups: for 4/5 inputs the test set is a fixed sample of 200 targets (not all functions)
+- 05:35 main_n5_warm finished (3.4 h), 05:41 main_n5_scratch finished (7.0 h); final evals on 200 targets started

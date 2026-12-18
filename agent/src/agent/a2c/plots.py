@@ -465,7 +465,7 @@ def chart_scratch_vs_warm(writer: ChartWriter, results_dir: Path) -> None:
     logs = {run: read_training_log(results_dir / "runs" / run / "train.csv") for run in MAIN_RUN_LABELS}
     if not all(logs.values()):
         return skip(name)
-    test_rows = [row for row in read_rows(results_dir / "test_curve.csv") if row.get("method") == "A2C greedy"]
+    test_rows = [row for row in read_rows(results_dir / "test_curve.csv") if row.get("method") == "A2C sampled"]
     test_runs = {run: sorted((row for row in test_rows if row.get("run") == run), key=lambda row: to_float(row["update"]))
                  for run in MAIN_RUN_LABELS}
     with_test_panel = all(test_runs.values())
@@ -475,15 +475,16 @@ def chart_scratch_vs_warm(writer: ChartWriter, results_dir: Path) -> None:
         figure, (train_axes,) = new_figure()
         test_axes = None
     for run, rows in logs.items():
-        train_axes.plot(column(rows, "update"), smooth(column(rows, "sampled_solve_rate", 100)),
+        # the training solve rate is measured on targets of the run's own curriculum level, so the level k itself
+        # shows the progress of the two runs better
+        train_axes.step(column(rows, "update"), column(rows, "curriculum_k"), where="post",
                         color=MAIN_RUN_COLORS[run], label=MAIN_RUN_LABELS[run], linewidth=1.5)
         if test_axes is not None:
             test_axes.plot(column(test_runs[run], "update"), column(test_runs[run], "solved_pct"),
                            color=MAIN_RUN_COLORS[run], marker="o", markersize=3.5, linewidth=1.4)
-    train_axes.set_ylabel("Rozwiązane w uczeniu [%]" if test_axes is not None else LABEL_SOLVED)
-    train_axes.set_ylim(-2, 102)
+    train_axes.set_ylabel("Poziom programu\nnauczania k")
     if test_axes is not None:
-        test_axes.set_ylabel("Rozwiązane – zbiór testowy,\nA2C zachłanny [%]")
+        test_axes.set_ylabel("Rozwiązane – zbiór testowy,\nA2C próbkowany [%]")
         test_axes.set_ylim(-2, 102)
         test_axes.set_xlabel(LABEL_UPDATES)
     else:

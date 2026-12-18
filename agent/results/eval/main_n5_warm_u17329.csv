@@ -1,0 +1,401 @@
+target,kind,method,solved,gates,ms
+0x7c1b3cf4,uniform,Karnaugh,1,31,0.63
+0xaabe1e22,circuit,Karnaugh,1,27,0.49
+0xdd3bdd3b,circuit,Karnaugh,1,12,0.33
+0xf30f0f0f,circuit,Karnaugh,1,13,0.24
+0xe0000000,circuit,Karnaugh,1,7,0.08
+0x8f7050af,circuit,Karnaugh,1,28,0.44
+0xba1ba52f,uniform,Karnaugh,1,27,0.48
+0x2a194e78,uniform,Karnaugh,1,30,0.5
+0x8b8b7456,circuit,Karnaugh,1,24,0.43
+0xa894ad5c,uniform,Karnaugh,1,32,0.58
+0x31245de,uniform,Karnaugh,1,26,0.44
+0xffffa5,circuit,Karnaugh,1,13,0.3
+0x8d058f05,circuit,Karnaugh,1,10,0.17
+0xfff2b8c7,uniform,Karnaugh,1,28,0.62
+0x8b8b1212,circuit,Karnaugh,1,16,0.22
+0xa0a04141,circuit,Karnaugh,1,14,0.16
+0x7c7c5c5c,circuit,Karnaugh,1,9,0.21
+0xa0a02020,circuit,Karnaugh,1,6,0.09
+0x39941027,uniform,Karnaugh,1,38,0.74
+0x88888d8d,circuit,Karnaugh,1,7,0.15
+0x5a,circuit,Karnaugh,1,11,0.11
+0xeced809f,uniform,Karnaugh,1,22,0.36
+0x22aaffaa,circuit,Karnaugh,1,10,0.27
+0x27ff6a2,uniform,Karnaugh,1,26,0.45
+0xb6793d24,uniform,Karnaugh,1,43,1.03
+0xe91d638c,uniform,Karnaugh,1,37,0.81
+0x303a596,circuit,Karnaugh,1,32,0.59
+0xf179de47,circuit,Karnaugh,1,34,0.75
+0xbeebbc88,circuit,Karnaugh,1,20,0.36
+0x738ccc33,circuit,Karnaugh,1,25,0.37
+0xa40fa769,uniform,Karnaugh,1,34,0.62
+0xfffbfafa,circuit,Karnaugh,1,6,0.5
+0x131f531f,circuit,Karnaugh,1,14,0.25
+0xdd77,circuit,Karnaugh,1,11,0.16
+0xf3432825,uniform,Karnaugh,1,30,0.46
+0xe0e3733,circuit,Karnaugh,1,15,0.24
+0x3f30ce35,uniform,Karnaugh,1,23,0.38
+0x1bd87002,uniform,Karnaugh,1,37,0.74
+0x416f4dc9,uniform,Karnaugh,1,25,0.39
+0x3300bbff,circuit,Karnaugh,1,10,0.24
+0xccf0ccf3,circuit,Karnaugh,1,11,0.23
+0x44444040,circuit,Karnaugh,1,5,0.07
+0xe5798cb8,uniform,Karnaugh,1,32,0.56
+0x6767feef,circuit,Karnaugh,1,19,0.47
+0x5a0faf,circuit,Karnaugh,1,15,0.19
+0x8000000,circuit,Karnaugh,1,5,0.05
+0x6db729c0,uniform,Karnaugh,1,34,0.57
+0xa4a45b5b,circuit,Karnaugh,1,19,0.28
+0x3330033,circuit,Karnaugh,1,7,0.1
+0xefffdfff,circuit,Karnaugh,1,10,0.63
+0xe7099481,uniform,Karnaugh,1,36,0.65
+0x7eb25cbe,uniform,Karnaugh,1,25,0.45
+0xbfffff7f,circuit,Karnaugh,1,12,0.64
+0x15a6f4c4,uniform,Karnaugh,1,25,0.37
+0x69e8f4d2,uniform,Karnaugh,1,36,0.7
+0xeb7af428,uniform,Karnaugh,1,34,0.65
+0xcde45c2e,uniform,Karnaugh,1,32,0.61
+0xfca50055,circuit,Karnaugh,1,22,0.32
+0x67101d23,uniform,Karnaugh,1,34,0.6
+0x4e553300,circuit,Karnaugh,1,17,0.22
+0x912bb38f,uniform,Karnaugh,1,28,0.51
+0x3f5f4c4c,circuit,Karnaugh,1,17,0.33
+0x64006400,circuit,Karnaugh,1,8,0.1
+0xbbdd73cd,circuit,Karnaugh,1,20,0.41
+0xa2a2f7f7,circuit,Karnaugh,1,8,0.24
+0xb25b8476,uniform,Karnaugh,1,38,0.76
+0x1c184d2c,uniform,Karnaugh,1,29,0.43
+0x5fff0000,circuit,Karnaugh,1,8,0.16
+0x3fff0,circuit,Karnaugh,1,11,0.15
+0xbae27ed8,uniform,Karnaugh,1,30,0.53
+0x66664646,circuit,Karnaugh,1,9,0.16
+0x39c639c6,circuit,Karnaugh,1,23,0.3
+0x8bbc8e2b,uniform,Karnaugh,1,35,0.7
+0x404c0c0,circuit,Karnaugh,1,9,0.1
+0xff7f5537,circuit,Karnaugh,1,15,0.44
+0xc057dd5e,uniform,Karnaugh,1,23,0.41
+0xfb4ff77f,circuit,Karnaugh,1,20,0.52
+0xfffffdfd,circuit,Karnaugh,1,4,0.64
+0x66967bd3,circuit,Karnaugh,1,34,0.64
+0x6d8f6ce7,uniform,Karnaugh,1,32,0.7
+0xb32b1983,uniform,Karnaugh,1,32,0.54
+0xd22d,circuit,Karnaugh,1,29,0.4
+0x1e0fa79,uniform,Karnaugh,1,33,0.59
+0x6baa9a7e,uniform,Karnaugh,1,34,0.64
+0x466566bf,uniform,Karnaugh,1,27,0.49
+0xa5a5a55a,circuit,Karnaugh,1,21,0.28
+0xca457754,uniform,Karnaugh,1,27,0.42
+0x5bd39232,uniform,Karnaugh,1,31,0.51
+0xf0f00f5a,circuit,Karnaugh,1,14,0.21
+0x21bf7188,uniform,Karnaugh,1,28,0.47
+0xe12f2f06,uniform,Karnaugh,1,31,0.56
+0xc4e0f800,uniform,Karnaugh,1,20,0.26
+0xe32dc2be,uniform,Karnaugh,1,32,0.57
+0xff00ff99,circuit,Karnaugh,1,9,0.25
+0x2f085fe0,uniform,Karnaugh,1,25,0.35
+0x7bd077a8,uniform,Karnaugh,1,28,0.53
+0x97d69e40,uniform,Karnaugh,1,38,0.83
+0xdb17fd4b,uniform,Karnaugh,1,36,0.8
+0xfc10fb67,uniform,Karnaugh,1,26,0.44
+0x10041004,circuit,Karnaugh,1,11,0.11
+0x7c1b3cf4,uniform,A2C greedy,1,26,22.46
+0xaabe1e22,circuit,A2C greedy,0,0,40.27
+0xdd3bdd3b,circuit,A2C greedy,1,18,11.46
+0xf30f0f0f,circuit,A2C greedy,1,21,12.83
+0xe0000000,circuit,A2C greedy,1,25,17.49
+0x8f7050af,circuit,A2C greedy,0,0,38.54
+0xba1ba52f,uniform,A2C greedy,0,0,38.03
+0x2a194e78,uniform,A2C greedy,0,0,41.2
+0x8b8b7456,circuit,A2C greedy,0,0,49.04
+0xa894ad5c,uniform,A2C greedy,1,21,17.79
+0x31245de,uniform,A2C greedy,0,0,48.47
+0xffffa5,circuit,A2C greedy,0,0,38.48
+0x8d058f05,circuit,A2C greedy,0,0,42.55
+0xfff2b8c7,uniform,A2C greedy,1,31,33.12
+0x8b8b1212,circuit,A2C greedy,1,20,15.67
+0xa0a04141,circuit,A2C greedy,1,12,7.99
+0x7c7c5c5c,circuit,A2C greedy,1,18,12.93
+0xa0a02020,circuit,A2C greedy,1,11,7.71
+0x39941027,uniform,A2C greedy,0,0,47.86
+0x88888d8d,circuit,A2C greedy,1,17,12.96
+0x5a,circuit,A2C greedy,1,8,5.18
+0xeced809f,uniform,A2C greedy,0,0,46.96
+0x22aaffaa,circuit,A2C greedy,1,19,14.91
+0x27ff6a2,uniform,A2C greedy,0,0,47.05
+0xb6793d24,uniform,A2C greedy,0,0,50.58
+0xe91d638c,uniform,A2C greedy,0,0,46.9
+0x303a596,circuit,A2C greedy,0,0,46.41
+0xf179de47,circuit,A2C greedy,0,0,41.52
+0xbeebbc88,circuit,A2C greedy,1,24,17.91
+0x738ccc33,circuit,A2C greedy,1,31,26.55
+0xa40fa769,uniform,A2C greedy,0,0,41.13
+0xfffbfafa,circuit,A2C greedy,0,0,35.13
+0x131f531f,circuit,A2C greedy,0,0,36.44
+0xdd77,circuit,A2C greedy,1,13,6.47
+0xf3432825,uniform,A2C greedy,0,0,33.71
+0xe0e3733,circuit,A2C greedy,1,26,16.54
+0x3f30ce35,uniform,A2C greedy,0,0,34.18
+0x1bd87002,uniform,A2C greedy,1,35,27.43
+0x416f4dc9,uniform,A2C greedy,0,0,33.72
+0x3300bbff,circuit,A2C greedy,1,17,8.83
+0xccf0ccf3,circuit,A2C greedy,1,20,11.3
+0x44444040,circuit,A2C greedy,1,29,18.02
+0xe5798cb8,uniform,A2C greedy,0,0,32.75
+0x6767feef,circuit,A2C greedy,1,26,16.8
+0x5a0faf,circuit,A2C greedy,1,25,14.05
+0x8000000,circuit,A2C greedy,1,29,19.8
+0x6db729c0,uniform,A2C greedy,0,0,32.44
+0xa4a45b5b,circuit,A2C greedy,1,19,10.37
+0x3330033,circuit,A2C greedy,1,22,11.93
+0xefffdfff,circuit,A2C greedy,1,30,19.72
+0xe7099481,uniform,A2C greedy,0,0,33.17
+0x7eb25cbe,uniform,A2C greedy,0,0,32.54
+0xbfffff7f,circuit,A2C greedy,1,25,15.27
+0x15a6f4c4,uniform,A2C greedy,0,0,34.45
+0x69e8f4d2,uniform,A2C greedy,0,0,33.17
+0xeb7af428,uniform,A2C greedy,0,0,32.46
+0xcde45c2e,uniform,A2C greedy,0,0,31.65
+0xfca50055,circuit,A2C greedy,0,0,32.99
+0x67101d23,uniform,A2C greedy,0,0,32.88
+0x4e553300,circuit,A2C greedy,0,0,32.93
+0x912bb38f,uniform,A2C greedy,0,0,32.57
+0x3f5f4c4c,circuit,A2C greedy,1,32,22.99
+0x64006400,circuit,A2C greedy,1,14,7.18
+0xbbdd73cd,circuit,A2C greedy,1,33,23.49
+0xa2a2f7f7,circuit,A2C greedy,1,17,8.59
+0xb25b8476,uniform,A2C greedy,0,0,33.77
+0x1c184d2c,uniform,A2C greedy,0,0,32.71
+0x5fff0000,circuit,A2C greedy,1,15,7.47
+0x3fff0,circuit,A2C greedy,1,20,10.48
+0xbae27ed8,uniform,A2C greedy,0,0,31.83
+0x66664646,circuit,A2C greedy,1,22,13.48
+0x39c639c6,circuit,A2C greedy,1,10,4.56
+0x8bbc8e2b,uniform,A2C greedy,0,0,32.98
+0x404c0c0,circuit,A2C greedy,1,23,13.72
+0xff7f5537,circuit,A2C greedy,1,31,20.69
+0xc057dd5e,uniform,A2C greedy,0,0,31.68
+0xfb4ff77f,circuit,A2C greedy,1,38,29.69
+0xfffffdfd,circuit,A2C greedy,1,16,8.3
+0x66967bd3,circuit,A2C greedy,0,0,32.78
+0x6d8f6ce7,uniform,A2C greedy,0,0,33.41
+0xb32b1983,uniform,A2C greedy,0,0,31.72
+0xd22d,circuit,A2C greedy,1,12,5.49
+0x1e0fa79,uniform,A2C greedy,0,0,33.06
+0x6baa9a7e,uniform,A2C greedy,0,0,32.82
+0x466566bf,uniform,A2C greedy,0,0,31.11
+0xa5a5a55a,circuit,A2C greedy,1,8,3.57
+0xca457754,uniform,A2C greedy,0,0,33.06
+0x5bd39232,uniform,A2C greedy,0,0,32.67
+0xf0f00f5a,circuit,A2C greedy,1,12,6.04
+0x21bf7188,uniform,A2C greedy,0,0,34.3
+0xe12f2f06,uniform,A2C greedy,0,0,33.2
+0xc4e0f800,uniform,A2C greedy,1,28,18.18
+0xe32dc2be,uniform,A2C greedy,1,26,16.62
+0xff00ff99,circuit,A2C greedy,1,8,3.58
+0x2f085fe0,uniform,A2C greedy,0,0,32.65
+0x7bd077a8,uniform,A2C greedy,0,0,34.19
+0x97d69e40,uniform,A2C greedy,0,0,34.28
+0xdb17fd4b,uniform,A2C greedy,1,23,13.48
+0xfc10fb67,uniform,A2C greedy,0,0,32.9
+0x10041004,circuit,A2C greedy,1,10,4.86
+0x7c1b3cf4,uniform,A2C sampled,1,29,529.07
+0xaabe1e22,circuit,A2C sampled,1,40,643.84
+0xdd3bdd3b,circuit,A2C sampled,1,12,149.15
+0xf30f0f0f,circuit,A2C sampled,1,17,269.6
+0xe0000000,circuit,A2C sampled,1,13,178.41
+0x8f7050af,circuit,A2C sampled,1,28,564.62
+0xba1ba52f,uniform,A2C sampled,1,29,604.71
+0x2a194e78,uniform,A2C sampled,1,37,749.24
+0x8b8b7456,circuit,A2C sampled,1,27,652.26
+0xa894ad5c,uniform,A2C sampled,1,19,483.99
+0x31245de,uniform,A2C sampled,1,36,785.39
+0xffffa5,circuit,A2C sampled,1,9,218.1
+0x8d058f05,circuit,A2C sampled,1,23,612.3
+0xfff2b8c7,uniform,A2C sampled,1,20,545.31
+0x8b8b1212,circuit,A2C sampled,1,15,261.31
+0xa0a04141,circuit,A2C sampled,1,11,147.88
+0x7c7c5c5c,circuit,A2C sampled,1,16,432.1
+0xa0a02020,circuit,A2C sampled,1,9,128.25
+0x39941027,uniform,A2C sampled,0,0,807.68
+0x88888d8d,circuit,A2C sampled,1,17,270.03
+0x5a,circuit,A2C sampled,1,7,86.9
+0xeced809f,uniform,A2C sampled,1,38,796.28
+0x22aaffaa,circuit,A2C sampled,1,16,249.33
+0x27ff6a2,uniform,A2C sampled,1,38,774.57
+0xb6793d24,uniform,A2C sampled,1,37,799.15
+0xe91d638c,uniform,A2C sampled,0,0,820.72
+0x303a596,circuit,A2C sampled,1,35,763.78
+0xf179de47,circuit,A2C sampled,0,0,661.75
+0xbeebbc88,circuit,A2C sampled,1,22,466.0
+0x738ccc33,circuit,A2C sampled,1,30,579.87
+0xa40fa769,uniform,A2C sampled,1,40,657.89
+0xfffbfafa,circuit,A2C sampled,1,14,329.75
+0x131f531f,circuit,A2C sampled,1,28,545.8
+0xdd77,circuit,A2C sampled,1,12,98.64
+0xf3432825,uniform,A2C sampled,0,0,564.47
+0xe0e3733,circuit,A2C sampled,1,25,309.79
+0x3f30ce35,uniform,A2C sampled,1,31,535.89
+0x1bd87002,uniform,A2C sampled,1,29,525.09
+0x416f4dc9,uniform,A2C sampled,1,29,523.45
+0x3300bbff,circuit,A2C sampled,1,14,150.42
+0xccf0ccf3,circuit,A2C sampled,1,16,217.13
+0x44444040,circuit,A2C sampled,1,12,164.97
+0xe5798cb8,uniform,A2C sampled,0,0,566.77
+0x6767feef,circuit,A2C sampled,1,20,267.24
+0x5a0faf,circuit,A2C sampled,1,25,299.59
+0x8000000,circuit,A2C sampled,1,23,349.83
+0x6db729c0,uniform,A2C sampled,1,38,562.02
+0xa4a45b5b,circuit,A2C sampled,1,14,166.3
+0x3330033,circuit,A2C sampled,1,13,192.51
+0xefffdfff,circuit,A2C sampled,1,20,356.57
+0xe7099481,uniform,A2C sampled,0,0,558.07
+0x7eb25cbe,uniform,A2C sampled,1,27,406.48
+0xbfffff7f,circuit,A2C sampled,1,20,314.32
+0x15a6f4c4,uniform,A2C sampled,0,0,567.77
+0x69e8f4d2,uniform,A2C sampled,1,31,537.89
+0xeb7af428,uniform,A2C sampled,0,0,592.72
+0xcde45c2e,uniform,A2C sampled,1,36,543.85
+0xfca50055,circuit,A2C sampled,1,37,569.55
+0x67101d23,uniform,A2C sampled,1,34,564.49
+0x4e553300,circuit,A2C sampled,1,23,522.23
+0x912bb38f,uniform,A2C sampled,0,0,545.37
+0x3f5f4c4c,circuit,A2C sampled,1,31,509.33
+0x64006400,circuit,A2C sampled,1,12,132.2
+0xbbdd73cd,circuit,A2C sampled,1,27,470.6
+0xa2a2f7f7,circuit,A2C sampled,1,16,163.82
+0xb25b8476,uniform,A2C sampled,0,0,573.4
+0x1c184d2c,uniform,A2C sampled,1,34,533.07
+0x5fff0000,circuit,A2C sampled,1,13,158.1
+0x3fff0,circuit,A2C sampled,1,18,213.43
+0xbae27ed8,uniform,A2C sampled,1,23,487.46
+0x66664646,circuit,A2C sampled,1,12,269.31
+0x39c639c6,circuit,A2C sampled,1,11,112.06
+0x8bbc8e2b,uniform,A2C sampled,0,0,558.15
+0x404c0c0,circuit,A2C sampled,1,14,152.06
+0xff7f5537,circuit,A2C sampled,1,29,464.72
+0xc057dd5e,uniform,A2C sampled,0,0,553.1
+0xfb4ff77f,circuit,A2C sampled,1,26,478.78
+0xfffffdfd,circuit,A2C sampled,1,10,130.45
+0x66967bd3,circuit,A2C sampled,1,36,552.48
+0x6d8f6ce7,uniform,A2C sampled,1,26,508.3
+0xb32b1983,uniform,A2C sampled,1,33,528.54
+0xd22d,circuit,A2C sampled,1,12,107.43
+0x1e0fa79,uniform,A2C sampled,0,0,560.21
+0x6baa9a7e,uniform,A2C sampled,1,35,544.54
+0x466566bf,uniform,A2C sampled,1,24,502.7
+0xa5a5a55a,circuit,A2C sampled,1,7,56.37
+0xca457754,uniform,A2C sampled,1,27,521.45
+0x5bd39232,uniform,A2C sampled,0,0,564.47
+0xf0f00f5a,circuit,A2C sampled,1,11,115.37
+0x21bf7188,uniform,A2C sampled,0,0,562.06
+0xe12f2f06,uniform,A2C sampled,0,0,559.27
+0xc4e0f800,uniform,A2C sampled,1,27,435.85
+0xe32dc2be,uniform,A2C sampled,1,26,450.29
+0xff00ff99,circuit,A2C sampled,1,7,57.1
+0x2f085fe0,uniform,A2C sampled,1,29,525.44
+0x7bd077a8,uniform,A2C sampled,0,0,567.38
+0x97d69e40,uniform,A2C sampled,1,31,545.4
+0xdb17fd4b,uniform,A2C sampled,1,24,431.41
+0xfc10fb67,uniform,A2C sampled,1,40,552.32
+0x10041004,circuit,A2C sampled,1,7,304.02
+0x7c1b3cf4,uniform,random search,0,0,529.55
+0xaabe1e22,circuit,random search,0,0,644.07
+0xdd3bdd3b,circuit,random search,0,0,149.5
+0xf30f0f0f,circuit,random search,0,0,269.91
+0xe0000000,circuit,random search,1,23,178.79
+0x8f7050af,circuit,random search,0,0,564.95
+0xba1ba52f,uniform,random search,0,0,605.18
+0x2a194e78,uniform,random search,0,0,749.51
+0x8b8b7456,circuit,random search,0,0,652.59
+0xa894ad5c,uniform,random search,0,0,484.61
+0x31245de,uniform,random search,0,0,785.73
+0xffffa5,circuit,random search,0,0,218.52
+0x8d058f05,circuit,random search,0,0,612.57
+0xfff2b8c7,uniform,random search,0,0,545.5
+0x8b8b1212,circuit,random search,0,0,261.91
+0xa0a04141,circuit,random search,0,0,148.45
+0x7c7c5c5c,circuit,random search,0,0,432.23
+0xa0a02020,circuit,random search,0,0,128.81
+0x39941027,uniform,random search,0,0,808.06
+0x88888d8d,circuit,random search,0,0,270.57
+0x5a,circuit,random search,0,0,87.52
+0xeced809f,uniform,random search,0,0,796.59
+0x22aaffaa,circuit,random search,0,0,249.7
+0x27ff6a2,uniform,random search,0,0,774.69
+0xb6793d24,uniform,random search,0,0,799.49
+0xe91d638c,uniform,random search,0,0,820.89
+0x303a596,circuit,random search,0,0,764.41
+0xf179de47,circuit,random search,0,0,662.34
+0xbeebbc88,circuit,random search,0,0,466.6
+0x738ccc33,circuit,random search,0,0,580.22
+0xa40fa769,uniform,random search,0,0,658.52
+0xfffbfafa,circuit,random search,0,0,330.16
+0x131f531f,circuit,random search,0,0,546.04
+0xdd77,circuit,random search,0,0,99.26
+0xf3432825,uniform,random search,0,0,564.77
+0xe0e3733,circuit,random search,0,0,310.17
+0x3f30ce35,uniform,random search,0,0,536.04
+0x1bd87002,uniform,random search,0,0,525.64
+0x416f4dc9,uniform,random search,0,0,524.08
+0x3300bbff,circuit,random search,0,0,150.44
+0xccf0ccf3,circuit,random search,0,0,217.64
+0x44444040,circuit,random search,0,0,165.59
+0xe5798cb8,uniform,random search,0,0,566.93
+0x6767feef,circuit,random search,0,0,267.92
+0x5a0faf,circuit,random search,0,0,299.92
+0x8000000,circuit,random search,1,12,349.93
+0x6db729c0,uniform,random search,0,0,562.26
+0xa4a45b5b,circuit,random search,1,10,166.65
+0x3330033,circuit,random search,0,0,192.74
+0xefffdfff,circuit,random search,1,36,357.16
+0xe7099481,uniform,random search,0,0,558.62
+0x7eb25cbe,uniform,random search,0,0,407.1
+0xbfffff7f,circuit,random search,0,0,314.94
+0x15a6f4c4,uniform,random search,0,0,567.82
+0x69e8f4d2,uniform,random search,0,0,538.44
+0xeb7af428,uniform,random search,0,0,593.1
+0xcde45c2e,uniform,random search,0,0,543.98
+0xfca50055,circuit,random search,0,0,570.16
+0x67101d23,uniform,random search,0,0,564.74
+0x4e553300,circuit,random search,0,0,522.93
+0x912bb38f,uniform,random search,0,0,545.58
+0x3f5f4c4c,circuit,random search,0,0,509.86
+0x64006400,circuit,random search,0,0,132.55
+0xbbdd73cd,circuit,random search,0,0,471.01
+0xa2a2f7f7,circuit,random search,0,0,164.44
+0xb25b8476,uniform,random search,0,0,573.61
+0x1c184d2c,uniform,random search,0,0,533.42
+0x5fff0000,circuit,random search,0,0,158.67
+0x3fff0,circuit,random search,0,0,213.77
+0xbae27ed8,uniform,random search,0,0,487.48
+0x66664646,circuit,random search,0,0,269.87
+0x39c639c6,circuit,random search,0,0,112.58
+0x8bbc8e2b,uniform,random search,0,0,558.52
+0x404c0c0,circuit,random search,0,0,152.27
+0xff7f5537,circuit,random search,0,0,465.19
+0xc057dd5e,uniform,random search,0,0,553.3
+0xfb4ff77f,circuit,random search,0,0,479.44
+0xfffffdfd,circuit,random search,1,27,131.09
+0x66967bd3,circuit,random search,0,0,552.66
+0x6d8f6ce7,uniform,random search,0,0,508.94
+0xb32b1983,uniform,random search,0,0,528.94
+0xd22d,circuit,random search,0,0,107.89
+0x1e0fa79,uniform,random search,0,0,560.79
+0x6baa9a7e,uniform,random search,0,0,545.02
+0x466566bf,uniform,random search,0,0,503.26
+0xa5a5a55a,circuit,random search,0,0,56.73
+0xca457754,uniform,random search,0,0,522.07
+0x5bd39232,uniform,random search,0,0,565.16
+0xf0f00f5a,circuit,random search,0,0,115.87
+0x21bf7188,uniform,random search,0,0,562.21
+0xe12f2f06,uniform,random search,0,0,559.72
+0xc4e0f800,uniform,random search,0,0,436.09
+0xe32dc2be,uniform,random search,0,0,450.78
+0xff00ff99,circuit,random search,0,0,57.7
+0x2f085fe0,uniform,random search,0,0,525.83
+0x7bd077a8,uniform,random search,0,0,567.81
+0x97d69e40,uniform,random search,0,0,545.76
+0xdb17fd4b,uniform,random search,0,0,431.75
+0xfc10fb67,uniform,random search,0,0,552.53
+0x10041004,circuit,random search,0,0,304.24

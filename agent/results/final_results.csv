@@ -7,3 +7,7 @@ main_n4,4,43700,Karnaugh,200,100.0,0.0,0.2
 main_n4,4,43700,A2C greedy,200,92.5,-2.238,7.79
 main_n4,4,43700,A2C sampled,200,99.5,-3.266,119.44
 main_n4,4,43700,random search,200,20.0,3.7,119.88
+main_n5_warm,5,17329,Karnaugh,200,100.0,0.0,0.43
+main_n5_warm,5,17329,A2C greedy,200,46.0,5.011,32.09
+main_n5_warm,5,17329,A2C sampled,200,77.5,2.748,544.67
+main_n5_warm,5,17329,random search,200,3.5,10.286,545.02
