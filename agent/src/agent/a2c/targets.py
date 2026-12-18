@@ -1,4 +1,5 @@
-"""Targets for training and testing: whole groups of equivalent functions are held out for the test set."""
+"""Targets for training, validation and testing: whole groups of equivalent functions are held out for the
+validation and the test set."""
 
 import itertools
 import random
@@ -31,21 +32,28 @@ def equivalence_group(table: int, n_in: int) -> frozenset[int]:
     return frozenset(group)
 
 
-def split_targets(n_in: int, test_share: float = 0.2, seed: int = 0) -> tuple[list[int], list[int]]:
-    """Every non-constant function that is not an input, split into train and test by equivalence group."""
+def split_targets(n_in: int, held_out_share: float = 0.2, seed: int = 0) -> tuple[list[int], list[int], list[int]]:
+    """Every non-constant function that is not an input, split into train, validation and test by equivalence group.
+    The validation set is the first held_out_share of the shuffled groups (the test set of the first runs), the
+    test set the next held_out_share."""
     all_ones = (1 << (1 << n_in)) - 1
     inputs = {input_table(index, n_in) for index in range(n_in)}
     groups = {equivalence_group(table, n_in) for table in range(1, all_ones) if table not in inputs}
     ordered_groups = sorted(groups, key=min)
     random.Random(seed).shuffle(ordered_groups)
-    test_group_count = round(test_share * len(ordered_groups))
-    test = sorted(table for group in ordered_groups[:test_group_count] for table in group if table not in inputs)
-    train = sorted(table for group in ordered_groups[test_group_count:] for table in group if table not in inputs)
-    return train, test
+    held_out_count = round(held_out_share * len(ordered_groups))
+
+    def tables(groups: list[frozenset[int]]) -> list[int]:
+        return sorted(table for group in groups for table in group if table not in inputs)
+
+    validation = tables(ordered_groups[:held_out_count])
+    test = tables(ordered_groups[held_out_count:2 * held_out_count])
+    train = tables(ordered_groups[2 * held_out_count:])
+    return train, validation, test
 
 
 if __name__ == "__main__":
     for n_in in (2, 3):
-        train, test = split_targets(n_in)
-        print(f"{n_in} inputs: {len(train)} train, {len(test)} test, test = {[hex(t) for t in test]}")
+        train, validation, test = split_targets(n_in)
+        print(f"{n_in} inputs: {len(train)} train, {len(validation)} validation, {len(test)} test")
     assert input_table(0, 3) == CircuitEnv(3, [0x96], 5).signals()[0]

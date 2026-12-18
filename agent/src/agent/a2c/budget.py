@@ -14,7 +14,7 @@ from agent.baseline import random_agent
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--n-in", type=int, required=True)
-    parser.add_argument("--test-targets", help="test set file; default: the held-out split of all functions")
+    parser.add_argument("--test-targets", help="target file; default: the validation split of all functions")
     parser.add_argument("--budgets", type=int, nargs="+", default=[5, 10, 15, 20, 25, 30, 40, 50, 60])
     parser.add_argument("--episodes-per-target", type=int, default=20)
     parser.add_argument("--csv", default="results/random_budget.csv")
@@ -25,7 +25,7 @@ def main() -> None:
         _, entries = load_test_targets(args.test_targets)
         targets = [entry["target"] for entry in entries]
     else:
-        targets = split_targets(args.n_in)[1]
+        targets = split_targets(args.n_in)[1]  # validation
     rng = random.Random(args.seed)
     rows = []
     for max_gates in args.budgets:

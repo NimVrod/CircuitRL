@@ -107,7 +107,9 @@ def append_csv(path: str, rows: list[dict]) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", default="results/a2c_n3.pt")
-    parser.add_argument("--test-targets", help="test set file; default: the held-out split of all functions")
+    parser.add_argument("--test-targets", help="target file (validation or test set); default: a split of all functions")
+    parser.add_argument("--split", choices=["validation", "test"], default="test",
+                        help="which split of all functions to use without --test-targets")
     parser.add_argument("--max-test-targets", type=int, help="use only the first N test targets")
     parser.add_argument("--sampled-episodes", type=int, default=16, help="episodes per target for sampled A2C")
     parser.add_argument("--karnaugh-max-gates", type=int, default=200, help="gate budget of the Karnaugh baseline")
@@ -128,7 +130,8 @@ def main() -> None:
         assert test_n_in == n_in, f"test targets are for {test_n_in} inputs, the model for {n_in}"
         targets, kinds = [entry["target"] for entry in entries], [entry["kind"] for entry in entries]
     else:
-        targets = split_targets(n_in)[1]
+        _, validation, test = split_targets(n_in)
+        targets = validation if args.split == "validation" else test
         kinds = ["heldout"] * len(targets)
     targets, kinds = targets[:args.max_test_targets], kinds[:args.max_test_targets]
     rng = random.Random(args.seed)

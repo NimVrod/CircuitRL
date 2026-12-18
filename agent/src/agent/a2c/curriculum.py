@@ -87,12 +87,13 @@ def small_circuit_groups(n_in: int, canonicalizer: Canonicalizer) -> set[int]:
     return canonical_forms
 
 
-def make_test_set(n_in: int, count: int, max_circuit_gates: int, seed: int) -> list[dict]:
+def make_test_set(n_in: int, count: int, max_circuit_gates: int, seed: int,
+                  excluded_groups: set[int] | None = None) -> list[dict]:
     """Half random circuits of mixed size (3..max_circuit_gates), half uniformly random functions; one target per
-    group, and no group a one- or two-gate circuit can build."""
+    group, and no group a one- or two-gate circuit can build or that is in excluded_groups (canonical forms)."""
     rng = random.Random(seed)
     canonicalizer = Canonicalizer(n_in)
-    excluded = small_circuit_groups(n_in, canonicalizer)
+    excluded = small_circuit_groups(n_in, canonicalizer) | (excluded_groups or set())
     test_targets: list[dict] = []
     while len(test_targets) < count:
         if len(test_targets) < count // 2:
@@ -121,6 +122,43 @@ def load_test_targets(path: str) -> tuple[int, list[dict]]:
     return data["n_in"], targets
 
 
+def held_out_groups(paths: list[str], n_in: int) -> set[int]:
+    """Canonical forms of the targets in these target files (validation and test sets), never trained on."""
+    groups = set()
+    for path in paths:
+        file_n_in, targets = load_test_targets(path)
+        assert file_n_in == n_in, f"{path} has targets for {file_n_in} inputs, not {n_in}"
+        groups |= {int(entry["canonical"], 16) for entry in targets}
+    return groups
+
+
+def drop_input(table: int, index: int, n_in: int) -> int:
+    """The same function without input index (which it must not depend on), as a function of n_in - 1 inputs."""
+    low_mask = (1 << index) - 1
+    smaller = 0
+    for row in range(1 << (n_in - 1)):
+        full_row = (row & low_mask) | ((row & ~low_mask) << 1)  # input index set to 0
+        smaller |= (table >> full_row & 1) << row
+    return smaller
+
+
+def held_out_smaller_groups(paths: list[str], n_in: int) -> set[int]:
+    """Canonical forms (for n_in inputs) of the functions in these target files for n_in + 1 inputs that do not
+    depend on some input. A model for n_in inputs that a larger one is warm-started from is not trained on them."""
+    canonicalizer = Canonicalizer(n_in)
+    groups = set()
+    for path in paths:
+        file_n_in, targets = load_test_targets(path)
+        assert file_n_in == n_in + 1, f"{path} has targets for {file_n_in} inputs, not {n_in + 1}"
+        for entry in targets:
+            table = entry["target"]
+            for index in range(file_n_in):
+                flipped_rows = [row ^ (1 << index) for row in range(1 << file_n_in)]
+                if all((table >> row & 1) == (table >> flipped & 1) for row, flipped in enumerate(flipped_rows)):
+                    groups.add(canonicalizer.canonical(drop_input(table, index, file_n_in)))
+    return groups
+
+
 @dataclass
 class Curriculum:
     """Random-circuit targets whose size k grows once the agent solves most targets of the current size."""
@@ -128,7 +166,7 @@ class Curriculum:
     n_in: int
     min_gates: int
     max_gates: int
-    held_out: set[int]  # canonical forms of the test targets
+    held_out: set[int]  # canonical forms of the validation and test targets
     raise_at: float = 0.8  # solve rate on size-k targets needed to raise k
     window: int = 200  # episodes of size k the solve rate is measured over
     uniform_share: float = 0.2  # share of uniformly random functions once k reaches max_gates
@@ -172,19 +210,21 @@ class Curriculum:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Write a fixed test set of targets for 4 or 5 inputs.")
+    parser = argparse.ArgumentParser(description="Write a fixed validation or test set of targets for 4 or 5 inputs.")
     parser.add_argument("--n-in", type=int, required=True)
     parser.add_argument("--count", type=int, default=200)
     parser.add_argument("--max-circuit-gates", type=int, help="default: 8 for 4 inputs, 12 for 5")
     parser.add_argument("--seed", type=int, default=12345)
+    parser.add_argument("--exclude", nargs="*", default=[], help="target files whose groups the new set must avoid")
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
     max_circuit_gates = args.max_circuit_gates or {4: 8, 5: 12}.get(args.n_in, 8)
-    targets = make_test_set(args.n_in, args.count, max_circuit_gates, args.seed)
+    targets = make_test_set(args.n_in, args.count, max_circuit_gates, args.seed,
+                            held_out_groups(args.exclude, args.n_in))
     with open(args.out, "w") as file:
         json.dump({"n_in": args.n_in, "seed": args.seed, "max_circuit_gates": max_circuit_gates,
                    "targets": targets}, file, indent=1)
-    print(f"wrote {len(targets)} test targets for {args.n_in} inputs to {args.out}")
+    print(f"wrote {len(targets)} targets for {args.n_in} inputs to {args.out}")
 
 
 if __name__ == "__main__":

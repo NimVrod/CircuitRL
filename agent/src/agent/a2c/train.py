@@ -12,7 +12,7 @@ import numpy as np
 import torch
 from crl_env import CircuitEnv
 
-from agent.a2c.curriculum import Curriculum, load_test_targets, random_circuit
+from agent.a2c.curriculum import Curriculum, held_out_groups, held_out_smaller_groups, random_circuit
 from agent.a2c.features import observe
 from agent.a2c.model import ActorCritic
 from agent.a2c.targets import split_targets
@@ -292,7 +292,11 @@ def main() -> None:
                         help="train on random circuits of growing size k instead of a fixed target list")
     parser.add_argument("--curriculum-min-k", type=int, default=2)
     parser.add_argument("--curriculum-max-k", type=int, help="default: 12 for 4 inputs, 16 for 5")
-    parser.add_argument("--test-targets", help="test set file; its groups are never trained on (curriculum)")
+    parser.add_argument("--held-out", nargs="*", default=[],
+                        help="validation and test set files; their groups are never trained on (curriculum)")
+    parser.add_argument("--held-out-larger", nargs="*", default=[],
+                        help="validation and test set files for one input more; their functions that ignore an "
+                             "input are never trained on (for a model a larger one is warm-started from)")
     parser.add_argument("--init-from", help="warm start from a model for one input less (widened)")
     parser.add_argument("--log-every", type=int, default=50)
     parser.add_argument("--log-csv", help="also write the log rows to this CSV")
@@ -314,11 +318,7 @@ def main() -> None:
 
     curriculum = None
     if args.curriculum:
-        held_out = set()
-        if args.test_targets:
-            test_n_in, test_targets = load_test_targets(args.test_targets)
-            assert test_n_in == n_in, f"test targets are for {test_n_in} inputs"
-            held_out = {int(entry["canonical"], 16) for entry in test_targets}
+        held_out = held_out_groups(args.held_out, n_in) | held_out_smaller_groups(args.held_out_larger, n_in)
         curriculum = Curriculum(n_in, args.curriculum_min_k, args.curriculum_max_k or {4: 12, 5: 16}.get(n_in, 12),
                                 held_out)
         # fixed train targets for greedy progress logs: 20 random circuits of sizes spread over the whole range
