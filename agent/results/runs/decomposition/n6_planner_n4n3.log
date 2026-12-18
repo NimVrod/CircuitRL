@@ -1,0 +1,6 @@
+100 test targets, 6 inputs, at most 80 gates, 5 split level(s), model ['results/runs/main_n4/checkpoint.pt', 'results/runs/exp/baseline__default__s0/checkpoint.pt']
+| method | solved | gates vs Karnaugh | ms per target |
+|---|---|---|---|
+| Karnaugh | 100.0% | +0.00 | 2.9 |
+| decomposition planned | 100.0% | -25.91 | 672.1 |
+| random search | 0.0% | +nan | 675.4 |

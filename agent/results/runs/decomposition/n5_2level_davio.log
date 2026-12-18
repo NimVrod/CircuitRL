@@ -1,0 +1,7 @@
+200 test targets, 5 inputs, at most 40 gates, 2 split level(s), model results/runs/exp/baseline__default__s0/checkpoint.pt
+| method | solved | gates vs Karnaugh | ms per target |
+|---|---|---|---|
+| Karnaugh | 100.0% | +0.00 | 0.6 |
+| decomposition greedy | 100.0% | -12.47 | 328.0 |
+| decomposition sampled | 100.0% | -12.55 | 417.9 |
+| random search | 2.0% | -5.25 | 418.3 |

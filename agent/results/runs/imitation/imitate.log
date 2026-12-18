@@ -1,0 +1,5 @@
+3000 demonstrations, 10.6 gates on average, 14 s
+epoch 1: mean loss per step 11.452, 71 s
+epoch 2: mean loss per step 4.660, 126 s
+epoch 3: mean loss per step 4.536, 187 s
+epoch 4: mean loss per step 4.504, 251 s

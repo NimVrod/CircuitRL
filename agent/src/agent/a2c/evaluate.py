@@ -24,6 +24,23 @@ class Result:
     seconds: float
 
 
+def live_steps(env: CircuitEnv) -> set[int]:
+    """Positions in the netlist of the gates some built target depends on; the others can be removed."""
+    signals, netlist = env.signals(), env.netlist()
+    needed = {signals.index(target) for target in env.targets if target in signals}
+    live = set()
+    for step in range(len(netlist) - 1, -1, -1):
+        if env.n_in + step in needed:
+            live.add(step)
+            needed |= {netlist[step][1], netlist[step][2]}
+    return live
+
+
+def circuit_gates(env: CircuitEnv, prune: bool = False) -> int:
+    """Gates of the built circuit; with prune, without the gates no target depends on."""
+    return len(live_steps(env)) if prune else len(env.netlist())
+
+
 def run_karnaugh(env: CircuitEnv) -> Result:
     start_time = time.perf_counter()
     env.reset()
@@ -31,7 +48,7 @@ def run_karnaugh(env: CircuitEnv) -> Result:
     return Result(env.solved(), len(env.netlist()) if env.solved() else 0, time.perf_counter() - start_time)
 
 
-def run_a2c(env: CircuitEnv, model: ActorCritic, greedy: bool, episodes: int) -> Result:
+def run_a2c(env: CircuitEnv, model: ActorCritic, greedy: bool, episodes: int, prune: bool = False) -> Result:
     """Best of several episodes (sampled), or one greedy episode."""
     start_time = time.perf_counter()
     solved_gates = []
@@ -39,19 +56,19 @@ def run_a2c(env: CircuitEnv, model: ActorCritic, greedy: bool, episodes: int) ->
         for _ in range(1 if greedy else episodes):
             episode = play_episode(env, model, greedy=greedy)
             if episode.solved:
-                solved_gates.append(episode.gates)
+                solved_gates.append(circuit_gates(env, prune))
     return Result(bool(solved_gates), min(solved_gates, default=0), time.perf_counter() - start_time)
 
 
-def run_random_search(env: CircuitEnv, seconds: float, rng: random.Random) -> Result:
+def run_random_search(env: CircuitEnv, seconds: float, rng: random.Random, prune: bool = False) -> Result:
     """Random episodes for the given time; keeps the shortest solution."""
     start_time = time.perf_counter()
     best_gates = 0
     while time.perf_counter() - start_time < seconds:
         env.reset()
         random_agent.play(env, rng)
-        if env.solved() and (best_gates == 0 or len(env.netlist()) < best_gates):
-            best_gates = len(env.netlist())
+        if env.solved() and (best_gates == 0 or circuit_gates(env, prune) < best_gates):
+            best_gates = circuit_gates(env, prune)
     return Result(best_gates > 0, best_gates, time.perf_counter() - start_time)
 
 
@@ -73,9 +90,11 @@ def summarize(name: str, results: list[Result], karnaugh_results: list[Result]) 
 
 
 def evaluate(model: ActorCritic, n_in: int, max_gates: int, targets: list[int], sampled_episodes: int,
-             karnaugh_max_gates: int, rng: random.Random, print_targets: bool = False) -> dict[str, list[Result]]:
+             karnaugh_max_gates: int, rng: random.Random, print_targets: bool = False,
+             prune: bool = False) -> dict[str, list[Result]]:
     """Runs every method on every target. Karnaugh gets its own large budget so it always finishes (the metric is
-    the gate count); random search gets as much time per target as sampled A2C used."""
+    the gate count); random search gets as much time per target as sampled A2C used. With prune, A2C and random
+    search circuits are counted without the gates the target does not depend on."""
     results: dict[str, list[Result]] = {"Karnaugh": [], "A2C greedy": [], "A2C sampled": [], "random search": []}
     if print_targets:
         print("| target | Karnaugh | A2C greedy | A2C sampled | random search |")
@@ -83,9 +102,9 @@ def evaluate(model: ActorCritic, n_in: int, max_gates: int, targets: list[int], 
     for target in targets:
         env = CircuitEnv(n_in, [target], max_gates)
         results["Karnaugh"].append(run_karnaugh(CircuitEnv(n_in, [target], karnaugh_max_gates)))
-        results["A2C greedy"].append(run_a2c(env, model, greedy=True, episodes=1))
-        results["A2C sampled"].append(run_a2c(env, model, greedy=False, episodes=sampled_episodes))
-        results["random search"].append(run_random_search(env, results["A2C sampled"][-1].seconds, rng))
+        results["A2C greedy"].append(run_a2c(env, model, greedy=True, episodes=1, prune=prune))
+        results["A2C sampled"].append(run_a2c(env, model, greedy=False, episodes=sampled_episodes, prune=prune))
+        results["random search"].append(run_random_search(env, results["A2C sampled"][-1].seconds, rng, prune))
         if print_targets:
             cells = [str(method_results[-1].gates) if method_results[-1].solved else "–"
                      for method_results in results.values()]
@@ -115,6 +134,8 @@ def main() -> None:
     parser.add_argument("--summary-csv", help="append the summary rows to this CSV")
     parser.add_argument("--run-name", default="", help="run name written to the summary CSV")
     parser.add_argument("--quiet", action="store_true", help="don't print the per-target table")
+    parser.add_argument("--prune", action="store_true",
+                        help="count circuits without the gates the target does not depend on (A2C, random search)")
     parser.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()
 
@@ -134,7 +155,7 @@ def main() -> None:
     rng = random.Random(args.seed)
 
     results = evaluate(model, n_in, max_gates, targets, args.sampled_episodes, args.karnaugh_max_gates, rng,
-                       print_targets=not args.quiet)
+                       print_targets=not args.quiet, prune=args.prune)
     summaries = [summarize(name, method_results, results["Karnaugh"]) for name, method_results in results.items()]
     update_number = checkpoint.get("update", "")
 

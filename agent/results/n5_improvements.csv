@@ -1,0 +1,65 @@
+run,n_in,update,method,n_targets,solved_pct,gates_vs_karnaugh,ms_per_target
+decomposition_n3model_n4,4,3000,Karnaugh,200,100.0,0.0,0.23
+decomposition_n3model_n4,4,3000,decomposition greedy,200,100.0,-6.05,13.83
+decomposition_n3model_n4,4,3000,decomposition sampled,200,100.0,-6.405,67.89
+decomposition_n3model_n4,4,3000,random search,200,9.5,3.0,68.5
+decomposition_n4model,5,43700,Karnaugh,200,100.0,0.0,0.56
+decomposition_n4model,5,43700,decomposition greedy,200,98.0,-7.179,63.41
+decomposition_n4model,5,43700,decomposition sampled,200,100.0,-8.925,245.52
+decomposition_n4model,5,43700,random search,200,0.5,7.0,246.02
+decomposition_2level_n3model,5,,Karnaugh,200,100.0,0.0,0.67
+decomposition_2level_n3model,5,,decomposition greedy,200,100.0,-10.81,84.04
+decomposition_2level_n3model,5,,decomposition sampled,200,100.0,-11.045,178.64
+decomposition_2level_n3model,5,,random search,200,1.5,1.667,179.13
+shannon_tree_n5,5,,Karnaugh,200,100.0,0.0,0.56
+shannon_tree_n5,5,,decomposition greedy,200,100.0,-8.83,44.46
+shannon_tree_n5,5,,decomposition sampled,200,100.0,-8.83,44.2
+shannon_tree_n5,5,,random search,200,0.5,-14.0,44.66
+shannon_tree_n4,4,,Karnaugh,200,100.0,0.0,1.13
+shannon_tree_n4,4,,decomposition greedy,200,100.0,-4.89,4.7
+shannon_tree_n4,4,,decomposition sampled,200,100.0,-4.89,4.5
+shannon_tree_n4,4,,random search,200,2.0,15.0,4.92
+decomposition_2level_n3model_davio,5,,Karnaugh,200,100.0,0.0,0.61
+decomposition_2level_n3model_davio,5,,decomposition greedy,200,100.0,-12.475,327.99
+decomposition_2level_n3model_davio,5,,decomposition sampled,200,100.0,-12.555,417.87
+decomposition_2level_n3model_davio,5,,random search,200,2.0,-5.25,418.3
+shannon_davio_tree_n5,5,,Karnaugh,200,100.0,0.0,0.67
+shannon_davio_tree_n5,5,,decomposition greedy,200,100.0,-11.015,815.41
+shannon_davio_tree_n5,5,,decomposition sampled,200,100.0,-11.015,813.85
+shannon_davio_tree_n5,5,,random search,200,6.5,9.385,814.53
+decomposition_n3model_n4_davio,4,,Karnaugh,200,100.0,0.0,0.22
+decomposition_n3model_n4_davio,4,,decomposition greedy,200,100.0,-6.895,21.49
+decomposition_n3model_n4_davio,4,,decomposition sampled,200,100.0,-7.12,84.58
+decomposition_n3model_n4_davio,4,,random search,200,5.5,9.455,85.52
+shannon_davio_tree_n4,4,,Karnaugh,200,100.0,0.0,0.22
+shannon_davio_tree_n4,4,,decomposition greedy,200,100.0,-6.26,35.9
+shannon_davio_tree_n4,4,,decomposition sampled,200,100.0,-6.26,35.47
+shannon_davio_tree_n4,4,,random search,200,5.0,15.8,36.58
+decomposition_2level_n3model_davio_pruned,5,,Karnaugh,200,100.0,0.0,1.04
+decomposition_2level_n3model_davio_pruned,5,,decomposition greedy,200,100.0,-12.71,697.69
+decomposition_2level_n3model_davio_pruned,5,,decomposition sampled,200,100.0,-12.785,841.14
+decomposition_2level_n3model_davio_pruned,5,,random search,200,4.5,-5.667,843.83
+planner_n3model_davio_pruned,5,,Karnaugh,200,100.0,0.0,0.93
+planner_n3model_davio_pruned,5,,decomposition planned,200,100.0,-12.405,60.85
+planner_n3model_davio_pruned,5,,random search,200,0.0,nan,62.74
+main_n5_scratch_pruned,5,35122,Karnaugh,200,100.0,0.0,0.76
+main_n5_scratch_pruned,5,35122,A2C greedy,200,38.0,-3.75,94.51
+main_n5_scratch_pruned,5,35122,A2C sampled,200,79.5,-6.66,1361.46
+main_n5_scratch_pruned,5,35122,random search,200,3.5,-2.857,1363.53
+main_n4_pruned,4,43700,Karnaugh,200,100.0,0.0,0.23
+main_n4_pruned,4,43700,A2C greedy,200,92.5,-3.789,10.62
+main_n4_pruned,4,43700,A2C sampled,200,99.5,-4.628,157.08
+main_n4_pruned,4,43700,random search,200,23.5,-4.043,157.22
+planner_davio_tree_n6,6,,Karnaugh,100,100.0,0.0,2.74
+planner_davio_tree_n6,6,,decomposition planned,100,100.0,-24.55,17.75
+planner_davio_tree_n6,6,,random search,100,0.0,nan,20.87
+planner_n3model_davio_n6,6,,Karnaugh,100,100.0,0.0,2.88
+planner_n3model_davio_n6,6,,decomposition planned,100,100.0,-25.84,111.7
+planner_n3model_davio_n6,6,,random search,100,0.0,nan,115.05
+planner_n4n3models_davio_n6,6,,Karnaugh,100,100.0,0.0,2.92
+planner_n4n3models_davio_n6,6,,decomposition planned,100,100.0,-25.91,672.11
+planner_n4n3models_davio_n6,6,,random search,100,0.0,nan,675.4
+decomposition_n3model_n4_davio_pruned,4,,Karnaugh,200,100.0,0.0,0.19
+decomposition_n3model_n4_davio_pruned,4,,decomposition greedy,200,100.0,-7.035,18.38
+decomposition_n3model_n4_davio_pruned,4,,decomposition sampled,200,100.0,-7.245,71.42
+decomposition_n3model_n4_davio_pruned,4,,random search,200,8.0,-2.188,71.8
