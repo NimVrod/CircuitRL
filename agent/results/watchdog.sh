@@ -3,7 +3,7 @@
 # warm-start run once the 4-input run has finished, then prints the status.
 finished() { tail -n 1 results/runs/$1/$2 2>/dev/null | grep -q "$3"; }
 alive() { [ -f results/runs/$1/pid ] && kill -0 $(cat results/runs/$1/pid) 2>/dev/null; }
-for run in main_n5_scratch main_n4 main_n5_warm; do
+for run in main_n5_scratch main_n4 main_n5_warm n5_cont_default n5_cont_gae_shaping n5_cont_gae_shaping_uniform; do
   [ -d results/runs/$run ] || continue
   if ! alive $run && ! finished $run train.log "saved model"; then echo "restarting $run"; results/launch.sh $run; fi
 done

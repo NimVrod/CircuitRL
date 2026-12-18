@@ -1,0 +1,7 @@
+200 test targets, 4 inputs, at most 40 gates, 3 split level(s), model none
+| method | solved | gates vs Karnaugh | ms per target |
+|---|---|---|---|
+| Karnaugh | 100.0% | +0.00 | 1.1 |
+| decomposition greedy | 100.0% | -4.89 | 4.7 |
+| decomposition sampled | 100.0% | -4.89 | 4.5 |
+| random search | 2.0% | +15.00 | 4.9 |

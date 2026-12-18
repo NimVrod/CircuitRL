@@ -131,19 +131,21 @@ class Curriculum:
     held_out: set[int]  # canonical forms of the test targets
     raise_at: float = 0.8  # solve rate on size-k targets needed to raise k
     window: int = 200  # episodes of size k the solve rate is measured over
-    uniform_share: float = 0.2  # share of uniformly random functions once k reaches max_gates
+    uniform_share: float = 0.2  # share of uniformly random functions once k reaches uniform_from_k
+    uniform_from_k: int = 0  # 0: max_gates
     k: int = 0
     recent_results: list[bool] = field(default_factory=list)  # solved?, per recent size-k episode
 
     def __post_init__(self):
         self.k = self.k or self.min_gates
+        self.uniform_from_k = self.uniform_from_k or self.max_gates
         self.canonicalizer = Canonicalizer(self.n_in)
 
     def sample(self, rng: random.Random) -> tuple[int, int | None]:
         """A training target and its circuit size (None for a uniformly random function).
         Half the targets have size k, the rest a size from 1 to k, so easy targets are not forgotten."""
         while True:
-            if self.k >= self.max_gates and rng.random() < self.uniform_share:
+            if self.k >= self.uniform_from_k and rng.random() < self.uniform_share:
                 gates, table = None, uniform_function(self.n_in, rng)
             else:
                 gates = self.k if rng.random() < 0.5 else rng.randint(1, self.k)

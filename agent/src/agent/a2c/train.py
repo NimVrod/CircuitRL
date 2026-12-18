@@ -295,8 +295,10 @@ def main() -> None:
                         help="train on random circuits of growing size k instead of a fixed target list")
     parser.add_argument("--curriculum-min-k", type=int, default=2)
     parser.add_argument("--curriculum-max-k", type=int, help="default: 8 for 4 inputs, 12 for 5")
+    parser.add_argument("--curriculum-uniform-from-k", type=int, default=0,
+                        help="mix in uniformly random functions from this k on; default: the max k")
     parser.add_argument("--test-targets", help="test set file; its groups are never trained on (curriculum)")
-    parser.add_argument("--init-from", help="warm start from a model for one input less (widened)")
+    parser.add_argument("--init-from", help="warm start from a model for the same inputs, or one input less (widened)")
     parser.add_argument("--log-every", type=int, default=50)
     parser.add_argument("--log-csv", help="also write the log rows to this CSV")
     parser.add_argument("--checkpoint-minutes", type=float, default=10.0, help="save a resumable checkpoint this often")
@@ -323,7 +325,7 @@ def main() -> None:
             assert test_n_in == n_in, f"test targets are for {test_n_in} inputs"
             held_out = {int(entry["canonical"], 16) for entry in test_targets}
         curriculum = Curriculum(n_in, args.curriculum_min_k, args.curriculum_max_k or {4: 8, 5: 12}.get(n_in, 8),
-                                held_out)
+                                held_out, uniform_from_k=args.curriculum_uniform_from_k)
         # fixed train targets for greedy progress logs: 20 random circuits of sizes spread over the whole range
         progress_rng = random.Random(args.seed + 1)
         progress_targets = []
@@ -338,9 +340,12 @@ def main() -> None:
 
     if args.init_from:
         smaller = torch.load(args.init_from, weights_only=False)
-        assert smaller["n_in"] == n_in - 1, "warm start needs a model for one input less"
-        model.load_state_dict(widen_state_dict(smaller["state_dict"], 1 << smaller["n_in"], model,
-                                               torch.Generator().manual_seed(args.seed)))
+        if smaller["n_in"] == n_in:  # continue training a model for the same inputs (new optimizer)
+            model.load_state_dict(smaller["state_dict"])
+        else:
+            assert smaller["n_in"] == n_in - 1, "warm start needs a model for the same inputs or one input less"
+            model.load_state_dict(widen_state_dict(smaller["state_dict"], 1 << smaller["n_in"], model,
+                                                   torch.Generator().manual_seed(args.seed)))
         print(f"warm start from {args.init_from} (update {smaller.get('update', '?')})")
 
     optimizer = torch.optim.Adam(model.parameters(), lr=args.learning_rate)
