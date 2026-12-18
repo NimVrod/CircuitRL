@@ -612,6 +612,7 @@ z~1 do ok.\ 0,1 (dla pięciu wejść tylko do ok.\ 0,25).
 \end{figure}
 
 \subsection{Cztery i pięć wejść}
+\label{sec:wyniki45}
 
 Wyniki dla 200 funkcji testowych zawiera tabela~\ref{tab:wyniki45}. Dla czterech wejść A2C
 próbkowany rozwiązuje 99,5\% zadań i buduje układy średnio o 3,3 bramki mniejsze niż Karnaugh,
@@ -887,28 +888,22 @@ Dla większych zadań agent zachłanny czasem buduje układy dłuższe niż Karn
 na 52 ze 185 rozwiązanych zadań (najwięcej o 9 bramek), a dla pięciu wejść (model uczony od zera)
 na 37 z 76 (najwięcej o 30 bramek). Dla pięciu wejść ten sam agent zachłanny w 62\% zadań wyczerpuje
 budżet bez rozwiązania, czyli powtarza błędną strategię, którą próbkowanie czasem omija. Model pięciu
-wejść z inicjalizacją z modelu czterech wejść szybciej osiągał kolejne poziomy programu nauczania,
-ale buduje większe układy niż model uczony od zera (średnio o 2,75 bramki więcej niż Karnaugh
-zamiast 1,15 mniej), także przy porównaniu po zbliżonej liczbie kroków, choć wtedy rozwiązywał
-więcej zadań. Program nauczania doszedł w nim tylko do $k=10$. Może to oznaczać, że
-zachował część strategii wyuczonych dla mniejszego problemu; przy jednym ziarnie każdego wariantu
-nie jest to pewne. Bez podanych odległości od celu (E6) polityka pozostaje prawie
-jednostajna, a dłuższe uczenie dla trzech wejść (E11) w jednym ziarnie doprowadziło do utraty jednego
-zadania testowego, które ten sam przebieg po 3000 krokach rozwiązywał.
+wejść z inicjalizacją z modelu czterech wejść buduje większe układy niż model uczony od zera
+(punkt~\ref{sec:wyniki45}); może to oznaczać, że zachował część strategii wyuczonych dla mniejszego
+problemu, ale przy jednym ziarnie każdego wariantu nie jest to pewne.
 
 Najważniejsze ograniczenia rozwiązania:
 \begin{itemize}
     \item Długie przebiegi (cztery i pięć wejść) wykonano tylko raz, a eksperymenty z dwoma--trzema
           ziarnami, więc małe różnice między wariantami nie są pewne.
     \item Dla czterech i pięciu wejść zbiór testowy to 200 wylosowanych funkcji, a nie wszystkie
-          funkcje; liczba bramek względem Karnaugha jest liczona tylko na zadaniach rozwiązanych przez
-          obu agentów, więc agenci rozwiązujący mniej zadań są oceniani na łatwiejszej ich części.
+          funkcje; 57 z nich dla pięciu wejść nie zależy od wszystkich wejść, a część mogła wystąpić
+          w uczeniu modelu czterech wejść, z którego inicjalizowano model pięciu wejść. Liczba bramek
+          względem Karnaugha jest liczona tylko na zadaniach rozwiązanych przez obu agentów, więc
+          agenci rozwiązujący mniej zadań są oceniani na łatwiejszej ich części.
     \item Nie wydzielono osobnego zbioru walidacyjnego: zbiór testowy służył także do doboru
           budżetów bramek, do ocen w trakcie uczenia i do wyboru wariantów E10 i E11, więc wyniki
           na nim nie są w pełni niezależną oceną końcową.
-    \item 57 z 200 funkcji testowych pięciu wejść nie zależy od wszystkich wejść, więc są to
-          w praktyce funkcje mniejszej liczby wejść. Część z nich mogła wystąpić w uczeniu modelu
-          czterech wejść, z którego inicjalizowano model pięciu wejść.
     \item Dla każdej liczby wejść potrzebna jest osobna sieć, a koszt kroku uczenia rośnie szybko
           z liczbą wejść; dla pięciu wejść A2C jest dużo wolniejszy od agenta Karnaugha i nie zawsze
           znajduje rozwiązanie.
