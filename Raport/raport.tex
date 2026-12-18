@@ -64,7 +64,7 @@ się polityki, która po uczeniu projektuje układy dla nowych celów bez dalsze
 też klasyfikacja, bo dla stanu nie ma jednej poprawnej etykiety, a o jakości decyzji przesądza cała
 sekwencja.
 
-Proponowane algorytmy: A2C, PPO, AHC i Q-learning.
+Zastosowany algorytm: A2C (\textit{Advantage Actor-Critic}), opisany w punkcie~\ref{sec:a2c}.
 
 \section{Formalizacja problemu RL/MDP}
 
@@ -86,15 +86,10 @@ Stanem jest układ zbudowany do tej pory, opisany zbiorem tablic prawdy wszystki
 (wejść i wyjść dodanych bramek). Dwie kolejności dodawania bramek, które dają te same sygnały,
 prowadzą do tego samego stanu. Cel jest stały w całym epizodzie.
 
-To, co agent dostaje jako obserwację, zależy od algorytmu (tabela~\ref{tab:stan}):
-\begin{itemize}
-    \item \textbf{AHC i Q-learning (tablicowe)} uczą się jednego, stałego celu, więc obserwacją
-          jest sam stan: zbiór tablic prawdy zbudowanych bramek jest kluczem w ich tablicach.
-    \item \textbf{A2C} ma działać także dla celów, których nie widział, więc dostaje tablice
-          prawdy sygnałów i brakujących wyjść, a dla każdej dozwolonej akcji tablicę prawdy sygnału,
-          który by dodała, wraz z jego odległością od najbliższego brakującego wyjścia i od negacji
-          tego wyjścia (sekcja~\ref{sec:a2c}).
-\end{itemize}
+Agent ma działać także dla celów, których nie widział w uczeniu, dlatego obserwacja zawiera oprócz
+stanu brakujące wyjścia celu, a dla każdej dozwolonej akcji tablicę prawdy sygnału, który ta akcja
+by dodała, wraz z jego odległością od najbliższego brakującego wyjścia i od negacji tego wyjścia
+(tabela~\ref{tab:stan}, punkt~\ref{sec:a2c}).
 
 \begin{table}[H]
 \centering
@@ -105,10 +100,10 @@ To, co agent dostaje jako obserwację, zależy od algorytmu (tabela~\ref{tab:sta
 \toprule
 Składowa stanu/obserwacji & Znaczenie \\
 \midrule
-Zbudowane sygnały & tablice prawdy wejść i dodanych bramek (stan; klucz tablic w AHC i Q-learningu) \\
+Zbudowane sygnały & tablice prawdy wejść i dodanych bramek (stan) \\
 Brakujące wyjścia & wyjścia celu, których jeszcze nie ma w układzie \\
 Wykorzystanie budżetu & liczba użytych bramek względem limitu \\
-Kandydaci (A2C) & dla każdej dozwolonej akcji: tablica prawdy nowego sygnału oraz jego odległość od najbliższego brakującego wyjścia i od negacji tego wyjścia \\
+Kandydaci & dla każdej dozwolonej akcji: tablica prawdy nowego sygnału oraz jego odległość od najbliższego brakującego wyjścia i od negacji tego wyjścia \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -134,7 +129,7 @@ niedozwolone & bramka dająca stałą albo sygnał, który już istnieje (maskow
 \end{table}
 
 Bramki dające ten sam nowy sygnał są traktowane jako jedna akcja. Liczba akcji rośnie w trakcie epizodu
-(dla czterech wejść od 40 do kilkuset), więc polityka ocenia każdą akcję osobno tą samą siecią.
+(dla czterech wejść od 40 na początku do ok.\ 1400 przy budżecie 25 bramek), więc polityka ocenia każdą akcję osobno tą samą siecią.
 
 \subsection{Funkcja nagrody}
 
@@ -142,12 +137,13 @@ Bramki dające ten sam nowy sygnał są traktowane jako jedna akcja. Liczba akcj
     r_t = -c_g \;+\; b\cdot[\text{zbudowano wszystkie wyjścia}],
     \qquad c_g=0{,}05,\; b=1.
 \end{equation}
-Rozważane było także kształtowanie nagrody wg Ng, Harady i Russella~\cite{ng1999}:
-$F(S,S')=\phi(S')-\phi(S)$ z $\phi=0$ w stanie końcowym, gdzie potencjał $\phi(S)$ to średnie
-najlepsze dopasowanie bitowe istniejącego sygnału do wyjść celu. Nie jest ono używane: przy
-uczeniu na pełnych epizodach nie zmienia kierunku uczenia (sekcja~\ref{sec:a2c}), a potencjał
-prawie się nie zmienia wzdłuż optymalnych układów, np.\ dla multipleksera rośnie dopiero przy
-ostatniej bramce.
+Sprawdzone zostało także kształtowanie nagrody wg Ng, Harady i Russella~\cite{ng1999}:
+$F(S,S')=\phi(S')-\phi(S)$ z $\phi=0$ w stanie końcowym. Potencjał $\phi(S)$ to minus odległość
+od celu: najmniejsza część wierszy, którą wyjście celu różni się od istniejącego sygnału albo jego
+negacji. W podstawowej wersji agenta kształtowanie nie jest używane: przy uczeniu na pełnych
+epizodach nie zmienia kierunku uczenia (punkt~\ref{sec:a2c}), a potencjał prawie się nie zmienia
+wzdłuż optymalnych układów, np.\ dla multipleksera rośnie dopiero przy ostatniej bramce. Jego wpływ
+razem z inną metodą liczenia przewagi (GAE) sprawdzają eksperymenty E4, E10 i E11.
 \begin{itemize}
     \item \textbf{Nagroda dodatnia}: $+1$ za rozwiązanie.
     \item \textbf{Kara za krok}: $0{,}05$ za każdą bramkę, więc mniejszy układ daje większy zwrot.
@@ -165,7 +161,7 @@ Zwrot epizodu wynosi
 \subsection{Warunki zakończenia epizodu}
 
 Sukces: zbudowano wszystkie wyjścia celu. Porażka: wyczerpano budżet bramek. Budżet gwarantuje
-skończony epizod (najwyżej kilkanaście kroków), więc nie jest potrzebny osobny limit kroków
+skończony epizod (najwyżej tyle kroków, ile wynosi budżet: 15, 25 lub 40), więc nie jest potrzebny osobny limit kroków
 ani dyskonto ($\gamma=1$).
 
 \subsection{Założenia i ograniczenia środowiska}
@@ -174,8 +170,9 @@ ani dyskonto ($\gamma=1$).
 na zadaniach z jednym wyjściem. Wyjście celu nie może być stałą (0 albo 1 we wszystkich wierszach),
 bo żadna bramka jej nie zbuduje, więc środowisko odrzuca taki cel. Dostępne jest siedem typów bramek
 o najwyżej dwóch wejściach i jednakowym koszcie. Budżet bramek jest parametrem zadania, który ustawia
-się przy tworzeniu środowiska; jego wyczerpanie kończy epizod. Dla trzech wejść wynosi 15 bramek:
-przy takim budżecie agent losowy rozwiązuje kilka procent trudniejszych zadań (np.\ ok.\ 3\% dla
+się przy tworzeniu środowiska; jego wyczerpanie kończy epizod. Dla trzech, czterech i pięciu
+wejść wynosi 15, 25 i 40 bramek (dobór budżetów opisuje punkt~\ref{sec:plan}). Przy budżecie 15
+agent losowy rozwiązuje kilka procent trudniejszych zadań trzech wejść (np.\ ok.\ 3\% dla
 multipleksera), więc agent uczący się czasem trafia na rozwiązanie już na początku uczenia.
 
 Środowisko obejmuje tylko układy kombinacyjne, a bramki raz dodanej nie można usunąć. Cele
@@ -213,12 +210,18 @@ CircuitRL/
 |   |       |-- model.py     sieć: aktor i krytyk
 |   |       |-- train.py     uczenie
 |   |       |-- targets.py   podział celów na uczące i testowe
-|   |       `-- evaluate.py  porównanie z agentami bazowymi
+|   |       |-- curriculum.py  program nauczania (4 i 5 wejść)
+|   |       |-- evaluate.py  porównanie z agentami bazowymi
+|   |       |-- budget.py    agent losowy a budżet bramek
+|   |       |-- experiments.py  kolejka eksperymentów
+|   |       `-- plots.py     wykresy do raportu
+|   |-- results/           wyniki: pliki CSV, logi, wykresy
 |   |-- tests/             testy cech (pytest)
 |   |-- pyproject.toml     zależności: crl_env (../crl_env),
-|   |                      numpy, PyTorch
+|   |                      numpy, PyTorch, matplotlib
 |   `-- README.md
-|-- Raport/                ten raport (LaTeX) i raport.pdf
+|-- Raport/                ten raport (LaTeX), raport.pdf
+|   `-- wykresy/           wykresy użyte w raporcie
 `-- README.md
 \end{verbatim}
 
@@ -333,7 +336,8 @@ parzystości liczba iloczynów rośnie wykładniczo z liczbą wejść.
 
 Agentem uczącym się jest A2C (\textit{Advantage Actor-Critic})~\cite{mnih2016,sutton_barto}. Jedna sieć
 neuronowa (PyTorch) ma dwie części: \textbf{aktora}, który wybiera akcję, oraz \textbf{krytyka},
-który ocenia stan. Dla każdej liczby wejść uczona jest osobna sieć.
+który ocenia stan. Dla każdej liczby wejść uczona jest osobna sieć; sieć dla pięciu wejść może
+też zaczynać uczenie od wag sieci dla czterech wejść (punkt~\ref{sec:przebiegi}).
 
 \subsubsection{Wejścia modelu}
 
@@ -367,12 +371,13 @@ epizodu, dlatego sieć przetwarza je jako zbiory.
     \item \textbf{Krytyk}: z wektora stanu sieć liczy wartość stanu $V(s)$, czyli oczekiwany zwrot
           do końca epizodu.
 \end{enumerate}
-Sieć dla trzech wejść ma ok.\ 39 tys.\ parametrów.
+Sieci dla trzech, czterech i pięciu wejść mają ok.\ 39, 41 i 44 tys.\ parametrów.
 
 \subsubsection{Uczenie}
 
 Agent rozgrywa 16 pełnych epizodów, losując akcje z rozkładu aktora, a następnie wykonuje jeden krok
-uczenia. Każdy epizod ma nowy cel losowany ze zbioru uczącego. Dla każdego kroku $t$ liczony jest
+uczenia. Każdy epizod ma nowy cel losowany ze zbioru uczącego (dla czterech i pięciu wejść
+z programu nauczania, punkt~\ref{sec:plan}). Dla każdego kroku $t$ liczony jest
 zwrot do końca epizodu $G_t$ (bez dyskonta, $\gamma=1$) i przewaga $A_t=G_t-V(s_t)$, czyli o ile
 epizod poszedł lepiej, niż przewidywał krytyk. Funkcja straty to
 \begin{equation}
@@ -385,9 +390,11 @@ liczba dozwolonych akcji. Pierwszy składnik zwiększa prawdopodobieństwo akcji
 oczekiwano, drugi uczy krytyka, a trzeci utrzymuje eksplorację. Entropia jest dzielona przez
 $\ln K_t$, aby jej waga nie zależała od liczby akcji. Parametry zebrano w tabeli~\ref{tab:a2c}.
 
-Kształtowanie nagrody $F$ nie jest używane. Przy pełnych epizodach i $\gamma=1$ suma składników
-$F$ od kroku $t$ do końca wynosi $-\phi(s_t)$, więc tylko przesuwa wartość stanu, którą i tak
-uczy się krytyk, i nie zmienia kierunku uczenia aktora.
+W podstawowej wersji kształtowanie nagrody $F$ nie jest używane. Przy pełnych epizodach i $\gamma=1$
+suma składników $F$ od kroku $t$ do końca wynosi $-\phi(s_t)$, więc tylko przesuwa wartość stanu,
+którą i tak uczy się krytyk, i nie zmienia kierunku uczenia aktora. Inaczej jest przy GAE
+(\textit{Generalized Advantage Estimation}), w której przewaga jest liczona częściowo z ocen
+krytyka w kolejnych krokach; to połączenie sprawdzają eksperymenty (punkt~\ref{sec:plan}).
 
 \begin{table}[H]
 \centering
@@ -399,7 +406,8 @@ uczy się krytyk, i nie zmienia kierunku uczenia aktora.
 Parametr & Wartość \\
 \midrule
 Epizody na krok uczenia & 16 \\
-Liczba kroków uczenia & 3000 (48 tys.\ epizodów) \\
+Liczba kroków uczenia & 3000 (3 wejścia), 17--44 tys.\ (4 i 5 wejść) \\
+Budżet bramek & 15, 25, 40 (3, 4, 5 wejść) \\
 Optymalizator, współczynnik uczenia & Adam, $10^{-3}$ \\
 Waga krytyka $c_v$ & 0,5 \\
 Waga entropii $c_e$ & 0,01 \\
@@ -410,14 +418,16 @@ Rozmiar warstw ukrytych & 64 \\
 \end{tabular}
 \end{table}
 
-Cele są dzielone na zbiór uczący i testowy grupami: funkcje, które różnią się tylko kolejnością
-wejść albo negacją wyjścia, trafiają zawsze do tego samego zbioru. Dzięki temu w teście agent
-dostaje funkcje, których nie widział nawet w innej postaci. Dla trzech wejść zbiór uczący ma 215
-funkcji, a testowy 36.
+Dla trzech wejść wszystkie funkcje są dzielone na zbiór uczący i testowy grupami: funkcje, które
+różnią się tylko kolejnością wejść albo negacją wyjścia, trafiają zawsze do tego samego zbioru.
+Dzięki temu w teście agent dostaje funkcje, których nie widział nawet w innej postaci. Zbiór uczący
+ma 215 funkcji, a testowy 36. Dla czterech i pięciu wejść funkcji jest zbyt wiele, więc zbiór
+testowy jest losowany, a grupy jego funkcji są wyłączane z uczenia (punkt~\ref{sec:plan}).
 
 \section{Plan eksperymentów}
 
 \subsection{Zadania, zbiory testowe i program nauczania}
+\label{sec:plan}
 
 Agent został sprawdzony na zadaniach o trzech, czterech i pięciu wejściach (jedno wyjście). Budżet
 bramek wynosił odpowiednio 15, 25 i 40. Większe budżety dobrano tak, aby mieściły się w nich dobre
@@ -450,6 +460,7 @@ $k$, aby agent nie zapominał łatwych zadań. Największe $k$ wynosi 12 dla czt
 wejść; po jego osiągnięciu 20\% celów to funkcje całkowicie losowe.
 
 \subsection{Przebiegi uczenia i metryki}
+\label{sec:przebiegi}
 
 Parametry uczenia są takie jak w tabeli~\ref{tab:a2c}; różni się czas uczenia:
 \begin{itemize}
