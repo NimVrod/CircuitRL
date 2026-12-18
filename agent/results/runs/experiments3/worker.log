@@ -1,3 +1,5 @@
 01:29:13 start E10__n4_default__s0
 02:07:46 done E10__n4_default__s0: greedy 99% -1.16, sampled 100% -3.40
 02:07:46 start E10__n4_hidden=128__s0
+02:57:28 done E10__n4_hidden=128__s0: greedy 98% -1.31, sampled 100% -3.45
+queue empty
