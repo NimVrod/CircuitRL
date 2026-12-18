@@ -9,7 +9,7 @@ Branch `a2c-v2-cloud`. All numbers come from the CSV files in `agent/results/`; 
 | run | inputs | budget | training time | updates | episodes | curriculum schedule (k reached at update) |
 |---|---|---|---|---|---|---|
 | 3-input baseline (experiments) | 3 | 15 | ~6 min (0.13 s/update) | 3000 | 48 000 | none (215 train functions) |
-| main_n4 | 4 | 25 | 3.5 h (0.29 s/update) | 43 700 | 699 200 | k3@460, k8@1060, k12 (max)@1400 (12 min) |
+| main_n4 | 4 | 25 | 3.5 h (0.29 s/update) | 43 700 | 699 200 | k3@460, k8@1060, k12 (max)@1400 (10.5 min of training) |
 | main_n5_scratch | 5 | 40 | 7.0 h (0.72 s/update) | 35 122 | 561 952 | k6@1440, k7@3780 (1.0 h), k8@10140, k9@14500, k10@21160 (4.2 h), k12@29920 (5.8 h); max 16 never reached |
 | main_n5_warm | 5 | 40 | 3.4 h (0.71 s/update) | 17 329 | 277 264 | k3@20, k7@240, k8@1080, k9@2340, k10@10460 (1.8 h) |
 
@@ -190,7 +190,7 @@ Removing the two distance features breaks learning: greedy solves 2.8%, entropy 
 | entropy=0.003 | 3 | 100.0 [100.0, 100.0] | -3.28 [-3.42, -3.14] | 100.0 [100.0, 100.0] | -3.67 [-3.67, -3.67] | 383 [375, 400] | 0.077 [0.065, 0.084] | 336 [320, 358] |
 | entropy=0.03 | 3 | 100.0 [100.0, 100.0] | -3.31 [-3.44, -3.22] | 100.0 [100.0, 100.0] | -3.88 [-4.00, -3.81] | 392 [375, 400] | 0.242 [0.226, 0.251] | 333 [302, 372] |
 
-Entropy weight: 0.03 gives slightly better sampled circuits (-3.88 vs -3.70) probably because samples are more diverse; greedy unchanged.
+Entropy weight: 0.03 gives slightly better sampled circuits (-3.88 vs -3.70) possibly because samples are more diverse, but the seed ranges overlap ([−4.00, −3.81] vs [−3.86, −3.44]); greedy unchanged.
 
 ### E8
 
@@ -237,9 +237,10 @@ Budget 10 slows learning (875 updates to 99%) but same final quality; 25 no chan
 
 ## Answers
 
-- **Does A2C beat random search and Karnaugh at 4 and 5 inputs?** At 4 inputs yes, both: sampled A2C solves 99.5%
-  of the 200 test targets with circuits 3.27 gates smaller than Karnaugh on average (greedy 92.5%, −2.24), while
-  time-matched random search solves 20%. At 5 inputs it clearly beats random search (79.5% vs 3.5%) but not
+- **Does A2C beat random search and Karnaugh at 4 and 5 inputs?** At 4 inputs it builds smaller circuits than
+  both: sampled A2C solves 99.5% of the 200 test targets with circuits 3.27 gates smaller than Karnaugh on average
+  (greedy 92.5%, −2.24), while time-matched random search solves 20%. Karnaugh still solves 100% and is ~600×
+  faster (0.2 ms vs 119 ms), so A2C wins on circuit size, not on reliability or speed. At 5 inputs it clearly beats random search (79.5% vs 3.5%) but not
   Karnaugh overall: Karnaugh solves 100% in 0.5 ms, A2C sampled 79.5% in 564 ms; on the targets both solve,
   sampled A2C circuits are 1.15 gates smaller, greedy ones 1.75 larger.
 - **Does warm-starting help?** It speeds up learning about 2× (curriculum and test solve rate), but after 3.4 h
@@ -247,7 +248,8 @@ Budget 10 slows learning (875 updates to 99%) but same final quality; 25 no chan
 - **Reward and network changes:** at 3 inputs only the distance features matter (removing them breaks learning,
   E6); gate cost, partial credit, shaping, GAE, width, depth, batch, entropy weight and budget make no difference
   beyond seed spread in final quality (some change speed: lr 3e-3 / wider nets faster, lr 3e-4 / budget 10 slower).
-  At 4 inputs GAE + shaping gave smaller circuits in both seeds (sampled −3.87 vs −3.34), width 128 also smaller
+  At 4 inputs the combination GAE + shaping gave smaller circuits in both seeds (sampled −3.87 vs −3.34; GAE and
+  shaping were not tested separately at 4 inputs, so the effect cannot be attributed to either), width 128 also smaller
   sampled circuits but less stable greedy; entropy 0.03 a small gain. Longer training at 3 inputs (E11) did not help.
 
 ## Decisions made during the night
@@ -265,8 +267,10 @@ Budget 10 slows learning (875 updates to 99%) but same final quality; 25 no chan
   uniform functions.
 - Partial credit uses the best share of matching rows of any signal (no complement).
 - Experiments: "first full solve" threshold is 99% (100% is rarely reached because of exploration); log window 25
-  updates. E10 (4 inputs) uses 8000 updates, 2 seeds, first 100 test targets; variants chosen from E1–E9 by
-  sampled gates (GAE+shaping, width 128, entropy 0.03). E11 combines entropy 0.03 + GAE + shaping, 10 000 updates,
+  updates. E10 (4 inputs) uses 8000 updates, 2 seeds, first 100 test targets; variants chosen by judgement from E1–E9
+  (all within noise at 3 inputs): GAE+shaping and width 128 because they reached 99% fastest with good sampled
+  gates, and entropy 0.03 because it had the best sampled gates. (By sampled gates alone, gate cost 0.02, width 32
+  and lr 3e-4 ranked as high or higher.) E11 combines entropy 0.03 + GAE + shaping, 10 000 updates,
   3 seeds, against a 10 000-update baseline.
 - 3-input "final" model for the comparison tables = experiment baseline seed 0 (3000 updates).
 - The main runs were started before the reviewer finished, to save time; they were restarted after its fix.
@@ -286,6 +290,8 @@ Budget 10 slows learning (875 updates to 99%) but same final quality; 25 no chan
 - 4.4: "Dla każdej liczby wejść uczona jest osobna sieć" still holds, but one 5-input network is initialised from
   the 4-input one.
 - 4.4: "Sieć dla trzech wejść ma ok. 39 tys. parametrów" fine; the 4- and 5-input networks have 40.8k and 43.8k.
+- 3.4: the shaping potential is described there as best match without complement; the code (as the task specified)
+  uses the smallest share of differing rows to any signal or its complement.
 
 ## What didn't work / problems
 
@@ -311,6 +317,27 @@ Budget 10 slows learning (875 updates to 99%) but same final quality; 25 no chan
    stop was dropped (now logged). Not fixed: the log window is not saved in checkpoints (first row after a resume
    averages fewer updates); E8/E9 caveats (different episodes per update / budgets) are noted in the report.
 
-## Phase 4 (final review)
+## Phase 4 (final review, fresh-context reviewer)
 
-(see below)
+Found no mismatches between the CSVs and the numbers in this summary or the report, confirmed only the three
+allowed report sections changed, and re-ran base vs new `train.py` for 6 updates (identical weights). Findings and
+what was done:
+
+- Fixed: stale table of contents in the committed PDF (now built with 3 pdflatex passes); the claim that the
+  4-input training solve rate stays near 80% (it averages ~96% once k = 12; the 80% applies to 5 inputs);
+  GAE + shaping now credited as a combination (not separated); "12 minutes" to reach k = 12 → ~10 minutes of
+  training; budget figure vs text (the text now gives both single-episode rates and the 20-try target rates);
+  this placeholder section.
+- Fixed (hedges/wording): "better than both baselines" at 4 inputs now says smaller circuits, with Karnaugh's
+  reliability and speed; the XOR/NAND/NOR reason is marked as probable; "sampled clearly better in all sizes"
+  qualified; "more episodes per step speeds up" now says per update, not per wall time; "30 gates" attributed to
+  Karnaugh; action count attributed to inputs and budget; limitation added that Karnaugh needs more than 40 gates on
+  3 of the 5-input test targets; E6 footnote (1 of 36 targets); smoothing mentioned in a caption; "100 zadań" in
+  the warm-start caption; analysis section merged into 4 subsections; warm-start weight-splitting detail shortened.
+- Fixed in charts: „Przeszukiwanie losowe” (same as the text), „koder” instead of „enkoder”, „wsp. ucz. 3·10⁻⁴”
+  instead of „lr 3e-4”.
+- Not changed (noted): the random-search reference line in the 5-input test curve rests on 3 solved targets; the
+  log-scale budget chart drops zero rates; the "first update ≥99%" window holds a different number of episodes for
+  E8 (8/32 episodes per update); `model.py` builds the variable-depth encoders and heads in loops inside
+  `__init__` (no helper function; initialisation of the default network is identical to the base branch);
+  template text outside the three allowed sections (title-page placeholder, „Wsparcie AI”) was left alone.

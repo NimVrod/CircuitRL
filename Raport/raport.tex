@@ -421,8 +421,10 @@ funkcji, a testowy 36.
 
 Agent został sprawdzony na zadaniach o trzech, czterech i pięciu wejściach (jedno wyjście). Budżet
 bramek wynosił odpowiednio 15, 25 i 40. Większe budżety dobrano tak, aby mieściły się w nich dobre
-układy, a agent losowy rozwiązywał tylko pojedyncze zadania (rys.~\ref{fig:budzet}): przy 20 próbach
-na zadanie agent losowy rozwiązał 2\% zadań testowych dla czterech wejść i 0,5\% dla pięciu.
+układy, a agent losowy rozwiązywał tylko pojedyncze zadania. Przy tych budżetach pojedynczy losowy
+epizod kończy się sukcesem w 0,13\% (cztery wejścia) i 0,03\% przypadków (pięć wejść)
+(rys.~\ref{fig:budzet}), a przy 20 próbach na zadanie agent losowy rozwiązuje 2\% i 0,5\% zadań
+testowych.
 
 \begin{figure}[H]
     \centering
@@ -457,9 +459,8 @@ Parametry uczenia są takie jak w tabeli~\ref{tab:a2c}; różni się czas uczeni
     \item pięć wejść z inicjalizacją z wytrenowanego modelu dla czterech wejść: 3,4 godziny
           (17,3 tys.\ kroków, 0,28 mln epizodów).
 \end{itemize}
-Przy inicjalizacji wagi pierwszych warstw dla tablic prawdy są dzielone na dwie połowy (wiersze,
-w których nowe wejście ma wartość 0 albo 1) z niewielkim szumem, tak aby funkcja niezależna od nowego
-wejścia dawała te same wartości co wcześniej. Krytyk jest uczony od nowa. Długie przebiegi zostały
+Inicjalizacja przenosi wagi aktora tak, aby funkcja niezależna od nowego wejścia była na początku
+oceniana tak samo jak w modelu dla czterech wejść; krytyk jest uczony od nowa. Długie przebiegi zostały
 wykonane z jednym ziarnem losowości, bo każdy zajmował kilka godzin obliczeń.
 
 Każdy model jest oceniany na zbiorze testowym w dwóch trybach: \textbf{zachłannym} (jeden epizod,
@@ -559,7 +560,7 @@ z~1 do ok.\ 0,1.
     \centering
     \includegraphics[width=0.6\textwidth]{wykresy/learning_n3.pdf}
     \caption{Uczenie dla trzech wejść: odsetek rozwiązanych epizodów uczących i średnia liczba bramek
-             w rozwiązanych epizodach (średnia z trzech ziaren, pasmo: minimum--maksimum).}
+             w rozwiązanych epizodach (średnia z trzech ziaren po lekkim wygładzeniu, pasmo: minimum--maksimum).}
     \label{fig:uczenie3}
 \end{figure}
 
@@ -628,8 +629,8 @@ Zadania & Rodzaj & Karnaugh (bramki) & A2C zachłanny & A2C próbkowany & Losowe
 \end{table}
 
 Przebieg uczenia dla czterech wejść pokazuje rys.~\ref{fig:uczenie4}. Program nauczania doszedł do
-największego $k=12$ już po 1400 krokach (ok.\ 12 minut). Odsetek rozwiązanych epizodów uczących
-utrzymuje się potem na poziomie 80--100\%, a układy rosną razem z~$k$. Przy pięciu wejściach postęp
+największego $k=12$ już po 1400 krokach (ok.\ 10 minut). Odsetek rozwiązanych epizodów uczących
+utrzymuje się potem na poziomie ok.\ 80--100\% (średnio ok.\ 96\%), a układy rosną razem z~$k$. Przy pięciu wejściach postęp
 był dużo wolniejszy: $k=7$ po godzinie, $k=10$ po 4,2 godziny, $k=12$ po 5,8 godziny; największe
 $k=16$ nie zostało osiągnięte, więc agent nie widział w uczeniu funkcji całkowicie losowych.
 Rysunek~\ref{fig:test5} pokazuje cogodzinne oceny na zbiorze testowym: odsetek zadań rozwiązanych
@@ -663,7 +664,8 @@ układy (tab.~\ref{tab:wyniki45}).
     \centering
     \includegraphics[width=0.6\textwidth]{wykresy/scratch_vs_warm_n5.pdf}
     \caption{Pięć wejść: uczenie od zera i z inicjalizacją z modelu dla czterech wejść. Górny panel:
-             poziom programu nauczania $k$, dolny: zadania testowe rozwiązane przez A2C próbkowany.}
+             poziom programu nauczania $k$, dolny: odsetek ze 100 zadań testowych rozwiązanych przez A2C
+             próbkowany.}
     \label{fig:inicjalizacja}
 \end{figure}
 
@@ -675,9 +677,10 @@ zadań testowych w obu trybach (wyjątek: jedno ziarno przebiegu bazowego E11, k
 jednego zadania). Różnice liczby bramek między wariantami są w większości mniejsze niż rozrzut między
 ziarnami. Wyraźny efekt daje tylko wyłączenie odległości kandydatów od celu (E6): agent zachłanny
 rozwiązuje wtedy 2,8\% zadań, a próbkowany 49\%, i entropia polityki pozostaje bliska 1 (0,98 na końcu
-uczenia). Większy współczynnik uczenia, szersza sieć i więcej epizodów na krok przyspieszają
-dojście do 99\% rozwiązanych celów uczących, a mniejszy współczynnik uczenia i mniejszy budżet je
-spowalniają.
+uczenia). Licząc w krokach uczenia, większy współczynnik uczenia, szersza sieć i więcej epizodów na
+krok przyspieszają dojście do 99\% rozwiązanych celów uczących, a mniejszy współczynnik uczenia
+i mniejszy budżet je spowalniają. Szersza sieć i więcej epizodów na krok wydłużają jednak każdy krok,
+więc w czasie obliczeń zysk jest mniejszy albo żaden.
 
 \begin{table}[H]
 \centering
@@ -721,7 +724,8 @@ E11 & bazowy, 10\,000 kroków & 3 & $-3{,}21$ ($-3{,}69$; $-2{,}86$) & $-3{,}38$
 \end{tabular}
 
 \vspace{2pt}
-{\footnotesize $^{*}$ tylko na nielicznych rozwiązanych zadaniach (2,8\% w trybie zachłannym, 49\% w próbkowanym).}
+{\footnotesize $^{*}$ tylko na nielicznych rozwiązanych zadaniach (1 z 36 w trybie zachłannym, 49\% w próbkowanym).
+Krok 99\%: średnia z ziaren, mierzona co 25 kroków.}
 \end{table}
 
 \begin{figure}[H]
@@ -733,7 +737,7 @@ E11 & bazowy, 10\,000 kroków & 3 & $-3{,}21$ ($-3{,}69$; $-2{,}86$) & $-3{,}38$
 \end{figure}
 
 Dla czterech wejść różnice są wyraźniejsze (tab.~\ref{tab:eksp4}, rys.~\ref{fig:eksp4}). GAE
-z kształtowaniem nagrody dało w obu ziarnach mniejsze układy niż przebieg bazowy: o 0,5 bramki
+z kształtowaniem nagrody (sprawdzone tylko razem) dało w obu ziarnach mniejsze układy niż przebieg bazowy: o 0,5 bramki
 w trybie próbkowanym i o 0,9 bramki w zachłannym, przy nieco mniejszym odsetku zadań rozwiązanych
 zachłannie. Szersza sieć (128) też zmniejszyła układy, ale jedno jej ziarno rozwiązało zachłannie
 tylko 85\% zadań.
@@ -770,33 +774,37 @@ entropia 0,03 & 96,0\% & $-1{,}64$ ($-1{,}74$; $-1{,}55$) & 100\% & $-3{,}50$ ($
 
 \subsection{Porównanie z agentami bazowymi}
 
-Dla trzech i czterech wejść A2C jest lepszy od obu agentów bazowych. Rozwiązuje (prawie) wszystkie
-zadania testowe i w trybie próbkowanym buduje układy średnio o 3,9 (trzy wejścia) i 3,3 bramki
-(cztery wejścia) mniejsze niż agent Karnaugha. Jest to możliwe, bo może używać bramek XOR, NAND
-i NOR, których agent Karnaugha nie używa. Dla trzech wejść A2C nie zbudował większego układu niż
-Karnaugh dla żadnej funkcji testowej (rys.~\ref{fig:rozrzut3}). Przeszukiwanie losowe z tym samym czasem
-wystarcza jeszcze dla trzech wejść, ale dla czterech rozwiązuje tylko 20\% zadań. Dla pięciu wejść
-A2C wyraźnie wygrywa z przeszukiwaniem losowym (ok.\ 80\% wobec 3,5\% zadań), ale nie z agentem
-Karnaugha: ten rozwiązuje każde zadanie w ułamku milisekundy, a A2C próbkowany nie rozwiązuje co
-piątego zadania i potrzebuje ponad pół sekundy. Na zadaniach rozwiązanych przez oba agenty model
-uczony od zera buduje w trybie próbkowanym układy nieco mniejsze niż Karnaugh, a w trybie zachłannym
-większe. Tryb próbkowany (16 epizodów) jest we wszystkich rozmiarach wyraźnie lepszy od zachłannego.
+Dla trzech i czterech wejść A2C buduje mniejsze układy niż oba agenty bazowe. W trybie próbkowanym
+rozwiązuje 100\% (trzy wejścia) i 99,5\% (cztery wejścia) zadań testowych, a jego układy są średnio
+o 3,9 i 3,3 bramki mniejsze niż u agenta Karnaugha. Prawdopodobnie wynika to z tego, że agent może
+używać bramek XOR, NAND i NOR, których agent Karnaugha nie używa. Dla trzech wejść A2C nie zbudował
+większego układu niż Karnaugh dla żadnej funkcji testowej (rys.~\ref{fig:rozrzut3}). Agent Karnaugha
+pozostaje jednak niezawodny i ok.\ 600 razy szybszy, a A2C zachłanny dla czterech wejść nie rozwiązuje
+7,5\% zadań. Przeszukiwanie losowe z tym samym czasem wystarcza jeszcze dla trzech wejść, ale dla
+czterech rozwiązuje tylko 20\% zadań. Dla pięciu wejść A2C wyraźnie wygrywa z przeszukiwaniem
+losowym (ok.\ 80\% wobec 3,5\% zadań), ale nie z agentem Karnaugha: ten rozwiązuje każde zadanie
+w ułamku milisekundy, a A2C próbkowany nie rozwiązuje co piątego zadania i potrzebuje ponad pół
+sekundy. Na zadaniach rozwiązanych przez oba agenty model uczony od zera buduje w trybie próbkowanym
+układy nieco mniejsze niż Karnaugh, a w trybie zachłannym większe. Tryb próbkowany (16 epizodów) jest
+lepszy od zachłannego; dla trzech wejść różnica jest niewielka, a dla pięciu wejść rozwiązuje dwa
+razy więcej zadań.
 
-\subsection{Zachowanie agenta w trakcie uczenia}
+\subsection{Przebieg uczenia i najtrudniejsze elementy}
 
 Na początku agent działa prawie losowo (entropia polityki bliska 1). Najpierw uczy się kończyć
 epizody sukcesem, a potem przez większość uczenia skraca układy; entropia spada wtedy do ok.\ 0,1.
-Dla czterech i pięciu wejść odsetek rozwiązanych epizodów uczących utrzymuje się w okolicy 80\%,
-bo $k$ rośnie, gdy tylko agent opanuje bieżący poziom, a średnia liczba bramek rośnie razem z $k$.
-Dłuższe uczenie dla trzech wejść (10\,000 zamiast 3000 kroków, E11) nie poprawiło wyników, więc
-mały problem jest nauczony już po kilku minutach.
+Dla pięciu wejść odsetek rozwiązanych epizodów uczących utrzymuje się w okolicy 75--80\%, bo $k$
+rośnie, gdy tylko agent opanuje bieżący poziom, a średnia liczba bramek rośnie razem z $k$. Dla
+czterech wejść największe $k$ zostało osiągnięte szybko i potem agent rozwiązuje prawie wszystkie
+epizody uczące. Dłuższe uczenie dla trzech wejść (10\,000 zamiast 3000 kroków, E11) nie poprawiło
+wyników, więc mały problem jest nauczony już po kilku minutach.
 
-\subsection{Najtrudniejsze elementy}
-
-Najtrudniejsze były funkcje całkowicie losowe pięciu wejść: wymagają średnio 30 bramek, a budżet
-wynosi 40, więc nawet drobne błędy wyczerpują budżet. Agent nie widział ich w uczeniu, bo program
-nauczania nie doszedł do największego poziomu. Samo zwiększenie liczby wejść zwiększa liczbę możliwych akcji do kilku tysięcy, co spowalnia każdy
-krok uczenia (ok.\ 0,13~s dla trzech wejść i 0,7~s dla pięciu) i utrudnia eksplorację.
+Najtrudniejsze były funkcje całkowicie losowe pięciu wejść: agent Karnaugha potrzebuje dla nich
+średnio 30 bramek, a budżet wynosi 40, więc nawet drobne błędy wyczerpują budżet. Agent nie widział
+ich w uczeniu, bo program nauczania nie doszedł do największego poziomu. Większa liczba wejść
+i większy budżet zwiększają też liczbę możliwych akcji do kilku tysięcy pod koniec epizodu, co
+spowalnia każdy krok uczenia (ok.\ 0,13~s dla trzech wejść i 0,7~s dla pięciu) i utrudnia
+eksplorację.
 
 \subsection{Funkcja nagrody}
 
@@ -804,26 +812,25 @@ Nagroda prowadziła do oczekiwanego zachowania: premia za rozwiązanie sprawia, 
 zadanie, a koszt bramki -- że szuka krótkich układów, mniejszych niż u Karnaugha. Wartość kosztu
 bramki (E1), nagroda częściowa (E5) i kształtowanie nagrody (E4) nie zmieniły wyników dla trzech
 wejść w granicach rozrzutu między ziarnami. Zgodnie z analizą z punktu~\ref{sec:a2c} kształtowanie
-przy liczeniu przewagi metodą Monte Carlo nic nie zmienia; w połączeniu z GAE przekazuje jednak
-informację o postępie wcześniej w epizodzie i dla czterech wejść dało w obu ziarnach mniejsze układy.
-Przy dwóch ziarnach jest to wskazówka, a nie pewny wynik. Kluczowa okazała się nie nagroda, ale
+przy liczeniu przewagi metodą Monte Carlo nic nie zmienia. Połączenie GAE z kształtowaniem dało dla
+czterech wejść w obu ziarnach mniejsze układy, ale nie sprawdzono, który z tych dwóch elementów za to
+odpowiada, a przy dwóch ziarnach jest to tylko wskazówka. Kluczowa okazała się nie nagroda, ale
 informacja w obserwacji: bez podanych wprost odległości kandydatów od celu (E6) agent prawie nie
 uczy się rozwiązywać zadań.
 
-\subsection{Niepożądane zachowania}
+\subsection{Niepożądane zachowania i ograniczenia}
 
 Dla większych zadań agent zachłanny czasem buduje układy dłuższe niż Karnaugh: dla czterech wejść
 na 52 ze 185 rozwiązanych zadań (najwięcej o 9 bramek), a dla pięciu wejść na 37 z 76 (najwięcej
 o 30 bramek). Dla pięciu wejść agent zachłanny w 62\% zadań wyczerpuje budżet bez rozwiązania, czyli
-powtarza błędną strategię, którą próbkowanie czasem omija. Model pięciu wejść
-z inicjalizacją z modelu czterech wejść nauczył się szybciej, ale zatrzymał się na większych układach
-niż model uczony od zera (średnio o 2,7 bramki więcej niż Karnaugh zamiast 1,2 mniej), co sugeruje,
-że przejął część nawyków z mniejszego problemu. Bez podanych odległości od celu (E6) polityka
-pozostaje prawie jednostajna, a dłuższe uczenie dla trzech wejść (E11) w jednym ziarnie doprowadziło
-do utraty jednego zadania testowego, które krótsze uczenie rozwiązywało.
+powtarza błędną strategię, którą próbkowanie czasem omija. Model pięciu wejść z inicjalizacją
+z modelu czterech wejść nauczył się szybciej, ale zatrzymał się na większych układach niż model
+uczony od zera (średnio o 2,7 bramki więcej niż Karnaugh zamiast 1,2 mniej), co sugeruje, że przejął
+część nawyków z mniejszego problemu. Bez podanych odległości od celu (E6) polityka pozostaje prawie
+jednostajna, a dłuższe uczenie dla trzech wejść (E11) w jednym ziarnie doprowadziło do utraty jednego
+zadania testowego, które ten sam przebieg po 3000 krokach rozwiązywał.
 
-\subsection{Ograniczenia}
-
+Najważniejsze ograniczenia rozwiązania:
 \begin{itemize}
     \item Długie przebiegi (cztery i pięć wejść) wykonano tylko raz, a eksperymenty z dwoma--trzema
           ziarnami, więc małe różnice między wariantami nie są pewne.
@@ -834,7 +841,8 @@ do utraty jednego zadania testowego, które krótsze uczenie rozwiązywało.
           z liczbą wejść; dla pięciu wejść A2C jest dużo wolniejszy od agenta Karnaugha i nie zawsze
           znajduje rozwiązanie.
     \item Budżet bramek ogranicza wielkość układów, które agent może zbudować; dla losowych funkcji
-          pięciu wejść jest bliski liczbie bramek potrzebnej agentowi Karnaugha.
+          pięciu wejść jest bliski liczbie bramek potrzebnej agentowi Karnaugha, a dla trzech zadań
+          testowych mniejszy od niej.
 \end{itemize}
 
 \section{Instrukcja uruchomienia}

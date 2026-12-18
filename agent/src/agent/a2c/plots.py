@@ -38,7 +38,7 @@ METHOD_LABELS = {
     "Karnaugh": "Karnaugh",
     "A2C greedy": "A2C zachłanny",
     "A2C sampled": "A2C próbkowany",
-    "random search": "Losowe przeszukiwanie",
+    "random search": "Przeszukiwanie losowe",
 }
 METHOD_COLORS = {
     "Karnaugh": "#4d4d4d",
@@ -127,7 +127,7 @@ VARIANT_PATTERNS: list[tuple[str, Callable[[str], str]]] = [
     (r"default", lambda _value: "bazowy"),
     (r"gate_cost=(.+)", lambda value: f"koszt {value.replace('.', ',')}"),
     (r"hidden=(.+)", lambda value: f"szer. {value}"),
-    (r"encoder=(.+)", lambda value: f"enkoder {value}"),
+    (r"encoder=(.+)", lambda value: f"koder {value}"),
     (r"head=(.+)", lambda value: f"głowice {value}"),
     (r"gae=?(.+)", lambda value: f"GAE λ={value.replace('.', ',')}"),
     (r"shaping", lambda _value: "kształtowanie"),
@@ -135,7 +135,7 @@ VARIANT_PATTERNS: list[tuple[str, Callable[[str], str]]] = [
     (r"no_extras", lambda _value: "bez cech odległości"),
     (r"entropy=(.+)", lambda value: f"entropia {value.replace('.', ',')}"),
     (r"episodes=(.+)", lambda value: f"epizody {value}"),
-    (r"lr=(.+)", lambda value: f"lr {value}"),
+    (r"lr=(.+)", lambda value: "wsp. ucz. " + value.replace("e-", "·10^-").replace("^-4", "⁻⁴").replace("^-3", "⁻³")),
     (r"max_gates=(.+)", lambda value: f"budżet {value}"),
 ]
 
