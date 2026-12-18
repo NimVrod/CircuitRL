@@ -37,3 +37,4 @@ Branch: a2c-v2-cloud (from a2c-v2). Push only there.
 - partial credit uses best share of matching rows of any signal (no complement)
 - experiments: log every 25 updates; "first full solve" = first log window (400 episodes) with sampled solve rate >= 99%
 - main runs started before the reviewer finished (to save time); restart if reviewer finds a training bug
+- 00:56-01:00 container restart killed all jobs; resumed from checkpoints (lost <5 min of training per run)

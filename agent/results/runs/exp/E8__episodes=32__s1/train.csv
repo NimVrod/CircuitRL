@@ -1,0 +1,5 @@
+update,episodes,wall_seconds,sampled_solve_rate,sampled_mean_gates,greedy_solve_rate,greedy_mean_gates,entropy,value_loss,policy_loss,curriculum_k
+25,800,12.2,0.06,7.1458,0.05,12.0,0.9989,0.1173,-0.1993,
+50,1600,23.9,0.05,8.475,0.05,15.0,0.9987,0.0722,0.1558,
+75,2400,35.9,0.06,8.5417,0.1,10.5,0.9984,0.0638,0.0549,
+100,3200,47.8,0.0563,8.6889,0.05,10.0,0.998,0.0551,-0.0037,
