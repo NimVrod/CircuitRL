@@ -58,8 +58,8 @@ FOUR_INPUT_TEST_TARGETS = 100
 QUEUE_FOUR_INPUTS: list[tuple[str, str, list[str], list[int]]] = [
     ("E10", "n4_default", [], [0, 1]),
     ("E10", "n4_gae0.95+shaping", ["--advantage", "gae", "--gae-lambda", "0.95", "--shaping"], [0, 1]),
-    ("E10", "n4_hidden=128", ["--hidden-size", "128"], [0]),
-    ("E10", "n4_entropy=0.03", ["--entropy-coef", "0.03"], [0]),
+    ("E10", "n4_hidden=128", ["--hidden-size", "128"], [0, 1]),
+    ("E10", "n4_entropy=0.03", ["--entropy-coef", "0.03"], [0, 1]),
 ]
 
 # 3 inputs, longer: the best settings together against the baseline, COMBINED_UPDATES updates, 3 seeds each

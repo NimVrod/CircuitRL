@@ -4,3 +4,7 @@ queue empty
 03:35:32 start E11__long_default__s1
 03:47:56 done E11__long_default__s1: greedy 100% -2.86, sampled 100% -3.11
 03:47:56 start E11__long_entropy=0.03+gae0.95+shaping__s0
+03:59:50 done E11__long_entropy=0.03+gae0.95+shaping__s0: greedy 100% -2.89, sampled 100% -3.64
+03:59:50 start E11__long_entropy=0.03+gae0.95+shaping__s2
+04:11:25 done E11__long_entropy=0.03+gae0.95+shaping__s2: greedy 100% -3.72, sampled 100% -3.86
+queue empty

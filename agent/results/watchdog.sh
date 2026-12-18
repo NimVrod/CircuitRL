@@ -10,13 +10,13 @@ done
 if finished main_n4 train.log "saved model" && [ ! -d results/runs/main_n5_warm ]; then
   echo "starting main_n5_warm"; results/launch.sh main_n5_warm
 fi
-for worker in experiments1 experiments2 experiments3 experiments4 experiments5 experiments6; do
+for worker in experiments1 experiments2 experiments3 experiments4 experiments5 experiments6 experiments7 experiments8; do
   [ -d results/runs/$worker ] || continue
   if ! alive $worker && ! finished $worker worker.log "queue empty"; then echo "restarting $worker"; results/launch.sh $worker; fi
 done
 results/status.sh
 # once a 3-input worker has emptied its queue, its core goes to the 4-input queue
-for pair in "experiments1 experiments3" "experiments2 experiments4" "experiments3 experiments5" "experiments4 experiments6"; do
+for pair in "experiments1 experiments3" "experiments2 experiments4" "experiments3 experiments5" "experiments4 experiments6" "experiments5 experiments7" "experiments6 experiments8"; do
   set -- $pair
   if finished $1 worker.log "queue empty" && [ ! -d results/runs/$2 ]; then echo "starting $2"; results/launch.sh $2; fi
 done
