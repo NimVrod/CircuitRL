@@ -20,9 +20,9 @@ Element & Informacja \\
 Imię i nazwisko & Hubert Dec \\
 Numer albumu & 179474 \\
 Kierunek/specjalność & Informatyka/AI \\
-Tytuł projektu & CircuitRL: agent projektujący układy logiczne bramka po bramce \\
+Tytuł projektu & CircuitRL: agent projektujący układy logiczne \\
 Link do repozytorium & \url{https://github.com/NimVrod/CircuitRL} \\
-Data oddania & Do uzupełnienia \\
+Data oddania & \today \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -136,6 +136,7 @@ Bramki dające ten sam nowy sygnał są traktowane jako jedna akcja. Liczba akcj
 (dla czterech wejść od 40 na początku do ponad tysiąca pod koniec epizodu przy budżecie 25 bramek), więc polityka ocenia każdą akcję osobno tą samą siecią.
 
 \subsection{Funkcja nagrody}
+\label{sec:nagroda}
 
 \begin{equation}
     r_t = -c_g \;+\; b\cdot[\text{zbudowano wszystkie wyjścia}],
@@ -166,6 +167,7 @@ Zwrot epizodu wynosi
 \]
 
 \subsection{Warunki zakończenia epizodu}
+\label{sec:koniec}
 
 Sukces: zbudowano wszystkie wyjścia celu. Porażka: wyczerpano budżet bramek. Budżet gwarantuje
 skończony epizod (najwyżej tyle kroków, ile wynosi budżet: 15, 25 lub 40), więc nie jest potrzebny osobny limit kroków
@@ -277,10 +279,10 @@ bramek daje ten sam nowy sygnał, na liście zostaje tylko pierwsza z nich.
 
 Metoda \texttt{step((gate, a, b))} dodaje bramkę \texttt{gate} o wejściach \texttt{a}
 i \texttt{b} (w postaci, w jakiej ta akcja występuje na liście \texttt{legal()}), a \texttt{step\_index(k)} dodaje $k$-tą akcję z listy \texttt{legal()}. Krok
-zwraca nagrodę $r=-c_g+b\cdot[\text{rozwiązane}]$ oraz informację, czy epizod się zakończył
+zwraca nagrodę (punkt~\ref{sec:nagroda}) oraz informację, czy epizod się zakończył
 i czy układ jest rozwiązany. Po każdym kroku środowisko samo sprawdza, czy każda tablica prawdy
 celu (\texttt{targets}) jest już wśród sygnałów (\texttt{signals}), więc agent nie musi tego
-robić. Epizod kończy się po zbudowaniu wszystkich wyjść celu albo po wyczerpaniu budżetu bramek.
+robić. Warunki zakończenia epizodu opisuje punkt~\ref{sec:koniec}.
 
 \begin{table}[H]
 \centering
@@ -926,9 +928,6 @@ i ziarno generatora. Wyniki są wypisywane na standardowe wyjście. Uczenie A2C 
 Karnaugha (opcje: \texttt{--help}).
 
 \section{Wsparcie AI}
-
-Przy projekcie korzystano z narzędzi AI. Daty pochodzą z historii zmian w repozytorium
-(tab.~\ref{tab:ai}).
 
 \begin{table}[H]
 \centering
