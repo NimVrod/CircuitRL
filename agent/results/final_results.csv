@@ -11,3 +11,7 @@ main_n5_warm,5,17329,Karnaugh,200,100.0,0.0,0.43
 main_n5_warm,5,17329,A2C greedy,200,46.0,5.011,32.09
 main_n5_warm,5,17329,A2C sampled,200,77.5,2.748,544.67
 main_n5_warm,5,17329,random search,200,3.5,10.286,545.02
+main_n5_scratch,5,35122,Karnaugh,200,100.0,0.0,0.52
+main_n5_scratch,5,35122,A2C greedy,200,38.0,1.75,35.34
+main_n5_scratch,5,35122,A2C sampled,200,79.5,-1.151,564.17
+main_n5_scratch,5,35122,random search,200,3.5,8.286,564.56
