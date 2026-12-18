@@ -1,0 +1,145 @@
+target,kind,method,solved,gates,ms
+0x1,heldout,Karnaugh,1,5,0.08
+0x17,heldout,Karnaugh,1,8,0.08
+0x19,heldout,Karnaugh,1,7,0.09
+0x25,heldout,Karnaugh,1,7,0.08
+0x3c,heldout,Karnaugh,1,5,0.08
+0x3e,heldout,Karnaugh,1,7,0.1
+0x43,heldout,Karnaugh,1,7,0.09
+0x5a,heldout,Karnaugh,1,5,0.07
+0x5e,heldout,Karnaugh,1,7,0.1
+0x66,heldout,Karnaugh,1,5,0.08
+0x6b,heldout,Karnaugh,1,11,0.12
+0x6d,heldout,Karnaugh,1,11,0.12
+0x6f,heldout,Karnaugh,1,7,0.11
+0x76,heldout,Karnaugh,1,7,0.09
+0x79,heldout,Karnaugh,1,11,0.12
+0x7b,heldout,Karnaugh,1,7,0.12
+0x7d,heldout,Karnaugh,1,7,0.09
+0x7e,heldout,Karnaugh,1,8,0.09
+0x81,heldout,Karnaugh,1,8,0.08
+0x82,heldout,Karnaugh,1,7,0.08
+0x84,heldout,Karnaugh,1,7,0.07
+0x86,heldout,Karnaugh,1,11,0.09
+0x89,heldout,Karnaugh,1,7,0.08
+0x90,heldout,Karnaugh,1,7,0.08
+0x92,heldout,Karnaugh,1,11,0.08
+0x94,heldout,Karnaugh,1,11,0.13
+0x99,heldout,Karnaugh,1,5,0.07
+0xa1,heldout,Karnaugh,1,7,0.06
+0xa5,heldout,Karnaugh,1,5,0.07
+0xbc,heldout,Karnaugh,1,7,0.07
+0xc1,heldout,Karnaugh,1,7,0.07
+0xc3,heldout,Karnaugh,1,5,0.08
+0xda,heldout,Karnaugh,1,7,0.08
+0xe6,heldout,Karnaugh,1,7,0.08
+0xe8,heldout,Karnaugh,1,5,0.07
+0xfe,heldout,Karnaugh,1,2,0.11
+0x1,heldout,A2C greedy,1,3,22.35
+0x17,heldout,A2C greedy,1,5,3.24
+0x19,heldout,A2C greedy,1,5,2.98
+0x25,heldout,A2C greedy,1,5,2.62
+0x3c,heldout,A2C greedy,1,1,1.13
+0x3e,heldout,A2C greedy,1,4,2.05
+0x43,heldout,A2C greedy,1,5,2.64
+0x5a,heldout,A2C greedy,1,1,0.87
+0x5e,heldout,A2C greedy,1,4,1.79
+0x66,heldout,A2C greedy,1,1,1.12
+0x6b,heldout,A2C greedy,1,4,2.29
+0x6d,heldout,A2C greedy,1,4,2.22
+0x6f,heldout,A2C greedy,1,3,1.8
+0x76,heldout,A2C greedy,1,4,2.41
+0x79,heldout,A2C greedy,1,4,2.81
+0x7b,heldout,A2C greedy,1,3,2.48
+0x7d,heldout,A2C greedy,1,3,2.13
+0x7e,heldout,A2C greedy,1,3,2.0
+0x81,heldout,A2C greedy,1,3,1.92
+0x82,heldout,A2C greedy,1,2,1.28
+0x84,heldout,A2C greedy,1,2,1.1
+0x86,heldout,A2C greedy,1,5,2.22
+0x89,heldout,A2C greedy,1,5,3.14
+0x90,heldout,A2C greedy,1,2,1.68
+0x92,heldout,A2C greedy,1,5,2.31
+0x94,heldout,A2C greedy,1,5,3.32
+0x99,heldout,A2C greedy,1,1,0.99
+0xa1,heldout,A2C greedy,1,5,2.09
+0xa5,heldout,A2C greedy,1,1,0.98
+0xbc,heldout,A2C greedy,1,4,1.75
+0xc1,heldout,A2C greedy,1,5,2.84
+0xc3,heldout,A2C greedy,1,1,1.21
+0xda,heldout,A2C greedy,1,4,2.12
+0xe6,heldout,A2C greedy,1,4,2.37
+0xe8,heldout,A2C greedy,1,5,2.75
+0xfe,heldout,A2C greedy,1,2,1.49
+0x1,heldout,A2C sampled,1,3,19.73
+0x17,heldout,A2C sampled,1,5,41.59
+0x19,heldout,A2C sampled,1,5,31.56
+0x25,heldout,A2C sampled,1,5,31.61
+0x3c,heldout,A2C sampled,1,1,6.32
+0x3e,heldout,A2C sampled,1,4,25.72
+0x43,heldout,A2C sampled,1,5,31.24
+0x5a,heldout,A2C sampled,1,1,6.58
+0x5e,heldout,A2C sampled,1,4,25.86
+0x66,heldout,A2C sampled,1,1,6.35
+0x6b,heldout,A2C sampled,1,4,28.68
+0x6d,heldout,A2C sampled,1,4,25.61
+0x6f,heldout,A2C sampled,1,3,19.05
+0x76,heldout,A2C sampled,1,4,25.76
+0x79,heldout,A2C sampled,1,4,25.81
+0x7b,heldout,A2C sampled,1,3,19.3
+0x7d,heldout,A2C sampled,1,3,18.88
+0x7e,heldout,A2C sampled,1,3,19.73
+0x81,heldout,A2C sampled,1,3,20.6
+0x82,heldout,A2C sampled,1,2,12.07
+0x84,heldout,A2C sampled,1,2,12.95
+0x86,heldout,A2C sampled,1,5,31.5
+0x89,heldout,A2C sampled,1,5,31.37
+0x90,heldout,A2C sampled,1,2,12.76
+0x92,heldout,A2C sampled,1,5,32.06
+0x94,heldout,A2C sampled,1,5,32.18
+0x99,heldout,A2C sampled,1,1,6.35
+0xa1,heldout,A2C sampled,1,5,31.4
+0xa5,heldout,A2C sampled,1,1,6.17
+0xbc,heldout,A2C sampled,1,4,24.17
+0xc1,heldout,A2C sampled,1,5,35.17
+0xc3,heldout,A2C sampled,1,1,6.35
+0xda,heldout,A2C sampled,1,4,24.72
+0xe6,heldout,A2C sampled,1,4,24.58
+0xe8,heldout,A2C sampled,1,5,31.08
+0xfe,heldout,A2C sampled,1,2,12.42
+0x1,heldout,random search,1,2,19.76
+0x17,heldout,random search,1,5,41.62
+0x19,heldout,random search,1,4,31.62
+0x25,heldout,random search,1,4,31.61
+0x3c,heldout,random search,1,1,6.36
+0x3e,heldout,random search,1,6,25.74
+0x43,heldout,random search,1,4,31.25
+0x5a,heldout,random search,1,1,6.58
+0x5e,heldout,random search,1,6,25.88
+0x66,heldout,random search,1,1,6.4
+0x6b,heldout,random search,1,8,28.68
+0x6d,heldout,random search,1,7,25.62
+0x6f,heldout,random search,1,4,19.13
+0x76,heldout,random search,1,6,25.77
+0x79,heldout,random search,1,8,25.85
+0x7b,heldout,random search,1,4,19.36
+0x7d,heldout,random search,1,2,18.9
+0x7e,heldout,random search,1,4,19.76
+0x81,heldout,random search,1,5,20.63
+0x82,heldout,random search,1,5,12.1
+0x84,heldout,random search,1,2,12.97
+0x86,heldout,random search,1,9,31.54
+0x89,heldout,random search,1,5,31.4
+0x90,heldout,random search,1,2,12.78
+0x92,heldout,random search,1,7,32.1
+0x94,heldout,random search,1,6,32.22
+0x99,heldout,random search,1,1,6.37
+0xa1,heldout,random search,1,5,31.42
+0xa5,heldout,random search,1,1,6.2
+0xbc,heldout,random search,1,3,24.21
+0xc1,heldout,random search,1,6,35.22
+0xc3,heldout,random search,1,1,6.35
+0xda,heldout,random search,1,4,24.76
+0xe6,heldout,random search,1,6,24.61
+0xe8,heldout,random search,1,6,31.12
+0xfe,heldout,random search,1,2,12.45
