@@ -23,3 +23,13 @@
 23:51:29 start E4__gae0.95+shaping__s1
 23:57:52 done E4__gae0.95+shaping__s1: greedy 100% -3.42, sampled 100% -3.81
 23:57:52 start E5__partial=0.1__s1
+00:04:27 done E5__partial=0.1__s1: greedy 100% -3.11, sampled 100% -3.56
+00:04:27 start E5__partial=0.3__s1
+00:10:57 done E5__partial=0.3__s1: greedy 100% -2.94, sampled 100% -3.56
+00:10:57 start E6__no_extras__s1
+00:28:05 done E6__no_extras__s1: greedy 3% +5.00, sampled 42% -0.27
+00:28:05 start E7__entropy=0.003__s1
+00:33:39 done E7__entropy=0.003__s1: greedy 100% -3.42, sampled 100% -3.67
+00:33:39 start E7__entropy=0.03__s0
+00:39:56 done E7__entropy=0.03__s0: greedy 100% -3.44, sampled 100% -4.00
+00:39:56 start E7__entropy=0.03__s2

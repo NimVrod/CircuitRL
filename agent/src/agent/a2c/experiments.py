@@ -12,6 +12,7 @@ import time
 
 import torch
 
+from agent.a2c.curriculum import load_test_targets
 from agent.a2c.evaluate import append_csv, evaluate, summarize
 from agent.a2c.targets import split_targets
 from agent.a2c.train import model_from_checkpoint
@@ -47,6 +48,14 @@ QUEUE: list[tuple[str, str, list[str], list[int]]] = [
     ("E9", "max_gates=10", ["--max-gates", "10"], [0, 1]),
     ("E9", "max_gates=25", ["--max-gates", "25"], [0, 1]),
 ]
+
+# 4 inputs with the curriculum: the most promising 3-input variants again, with their own baseline (one seed each,
+# FOUR_INPUT_UPDATES updates, evaluated on the first FOUR_INPUT_TEST_TARGETS targets of the 4-input test set)
+FOUR_INPUT_OPTIONS = ["--max-gates", "25", "--curriculum", "--curriculum-max-k", "12",
+                      "--test-targets", "results/test_targets_n4.json"]
+FOUR_INPUT_UPDATES = 8000
+FOUR_INPUT_TEST_TARGETS = 100
+QUEUE_FOUR_INPUTS: list[tuple[str, str, list[str], list[int]]] = []
 
 
 def run_name(experiment: str, variant: str, seed: int) -> str:
@@ -122,7 +131,12 @@ def run_experiment(experiment: str, variant: str, options: list[str], seed: int,
     checkpoint = torch.load(checkpoint_path, weights_only=False)
     model = model_from_checkpoint(checkpoint)
     torch.manual_seed(0)
-    results = evaluate(model, n_in, checkpoint["max_gates"], split_targets(n_in)[1], sampled_episodes=16,
+    if n_in == 3:
+        test_targets = split_targets(n_in)[1]
+    else:
+        test_targets = [entry["target"] for entry in load_test_targets(f"results/test_targets_n{n_in}.json")[1]]
+        test_targets = test_targets[:FOUR_INPUT_TEST_TARGETS]
+    results = evaluate(model, n_in, checkpoint["max_gates"], test_targets, sampled_episodes=16,
                        karnaugh_max_gates=200, rng=random.Random(0))
     greedy = summarize("A2C greedy", results["A2C greedy"], results["Karnaugh"])
     sampled = summarize("A2C sampled", results["A2C sampled"], results["Karnaugh"])
@@ -141,10 +155,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", default="results")
     parser.add_argument("--only", nargs="*", help="run only these experiments (e.g. E1 E2)")
+    parser.add_argument("--four-inputs", action="store_true", help="run the 4-input queue instead")
     args = parser.parse_args()
     torch.set_num_threads(1)
     experiments_csv = os.path.join(args.results, "experiments.csv")
-    for experiment, variant, options, seeds in QUEUE:
+    queue = QUEUE_FOUR_INPUTS if args.four_inputs else QUEUE
+    n_in, updates = (4, FOUR_INPUT_UPDATES) if args.four_inputs else (3, BASELINE_UPDATES)
+    for experiment, variant, options, seeds in queue:
         if args.only and experiment not in args.only:
             continue
         for seed in seeds:
@@ -153,7 +170,9 @@ def main() -> None:
                 continue
             if not claim(os.path.join(args.results, "runs", "exp", name)):
                 continue
-            run_experiment(experiment, variant, options, seed, BASELINE_UPDATES, 3, args.results)
+            if n_in == 4:
+                options = FOUR_INPUT_OPTIONS + options
+            run_experiment(experiment, variant, options, seed, updates, n_in, args.results)
     print("queue empty", flush=True)
 
 

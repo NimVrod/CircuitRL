@@ -15,3 +15,11 @@ main_n5_scratch,5,2800,Karnaugh,100,100.0,0.0,0.65
 main_n5_scratch,5,2800,A2C greedy,100,29.0,3.931,52.65
 main_n5_scratch,5,2800,A2C sampled,100,41.0,0.805,770.05
 main_n5_scratch,5,2800,random search,100,5.0,11.0,771.16
+main_n4,4,19224,Karnaugh,100,100.0,0.0,0.18
+main_n4,4,19224,A2C greedy,100,99.0,-1.909,10.39
+main_n4,4,19224,A2C sampled,100,100.0,-3.08,147.42
+main_n4,4,19224,random search,100,28.0,5.464,148.21
+main_n5_scratch,5,7909,Karnaugh,100,100.0,0.0,0.53
+main_n5_scratch,5,7909,A2C greedy,100,30.0,1.267,45.61
+main_n5_scratch,5,7909,A2C sampled,100,52.0,-0.173,655.1
+main_n5_scratch,5,7909,random search,100,4.0,26.0,656.32

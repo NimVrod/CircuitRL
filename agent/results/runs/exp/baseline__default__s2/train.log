@@ -1,0 +1,4 @@
+update    25 | sampled: solved   7%, mean gates  7.8 | greedy on 20 train targets: solved  30%, mean gates  8.8 | entropy 1.00, value loss 0.121 |     7 s
+update    50 | sampled: solved   6%, mean gates  7.3 | greedy on 20 train targets: solved  20%, mean gates  7.5 | entropy 1.00, value loss 0.074 |    15 s
+update    75 | sampled: solved   6%, mean gates  8.7 | greedy on 20 train targets: solved  25%, mean gates  4.4 | entropy 1.00, value loss 0.071 |    22 s
+update   100 | sampled: solved   5%, mean gates  8.0 | greedy on 20 train targets: solved  15%, mean gates 12.0 | entropy 1.00, value loss 0.053 |    30 s
