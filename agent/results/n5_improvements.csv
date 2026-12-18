@@ -69,3 +69,7 @@ planner_n5n3models_davio_pruned,5,,random search,200,0.5,-5.0,107.89
 planner_davio_tree_pruned,5,,Karnaugh,200,100.0,0.0,0.54
 planner_davio_tree_pruned,5,,decomposition planned,200,100.0,-11.455,3.22
 planner_davio_tree_pruned,5,,random search,200,0.5,-5.0,4.02
+main_n5_scratch_pruned_64samples,5,35122,Karnaugh,200,100.0,0.0,0.62
+main_n5_scratch_pruned_64samples,5,35122,A2C greedy,200,38.0,-3.75,39.43
+main_n5_scratch_pruned_64samples,5,35122,A2C sampled,200,89.5,-7.335,2399.95
+main_n5_scratch_pruned_64samples,5,35122,random search,200,8.5,-5.059,2400.51

@@ -38,6 +38,7 @@ sampled (best of 16) 79.5%, −1.15, 564 ms. The warm-started run was worse (77.
 | A2C 5-in, sampled 16 (overnight) | 79.5% | −1.15 | 19.2 (solved only) | 564 |
 | A2C 5-in, greedy, pruned | 38.0% | −3.75 | – | 95 |
 | A2C 5-in, sampled 16, pruned | 79.5% | −6.66 | 13.7 (solved only) | 1361 |
+| A2C 5-in, sampled 64, pruned | 90.0% | −7.34 | – | 2400 |
 | Shannon tree, no policy | 100% | −8.83 | 13.5 | 44 |
 | 1 level + 4-input A2C, sampled | 100% | −8.93 | 13.4 | 246 |
 | 2 levels + 3-input A2C, sampled | 100% | −11.05 | 11.2 | 179 |
@@ -81,6 +82,8 @@ leaves **−25.84** (112 ms); with 4- and 3-input A2C −25.91 (672 ms).
   teacher's next gate depends on its hidden split plan (which cofactor is being built), which the student cannot see.
 - **Leaf sampling** in the planner (16 sampled leaf builds, shortest kept): −11.15 vs −11.10 greedy on 20 targets, 20×
   slower.
+- **More samples** for the 5-input A2C (64 instead of 16, pruned): 79.5% → 90% solved, −6.66 → −7.34, at 4× the time;
+  still far from decomposition.
 - **Portfolio** (best of A2C pruned and decomposition pruned per target): A2C is shorter on 8 targets, equal on 12;
   mean gain 0.05 gates.
 - **Which 3-input model** builds the leaves hardly matters: ten 3-input checkpoints from the overnight experiments
