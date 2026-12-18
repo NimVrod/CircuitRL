@@ -36,15 +36,15 @@ Projekt dotyczy automatycznego projektowania kombinacyjnych układów logicznych
 wyjścia suma i przeniesienie), a zadaniem jest zbudowanie realizującego ją układu z jak najmniejszej
 liczby bramek. Układ powstaje krok po kroku: w każdym kroku dodawana jest jedna bramka, której
 wejścia podłącza się do już istniejących sygnałów. Agent ma do dyspozycji bramki AND, OR, XOR, NAND,
-NOR, XNOR i NOT, a gotowy układ można wyeksportować do formatu
+NOR, XNOR i NOT; ten zestaw bramek odpowiada symulatorowi
 \href{https://github.com/NimVrod/LogicGateSim}{LogicGateSim}.
 
 \subsection{Cel agenta}
 
 Agent ma zbudować układ, którego wyjścia zgadzają się z tablicą prawdy celu we wszystkich wierszach,
-używając jak najmniej bramek. Uczy się na losowanych tablicach prawdy, a oceniany jest na takich,
-których nie widział. Jakość układu jest oceniana po tym, czy jego wyjścia zgadzają się z celem we wszystkich wierszach
-tablicy prawdy, oraz po liczbie użytych bramek w porównaniu z agentami bazowymi.
+używając jak najmniej bramek. Agent jest uczony na losowanych tablicach prawdy, a oceniany na
+funkcjach niewykorzystanych podczas uczenia. Jakość układu ocenia się na podstawie pełnej zgodności
+jego wyjść z celem oraz liczby użytych bramek w porównaniu z agentami bazowymi.
 
 \subsection{Uzasadnienie zastosowania uczenia się ze wzmocnieniem}
 
@@ -82,14 +82,18 @@ wybierany na początku epizodu.
 
 \subsection{Stan lub obserwacja}
 
-Stanem jest układ zbudowany do tej pory, opisany zbiorem tablic prawdy wszystkich jego sygnałów
-(wejść i wyjść dodanych bramek). Dwie kolejności dodawania bramek, które dają te same sygnały,
-prowadzą do tego samego stanu. Cel jest stały w całym epizodzie.
+Problem jest procesem decyzyjnym Markowa z celem: stanem jest para $s_t=(S_t,g)$, gdzie $S_t$ to
+zbiór tablic prawdy wszystkich sygnałów zbudowanych do tej pory (wejść i wyjść dodanych bramek),
+a $g$ to tablice prawdy celu, stałe w całym epizodzie. Cel musi należeć do stanu, bo od niego
+zależą nagroda i koniec epizodu. Dwie kolejności dodawania bramek, które dają te same sygnały,
+prowadzą do tego samego stanu. Zbiór akcji $\mathcal{A}(s_t)$ zależy od stanu, a przejście jest
+deterministyczne: $S_{t+1}=S_t\cup\{\text{nowy sygnał}\}$, a zużyty budżet rośnie o jedną bramkę
+(wynika on z liczby sygnałów). Agent widzi cały stan, więc jest to MDP, a nie POMDP.
 
-Agent ma działać także dla celów, których nie widział w uczeniu, dlatego obserwacja zawiera oprócz
-stanu brakujące wyjścia celu, a dla każdej dozwolonej akcji tablicę prawdy sygnału, który ta akcja
-by dodała, wraz z jego odległością od najbliższego brakującego wyjścia i od negacji tego wyjścia
-(tabela~\ref{tab:stan}, punkt~\ref{sec:a2c}).
+Agent ma działać także dla celów, których nie widział w uczeniu, dlatego obserwacja zawiera
+brakujące wyjścia celu, a dla każdej dozwolonej akcji tablicę prawdy sygnału, który ta akcja by
+dodała, wraz z jego odległością od najbliższego brakującego wyjścia i od najbliższej negacji
+brakującego wyjścia (tabela~\ref{tab:stan}, punkt~\ref{sec:a2c}).
 
 \begin{table}[H]
 \centering
@@ -100,10 +104,10 @@ by dodała, wraz z jego odległością od najbliższego brakującego wyjścia i 
 \toprule
 Składowa stanu/obserwacji & Znaczenie \\
 \midrule
-Zbudowane sygnały & tablice prawdy wejść i dodanych bramek (stan) \\
-Brakujące wyjścia & wyjścia celu, których jeszcze nie ma w układzie \\
+Zbudowane sygnały & tablice prawdy wejść i dodanych bramek ($S_t$) \\
+Brakujące wyjścia & wyjścia celu $g$, których jeszcze nie ma w układzie \\
 Wykorzystanie budżetu & liczba użytych bramek względem limitu \\
-Kandydaci & dla każdej dozwolonej akcji: tablica prawdy nowego sygnału oraz jego odległość od najbliższego brakującego wyjścia i od negacji tego wyjścia \\
+Kandydaci & dla każdej dozwolonej akcji: tablica prawdy nowego sygnału oraz jego odległość od najbliższego brakującego wyjścia i od najbliższej negacji brakującego wyjścia \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -123,13 +127,13 @@ Akcja & Opis \\
 \midrule
 $g(i,j)$ & bramka $g\in\{$AND, OR, XOR, NAND, NOR, XNOR$\}$ na sygnałach $i$ i $j$ \\
 NOT$(i)$ & negacja sygnału $i$ \\
-niedozwolone & bramka dająca stałą albo sygnał, który już istnieje (maskowane) \\
+niedozwolone & bramka dająca stałą albo sygnał, który już istnieje (odrzucane przez środowisko) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 Bramki dające ten sam nowy sygnał są traktowane jako jedna akcja. Liczba akcji rośnie w trakcie epizodu
-(dla czterech wejść od 40 na początku do ok.\ 1400 przy budżecie 25 bramek), więc polityka ocenia każdą akcję osobno tą samą siecią.
+(dla czterech wejść od 40 na początku do ponad tysiąca pod koniec epizodu przy budżecie 25 bramek), więc polityka ocenia każdą akcję osobno tą samą siecią.
 
 \subsection{Funkcja nagrody}
 
@@ -137,18 +141,21 @@ Bramki dające ten sam nowy sygnał są traktowane jako jedna akcja. Liczba akcj
     r_t = -c_g \;+\; b\cdot[\text{zbudowano wszystkie wyjścia}],
     \qquad c_g=0{,}05,\; b=1.
 \end{equation}
-Sprawdzone zostało także kształtowanie nagrody wg Ng, Harady i Russella~\cite{ng1999}:
+Zbadano również kształtowanie nagrody według Ng, Harady i Russella~\cite{ng1999}:
 $F(S,S')=\phi(S')-\phi(S)$ z $\phi=0$ w stanie końcowym. Potencjał $\phi(S)$ to minus odległość
 od celu: najmniejsza część wierszy, którą wyjście celu różni się od istniejącego sygnału albo jego
-negacji. W podstawowej wersji agenta kształtowanie nie jest używane: przy uczeniu na pełnych
-epizodach nie zmienia kierunku uczenia (punkt~\ref{sec:a2c}), a potencjał prawie się nie zmienia
+negacji (przy kilku wyjściach -- średnia po wyjściach). Takie kształtowanie nie zmienia polityki
+optymalnej. W podstawowej wersji agenta nie jest używane: przy uczeniu na pełnych epizodach nie
+zmienia oczekiwanego kierunku uczenia (punkt~\ref{sec:a2c}), a potencjał prawie się nie zmienia
 wzdłuż optymalnych układów, np.\ dla multipleksera rośnie dopiero przy ostatniej bramce. Jego wpływ
 razem z inną metodą liczenia przewagi (GAE) sprawdzają eksperymenty E4, E10 i E11.
 \begin{itemize}
     \item \textbf{Nagroda dodatnia}: $+1$ za rozwiązanie.
     \item \textbf{Kara za krok}: $0{,}05$ za każdą bramkę, więc mniejszy układ daje większy zwrot.
-          Koszt jest mały, aby nawet duży poprawny układ miał zwrot dodatni.
-    \item \textbf{Ograniczenia}: twarde to budżet bramek i maska akcji, miękkie to koszt bramki.
+          Przy dużym budżecie zwrot rozwiązania może być ujemny (dla 40 bramek wynosi $-1$), ale
+          każde rozwiązanie daje większy zwrot niż porażka, która zużywa cały budżet.
+    \item \textbf{Ograniczenia}: twarde to budżet bramek i zbiór dozwolonych akcji, miękkie to
+          koszt bramki.
     \item \textbf{Ryzyka}: nagroda za rozwiązanie pojawia się dopiero na końcu epizodu, więc na
           początku uczenia agent dostaje mało sygnału. Koszt $0{,}05$ słabo odróżnia układy
           różniące się o jedną bramkę.
@@ -167,8 +174,8 @@ ani dyskonto ($\gamma=1$).
 \subsection{Założenia i ograniczenia środowiska}
 
 Środowisko obsługuje zadania o 1--6 wejściach i jednym lub kilku wyjściach; agent A2C jest uczony
-na zadaniach z jednym wyjściem. Wyjście celu nie może być stałą (0 albo 1 we wszystkich wierszach),
-bo żadna bramka jej nie zbuduje, więc środowisko odrzuca taki cel. Dostępne jest siedem typów bramek
+na zadaniach z jednym wyjściem. Wyjście celu nie może być stałą (0 albo 1 we wszystkich wierszach):
+akcje dające stałą są niedozwolone, więc takiego celu nie da się zbudować i środowisko go odrzuca. Dostępne jest siedem typów bramek
 o najwyżej dwóch wejściach i jednakowym koszcie. Budżet bramek jest parametrem zadania, który ustawia
 się przy tworzeniu środowiska; jego wyczerpanie kończy epizod. Dla trzech, czterech i pięciu
 wejść wynosi 15, 25 i 40 bramek (dobór budżetów opisuje punkt~\ref{sec:plan}). Przy budżecie 15
@@ -176,9 +183,9 @@ agent losowy rozwiązuje kilka procent trudniejszych zadań trzech wejść (np.\
 multipleksera), więc agent uczący się czasem trafia na rozwiązanie już na początku uczenia.
 
 Środowisko obejmuje tylko układy kombinacyjne, a bramki raz dodanej nie można usunąć. Cele
-o większej liczbie wejść można sprowadzić do mniejszych przez dekompozycję Shannona: funkcję dzieli
+o większej liczbie wejść można sprowadzić do mniejszych przez dekompozycję Shannona~\cite{shannon1949}: funkcję dzieli
 się względem jednego wejścia na dwie funkcje o jedno wejście mniej, buduje układ dla nich, a potem
-składa wynik dwiema--trzema bramkami.
+składa wynik multiplekserem 2:1, czyli w ogólnym przypadku trzema bramkami.
 
 \section{Implementacja}
 
@@ -228,7 +235,7 @@ CircuitRL/
 \subsection{Środowisko}
 
 Środowisko jest napisane w języku Rust (katalog \texttt{crl\_env}) i używane z Pythona jako
-moduł zbudowany przez PyO3 i maturin. Logika środowiska jest w pliku \texttt{src/env.rs},
+moduł zbudowany przez PyO3~\cite{pyo3} i maturin~\cite{maturin}. Logika środowiska jest w pliku \texttt{src/env.rs},
 a \texttt{src/lib.rs} udostępnia ją Pythonowi jako klasę \texttt{CircuitEnv}. Rust został wybrany ze
 względu na szybkość, bo agent wykonuje bardzo wiele kroków środowiska.
 
@@ -264,12 +271,12 @@ $a$ XOR $b$ & \texttt{a \^{} b} & \texttt{0110} & 6 \\
 \texttt{reset()} rozpoczyna nowy epizod: usuwa zbudowane bramki i zostawia jako sygnały same
 wejścia układu. Metody środowiska zebrano w tabeli~\ref{tab:metody}.
 
-Metoda \texttt{legal()} zwraca listę dozwolonych akcji. Sprawdza każdą bramkę na każdej parze
-istniejących sygnałów i odrzuca te, które dają stałą albo sygnał, który już istnieje. Jeśli kilka
+Metoda \texttt{legal()} zwraca listę dozwolonych akcji. Sprawdza każdą bramkę dla istniejących
+sygnałów i odrzuca te, które dają wartość stałą lub sygnał już obecny w układzie. Jeśli kilka
 bramek daje ten sam nowy sygnał, na liście zostaje tylko pierwsza z nich.
 
 Metoda \texttt{step((gate, a, b))} dodaje bramkę \texttt{gate} o wejściach \texttt{a}
-i \texttt{b}, a \texttt{step\_index(k)} dodaje $k$-tą akcję z listy \texttt{legal()}. Krok
+i \texttt{b} (w postaci, w jakiej ta akcja występuje na liście \texttt{legal()}), a \texttt{step\_index(k)} dodaje $k$-tą akcję z listy \texttt{legal()}. Krok
 zwraca nagrodę $r=-c_g+b\cdot[\text{rozwiązane}]$ oraz informację, czy epizod się zakończył
 i czy układ jest rozwiązany. Po każdym kroku środowisko samo sprawdza, czy każda tablica prawdy
 celu (\texttt{targets}) jest już wśród sygnałów (\texttt{signals}), więc agent nie musi tego
@@ -311,8 +318,8 @@ budżetu bramek.
 \subsubsection{Agent Karnaugha (Quine--McCluskey)}
 
 Drugi agent buduje układ klasyczną metodą minimalizacji funkcji logicznych, czyli tak, jak robi się
-to ręcznie siatką Karnaugha. Ponieważ siatki są wygodne tylko dla kilku zmiennych, implementacja
-używa równoważnego algorytmu Quine'a--McCluskeya:
+to ręcznie siatką Karnaugha~\cite{karnaugh1953}. Ponieważ siatki są wygodne tylko dla kilku zmiennych, implementacja
+używa równoważnego algorytmu Quine'a--McCluskeya~\cite{quine1952,mccluskey1956}:
 \begin{enumerate}
     \item \textbf{Implikanty proste.} Wiersze tablicy prawdy, w których wyjście ma wartość~1,
           są łączone parami, jeśli różnią się wartością jednego wejścia; to wejście jest wtedy
@@ -335,26 +342,26 @@ parzystości liczba iloczynów rośnie wykładniczo z liczbą wejść.
 \label{sec:a2c}
 
 Agentem uczącym się jest A2C (\textit{Advantage Actor-Critic})~\cite{mnih2016,sutton_barto}. Jedna sieć
-neuronowa (PyTorch) ma dwie części: \textbf{aktora}, który wybiera akcję, oraz \textbf{krytyka},
+neuronowa (PyTorch~\cite{pytorch}) ma dwie części: \textbf{aktora}, który wybiera akcję, oraz \textbf{krytyka},
 który ocenia stan. Dla każdej liczby wejść uczona jest osobna sieć; sieć dla pięciu wejść może
 też zaczynać uczenie od wag sieci dla czterech wejść (punkt~\ref{sec:przebiegi}).
 
 \subsubsection{Wejścia modelu}
 
 Każda tablica prawdy jest podawana sieci jako wektor $2^n$ liczb ($n$ -- liczba wejść), po jednej
-na wiersz: $+1$, gdy sygnał ma w tym wierszu wartość~1, i $-1$, gdy ma wartość~0. Np.\ XOR dwóch
-wejść (\texttt{0110}) to wektor $[-1,+1,+1,-1]$ (wiersze 0--3). Sieć dostaje:
+na wiersz: $+1$, gdy sygnał ma w tym wierszu wartość~1, i $-1$, gdy ma wartość~0. Na przykład XOR
+dwóch wejść (\texttt{0110}) ma postać wektora $[-1,+1,+1,-1]$ (wiersze 0--3). Sieć dostaje:
 \begin{itemize}
     \item \textbf{zbudowane sygnały} (wejścia i dodane bramki),
     \item \textbf{brakujące wyjścia} celu,
     \item \textbf{kandydatów}: dla każdej dozwolonej akcji tablicę prawdy sygnału, który ta akcja
           by dodała, oraz dwie liczby -- jaka część wierszy różni go od najbliższego brakującego
-          wyjścia i od negacji tego wyjścia,
+          wyjścia i od najbliższej negacji brakującego wyjścia,
     \item \textbf{wykorzystanie budżetu}: liczbę użytych bramek podzieloną przez limit.
 \end{itemize}
 Dwie odległości są podawane wprost, bo porównanie dwóch tablic prawdy (iloczyn skalarny) jest dla
 tej architektury trudne do nauczenia. Liczba sygnałów, wyjść i kandydatów zmienia się w trakcie
-epizodu, dlatego sieć przetwarza je jako zbiory.
+epizodu, dlatego sieć przetwarza je jako zbiory~\cite{zaheer2017}.
 
 \subsubsection{Architektura i wyjścia}
 
@@ -367,7 +374,7 @@ epizodu, dlatego sieć przetwarza je jako zbiory.
     \item \textbf{Aktor}: każdy kandydat jest łączony z wektorem stanu i oceniany przez małą sieć,
           która zwraca jedną liczbę. Funkcja softmax po wszystkich kandydatach daje rozkład
           prawdopodobieństwa akcji. Oceniane są tylko akcje dozwolone, więc maska akcji nie jest
-          potrzebna.
+          potrzebna. Kodery i warstwa stanu są wspólne dla aktora i krytyka.
     \item \textbf{Krytyk}: z wektora stanu sieć liczy wartość stanu $V(s)$, czyli oczekiwany zwrot
           do końca epizodu.
 \end{enumerate}
@@ -378,23 +385,35 @@ Sieci dla trzech, czterech i pięciu wejść mają ok.\ 39, 41 i 44 tys.\ parame
 Agent rozgrywa 16 pełnych epizodów, losując akcje z rozkładu aktora, a następnie wykonuje jeden krok
 uczenia. Każdy epizod ma nowy cel losowany ze zbioru uczącego (dla czterech i pięciu wejść
 z programu nauczania, punkt~\ref{sec:plan}). Dla każdego kroku $t$ liczony jest
-zwrot do końca epizodu $G_t$ (bez dyskonta, $\gamma=1$) i przewaga $A_t=G_t-V(s_t)$, czyli o ile
-epizod poszedł lepiej, niż przewidywał krytyk. Funkcja straty to
+zwrot do końca epizodu $G_t$ (bez dyskonta, $\gamma=1$) i przewaga $A_t=G_t-V(s_t)$, czyli różnica
+między uzyskanym a przewidywanym zwrotem. Ponieważ zwrot jest liczony z całego epizodu, bez
+korzystania z oceny krytyka w kolejnych stanach, podstawowa wersja odpowiada metodzie REINFORCE
+z wyuczoną wartością bazową~\cite{sutton_barto}; ocena krytyka w kolejnych krokach jest używana
+dopiero w wariancie z GAE (niżej). Funkcja straty to
 \begin{equation}
     L = -\frac{1}{T}\sum_t A_t \log\pi(a_t\mid s_t)
         \;+\; c_v\,\frac{1}{T}\sum_t \bigl(G_t-V(s_t)\bigr)^2
         \;-\; c_e\,\frac{1}{T}\sum_t \frac{H_t}{\ln K_t},
 \end{equation}
 gdzie $T$ to liczba kroków we wszystkich 16 epizodach, $H_t$ to entropia rozkładu akcji, a $K_t$
-liczba dozwolonych akcji. Pierwszy składnik zwiększa prawdopodobieństwo akcji lepszych niż
-oczekiwano, drugi uczy krytyka, a trzeci utrzymuje eksplorację. Entropia jest dzielona przez
-$\ln K_t$, aby jej waga nie zależała od liczby akcji. Parametry zebrano w tabeli~\ref{tab:a2c}.
+liczba dozwolonych akcji. W pierwszym składniku przewaga $A_t$ jest traktowana jako stała (gradient
+nie płynie przez $V(s_t)$), a dla $K_t=1$ składnik entropii wynosi 0. Pierwszy składnik zwiększa
+prawdopodobieństwo akcji lepszych niż oczekiwano, drugi uczy krytyka, a trzeci utrzymuje
+eksplorację. Entropia jest dzielona przez $\ln K_t$, aby jej waga nie zależała od liczby akcji.
+Parametry zebrano w tabeli~\ref{tab:a2c}.
+
+W wariancie z GAE (\textit{Generalized Advantage Estimation})~\cite{schulman2016} przewaga jest
+liczona z ocen krytyka w kolejnych krokach:
+\[
+    \delta_t = r_t + V(s_{t+1}) - V(s_t), \qquad A_t = \delta_t + \lambda A_{t+1},
+\]
+z $V=0$ po ostatnim kroku, a celem krytyka zamiast $G_t$ jest $A_t+V(s_t)$.
 
 W podstawowej wersji kształtowanie nagrody $F$ nie jest używane. Przy pełnych epizodach i $\gamma=1$
-suma składników $F$ od kroku $t$ do końca wynosi $-\phi(s_t)$, więc tylko przesuwa wartość stanu,
-którą i tak uczy się krytyk, i nie zmienia kierunku uczenia aktora. Inaczej jest przy GAE
-(\textit{Generalized Advantage Estimation}), w której przewaga jest liczona częściowo z ocen
-krytyka w kolejnych krokach; to połączenie sprawdzają eksperymenty (punkt~\ref{sec:plan}).
+suma składników $F$ od kroku $t$ do końca wynosi $-\phi(s_t)$, więc przesuwa tylko wartość stanu,
+której i tak uczy się krytyk. Nie zmienia to oczekiwanego gradientu aktora, ale może zmienić
+wariancję oszacowania oraz uczenie warstw wspólnych dla aktora i krytyka. Przy GAE kształtowanie
+wpływa także na samą przewagę; to połączenie sprawdzają eksperymenty (punkt~\ref{sec:plan}).
 
 \begin{table}[H]
 \centering
@@ -408,7 +427,7 @@ Parametr & Wartość \\
 Epizody na krok uczenia & 16 \\
 Liczba kroków uczenia & 3000 (3 wejścia), 17--44 tys.\ (4 i 5 wejść) \\
 Budżet bramek & 15, 25, 40 (3, 4, 5 wejść) \\
-Optymalizator, współczynnik uczenia & Adam, $10^{-3}$ \\
+Optymalizator, współczynnik uczenia & Adam~\cite{kingma2015}, $10^{-3}$ \\
 Waga krytyka $c_v$ & 0,5 \\
 Waga entropii $c_e$ & 0,01 \\
 Dyskonto $\gamma$ & 1 \\
@@ -420,9 +439,11 @@ Rozmiar warstw ukrytych & 64 \\
 
 Dla trzech wejść wszystkie funkcje są dzielone na zbiór uczący i testowy grupami: funkcje, które
 różnią się tylko kolejnością wejść albo negacją wyjścia, trafiają zawsze do tego samego zbioru.
-Dzięki temu w teście agent dostaje funkcje, których nie widział nawet w innej postaci. Zbiór uczący
-ma 215 funkcji, a testowy 36. Dla czterech i pięciu wejść funkcji jest zbyt wiele, więc zbiór
-testowy jest losowany, a grupy jego funkcji są wyłączane z uczenia (punkt~\ref{sec:plan}).
+Dzięki temu w teście agent dostaje funkcje, których nie widział nawet w innej postaci. Pomijane są
+dwie stałe i trzy funkcje równe wejściom (są gotowe przed pierwszym krokiem), więc z 256 funkcji
+zostaje 251: zbiór uczący ma 215 funkcji, a testowy 36. Dla czterech i pięciu wejść funkcji jest
+zbyt wiele, więc zbiór testowy jest losowany, a grupy jego funkcji są wyłączane z uczenia
+(punkt~\ref{sec:plan}).
 
 \section{Plan eksperymentów}
 
@@ -440,24 +461,25 @@ testowych.
     \centering
     \includegraphics[width=0.6\textwidth]{wykresy/random_budget.pdf}
     \caption{Odsetek udanych epizodów agenta losowego na zadaniach testowych w zależności od budżetu
-             bramek.}
+             bramek (skala logarytmiczna; wartości zerowe są pominięte).}
     \label{fig:budzet}
 \end{figure}
 
 Dla trzech wejść zbiór uczący i testowy (215 i 36 funkcji) powstał przez podział wszystkich funkcji
 na grupy, jak opisano w punkcie~\ref{sec:a2c}. Dla czterech i pięciu wejść funkcji jest zbyt wiele,
 dlatego wylosowano stały zbiór testowy 200 funkcji: połowa to wyjścia losowych układów o 3--8
-(cztery wejścia) albo 3--12 bramkach (pięć wejść), a połowa to funkcje całkowicie losowe. Każda
-funkcja testowa należy do innej grupy (permutacje wejść i negacja wyjścia), a cele uczące z tych
-grup są odrzucane.
+(cztery wejścia) albo 3--12 bramkach (pięć wejść), a połowa to funkcje losowane jednostajnie
+(dalej: funkcje losowe). Każda funkcja testowa należy do innej grupy (permutacje wejść i negacja
+wyjścia), a cele uczące z tych grup są odrzucane. Do testu nie trafiają grupy funkcji, które da się
+zbudować jedną lub dwiema bramkami, aby nie wyłączać ich z pierwszych poziomów programu nauczania.
 
 Losowa funkcja czterech lub pięciu wejść jest na początku uczenia zbyt trudna: losowe akcje prawie
 nigdy jej nie budują, więc agent nie dostaje nagrody za sukces. Dlatego zastosowano program
-nauczania. Cele uczące są wyjściami losowych układów o $k$ bramkach, w których każda bramka wpływa
+nauczania (\textit{curriculum learning})~\cite{bengio2009}. Cele uczące są wyjściami losowych układów o $k$ bramkach, w których każda bramka wpływa
 na wyjście. Uczenie zaczyna się od $k=2$, a $k$ rośnie o jeden, gdy agent rozwiąże co najmniej 80\%
 ostatnich 200 celów o rozmiarze $k$. Połowa celów ma rozmiar $k$, a reszta rozmiar losowy od 1 do
 $k$, aby agent nie zapominał łatwych zadań. Największe $k$ wynosi 12 dla czterech i 16 dla pięciu
-wejść; po jego osiągnięciu 20\% celów to funkcje całkowicie losowe.
+wejść; po jego osiągnięciu 20\% celów to funkcje losowe.
 
 \subsection{Przebiegi uczenia i metryki}
 \label{sec:przebiegi}
@@ -470,9 +492,11 @@ Parametry uczenia są takie jak w tabeli~\ref{tab:a2c}; różni się czas uczeni
     \item pięć wejść z inicjalizacją z wytrenowanego modelu dla czterech wejść: 3,4 godziny
           (17,3 tys.\ kroków, 0,28 mln epizodów).
 \end{itemize}
-Inicjalizacja przenosi wagi aktora tak, aby funkcja niezależna od nowego wejścia była na początku
-oceniana tak samo jak w modelu dla czterech wejść; krytyk jest uczony od nowa. Długie przebiegi zostały
-wykonane z jednym ziarnem losowości, bo każdy zajmował kilka godzin obliczeń.
+Inicjalizacja przenosi wagi wspólnych koderów, warstwy stanu i aktora tak, aby funkcja niezależna
+od nowego wejścia była na początku oceniana tak samo jak w modelu dla czterech wejść; od nowa
+inicjalizowana jest tylko głowica krytyka. Długie przebiegi zostały wykonane z jednym ziarnem
+losowości, bo każdy zajmował kilka godzin obliczeń. Uczenie i ocena działały na procesorze
+(jeden wątek na przebieg).
 
 Każdy model jest oceniany na zbiorze testowym w dwóch trybach: \textbf{zachłannym} (jeden epizod,
 zawsze akcja o najwyższej ocenie) i \textbf{próbkowanym} (16 epizodów z losowaniem akcji, liczy się
@@ -483,8 +507,9 @@ najkrótszy układ). Mierzone są:
           obie metody (wartość ujemna oznacza mniejszy układ niż u Karnaugha),
     \item czas na jedno zadanie.
 \end{itemize}
-Zwrot epizodu wynika wprost z tych wielkości (premia za rozwiązanie minus koszt bramek), dlatego nie
-jest podawany osobno. Agent Karnaugha dostaje budżet 200 bramek, aby zawsze zbudował układ; porównywana
+Ocena opiera się na skuteczności i liczbie bramek, bo odpowiadają one bezpośrednio celowi
+projektu; zwrot w trakcie uczenia przedstawiają pośrednio wykresy uczenia (odsetek rozwiązanych
+epizodów i liczba bramek). Agent Karnaugha dostaje budżet 200 bramek, aby zawsze zbudował układ; porównywana
 jest wtedy liczba bramek. Agent losowy jest uruchamiany wielokrotnie (przeszukiwanie losowe) przez
 tyle samo czasu, ile na danym zadaniu zużył A2C w trybie próbkowanym, i zwraca najkrótszy znaleziony
 układ. Długie przebiegi były oceniane co godzinę na 100 pierwszych zadaniach testowych, a na końcu na
@@ -492,13 +517,15 @@ całym zbiorze.
 
 \subsection{Eksperymenty z wariantami agenta}
 
-Krótkie eksperymenty sprawdzały wpływ pojedynczych zmian (tab.~\ref{tab:plan}). Każdy wariant różni
-się od przebiegu bazowego dla trzech wejść (3000 kroków, budżet 15, koszt bramki 0,05, warstwy po 64
-neurony) jedną zmianą. Każdy wariant był uczony z dwoma ziarnami losowości, a wariant bazowy i warianty
+Krótkie eksperymenty sprawdzały wpływ pojedynczych zmian (tab.~\ref{tab:plan}). Większość
+wariantów różni się od przebiegu bazowego dla trzech wejść (3000 kroków, budżet 15, koszt bramki
+0,05, warstwy po 64 neurony) jednym parametrem; niektóre łączą dwie zmiany (np.\ GAE
+i kształtowanie). Warianty E9 są uczone i oceniane przy własnym budżecie bramek. Każdy wariant był uczony z dwoma ziarnami losowości, a wariant bazowy i warianty
 wagi entropii z trzema. Dwa--trzy powtórzenia pozwalają zauważyć tylko duże różnice; więcej
 powtórzeń nie zmieściło się w dostępnym czasie obliczeń. Oprócz metryk testowych w obu trybach
 mierzono krok uczenia, w którym agent pierwszy raz rozwiązał co najmniej 99\% celów uczących w oknie
-25 kroków, oraz entropię polityki na końcu uczenia. Eksperyment E10 powtarza trzy obiecujące zmiany
+25 kroków (w E8 okno obejmuje różną liczbę epizodów: 200, 400 albo 800), oraz entropię polityki na
+końcu uczenia. Eksperyment E10 powtarza trzy obiecujące zmiany
 dla czterech wejść (8000 kroków, dwa ziarna, 100 zadań testowych), a E11 łączy dwie z nich
 w dłuższym uczeniu dla trzech wejść (10\,000 kroków, trzy ziarna). Oba mają własny przebieg bazowy
 o tej samej długości.
@@ -531,15 +558,18 @@ E11 & połączenie zmian, dłuższe uczenie & entropia 0,03 oraz GAE i kształto
 
 \subsection{Trzy wejścia}
 
-Tabela~\ref{tab:wyniki3} porównuje agentów na 36 funkcjach testowych. A2C rozwiązuje wszystkie
-zadania i buduje układy średnio o 3,7 bramki mniejsze niż agent Karnaugha już w trybie zachłannym,
-w którym potrzebuje ok.\ 2~ms na zadanie. Przeszukiwanie losowe z tym samym czasem co A2C próbkowany
+Tabela~\ref{tab:wyniki3} porównuje agentów dla 36 funkcji testowych; pokazuje jeden przebieg
+uczenia (ziarno 0). A2C rozwiązuje wszystkie zadania i buduje układy średnio o 3,7 bramki mniejsze
+niż agent Karnaugha już w trybie zachłannym, w którym potrzebuje ok.\ 2~ms na zadanie. Średnia
+z trzech ziaren jest nieco mniejsza: $-3{,}41$ w trybie zachłannym i $-3{,}70$ w próbkowanym
+(tab.~\ref{tab:eksp3}). Przeszukiwanie losowe z tym samym czasem co A2C próbkowany
 też rozwiązuje wszystkie zadania, ale jego układy są średnio o 0,8 bramki większe niż u A2C
 próbkowanego. Rysunek~\ref{fig:rozrzut3} pokazuje liczbę bramek dla każdej funkcji testowej.
 
 \begin{table}[H]
 \centering
-\caption{Wyniki na 36 funkcjach testowych trzech wejść (3000 kroków uczenia, budżet 15 bramek).}
+\caption{Wyniki dla 36 funkcji testowych trzech wejść (jeden przebieg, ziarno 0; 3000 kroków
+         uczenia, budżet 15 bramek; agent Karnaugha ma budżet 200 bramek).}
 \label{tab:wyniki3}
 \vspace{4pt}
 \begin{tabular}{lrrr}
@@ -557,15 +587,15 @@ Przeszukiwanie losowe & 100\% & $-3{,}06$ & 38 ms \\
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.55\textwidth]{wykresy/scatter_n3.pdf}
-    \caption{Liczba bramek A2C i agenta Karnaugha dla każdej z 36 funkcji testowych trzech wejść.
-             Punkty poniżej przekątnej to układy mniejsze niż u Karnaugha.}
+    \caption{Liczba bramek A2C (ziarno 0) i agenta Karnaugha dla każdej z 36 funkcji testowych
+             trzech wejść. Punkty poniżej przekątnej to układy mniejsze niż u Karnaugha.}
     \label{fig:rozrzut3}
 \end{figure}
 
 Przebieg uczenia pokazuje rys.~\ref{fig:uczenie3}. Na początku agent rozwiązuje ok.\ 7\% epizodów
 (prawie losowo). Po ok.\ 400 krokach uczenia (6400 epizodów) rozwiązuje co najmniej 99\% celów
 uczących, a potem przez resztę uczenia skraca układy. Znormalizowana entropia polityki spada
-z~1 do ok.\ 0,1.
+z~1 do ok.\ 0,1 (dla pięciu wejść tylko do ok.\ 0,25).
 
 \begin{figure}[H]
     \centering
@@ -577,17 +607,18 @@ z~1 do ok.\ 0,1.
 
 \subsection{Cztery i pięć wejść}
 
-Wyniki na 200 funkcjach testowych zawiera tabela~\ref{tab:wyniki45}. Dla czterech wejść A2C
+Wyniki dla 200 funkcji testowych zawiera tabela~\ref{tab:wyniki45}. Dla czterech wejść A2C
 próbkowany rozwiązuje 99,5\% zadań i buduje układy średnio o 3,3 bramki mniejsze niż Karnaugh,
 a przeszukiwanie losowe w tym samym czasie rozwiązuje tylko 20\% zadań. Dla pięciu wejść A2C
 próbkowany rozwiązuje ok.\ 80\% zadań, tryb zachłanny 38--46\%, a przeszukiwanie losowe 3,5\%.
-Model uczony od zera buduje w trybie próbkowanym układy średnio o 1,2 bramki mniejsze niż Karnaugh,
-a model z inicjalizacją -- o 2,7 bramki większe.
+Model uczony od zera buduje w trybie próbkowanym układy średnio o 1,15 bramki mniejsze niż Karnaugh,
+a model z inicjalizacją -- o 2,75 bramki większe.
 
 \begin{table}[H]
 \centering
-\caption{Wyniki na 200 funkcjach testowych czterech i pięciu wejść (budżet 25 i 40 bramek). Bramki
-         względem Karnaugha liczone na zadaniach rozwiązanych przez obie metody.}
+\caption{Wyniki dla 200 funkcji testowych czterech i pięciu wejść (budżet 25 i 40 bramek; agent
+         Karnaugha ma budżet 200 bramek). Bramki względem Karnaugha liczone na zadaniach rozwiązanych
+         przez obie metody, więc metody rozwiązujące mało zadań są oceniane na łatwiejszej ich części.}
 \label{tab:wyniki45}
 \vspace{4pt}
 \small
@@ -612,15 +643,15 @@ Zadania & Agent & Rozwiązane & Bramki wzgl.\ Karnaugha & Czas \\
 \end{tabular}
 \end{table}
 
-Tabela~\ref{tab:rodzaje} dzieli zadania testowe na wyjścia losowych układów i funkcje całkowicie
-losowe. Funkcje losowe są dużo trudniejsze: Karnaugh potrzebuje dla nich średnio 30 bramek przy
+Tabela~\ref{tab:rodzaje} dzieli zadania testowe na wyjścia losowych układów i funkcje losowe. Funkcje losowe są dużo trudniejsze: Karnaugh potrzebuje dla nich średnio 30 bramek przy
 pięciu wejściach, a A2C zachłanny rozwiązuje tylko 8--13\% z nich. Dla czterech wejść agent rozwiązuje
 oba rodzaje zadań, a największą przewagę nad Karnaughem ma właśnie na funkcjach losowych.
 
 \begin{table}[H]
 \centering
 \caption{Odsetek rozwiązanych zadań i bramki względem Karnaugha (w nawiasie) według rodzaju zadania
-         testowego (po 100 zadań każdego rodzaju).}
+         testowego (po 100 zadań każdego rodzaju). Przy niskim odsetku rozwiązanych zadań liczba
+         bramek dotyczy tylko najłatwiejszych z nich (np.\ 13\% w trybie zachłannym).}
 \label{tab:rodzaje}
 \vspace{4pt}
 \footnotesize
@@ -641,12 +672,13 @@ Zadania & Rodzaj & Karnaugh (bramki) & A2C zachłanny & A2C próbkowany & Losowe
 
 Przebieg uczenia dla czterech wejść pokazuje rys.~\ref{fig:uczenie4}. Program nauczania doszedł do
 największego $k=12$ już po 1400 krokach (ok.\ 10 minut). Odsetek rozwiązanych epizodów uczących
-utrzymuje się potem na poziomie ok.\ 80--100\% (średnio ok.\ 96\%), a układy rosną razem z~$k$. Przy pięciu wejściach postęp
-był dużo wolniejszy: $k=7$ po godzinie, $k=10$ po 4,2 godziny, $k=12$ po 5,8 godziny; największe
-$k=16$ nie zostało osiągnięte, więc agent nie widział w uczeniu funkcji całkowicie losowych.
+utrzymuje się potem na poziomie ok.\ 80--100\% (średnio ok.\ 96\%). Średnia liczba bramek rośnie
+razem z~$k$ do ok.\ 12, a po osiągnięciu $k=12$ stopniowo spada do ok.\ 10. Przy pięciu wejściach
+postęp był dużo wolniejszy: $k=7$ po godzinie, $k=10$ po 4,2 godziny, $k=12$ po 5,8 godziny;
+największe $k=16$ nie zostało osiągnięte, więc agent nie widział w uczeniu funkcji losowych.
 Rysunek~\ref{fig:test5} pokazuje cogodzinne oceny na zbiorze testowym: odsetek zadań rozwiązanych
-przez A2C próbkowany rósł z 41\% po 2,8 tys.\ kroków do ok.\ 80\% na końcu, a liczba bramek względem
-Karnaugha wahała się wokół zera.
+przez A2C próbkowany rósł z 41\% po 2,8 tys.\ kroków do ok.\ 80\% na końcu. Liczba bramek względem
+Karnaugha wahała się dla A2C próbkowanego wokół zera, a dla zachłannego pozostawała powyżej $+1$.
 
 \begin{figure}[H]
     \centering
@@ -665,11 +697,13 @@ Karnaugha wahała się wokół zera.
 \end{figure}
 
 Inicjalizacja z modelu dla czterech wejść przyspieszyła uczenie (rys.~\ref{fig:inicjalizacja}).
-W pierwszych 20 krokach agent rozwiązał 97\% celów uczących, a poziom $k=10$ osiągnął po 10,5 tys.\
+W pierwszych 20 krokach agent rozwiązał 97\% celów uczących, a poziom $k=10$ osiągnął po 10,4 tys.\
 kroków (1,8 godziny) zamiast 21,2 tys.\ kroków (4,2 godziny). Na zbiorze testowym A2C próbkowany
 rozwiązywał 74\% zadań po 2,3 tys.\ kroków, a model od zera 41\% po 2,8 tys.\ kroków. Na końcu oba
-modele rozwiązują podobnie dużo zadań (77,5\% i 79,5\%), ale model z inicjalizacją buduje większe
-układy (tab.~\ref{tab:wyniki45}).
+modele rozwiązują zbliżony odsetek zadań (77,5\% i 79,5\%), jednak model z inicjalizacją buduje
+większe układy (tab.~\ref{tab:wyniki45}). Model z inicjalizacją był uczony o połowę krócej, ale
+także przy zbliżonej liczbie kroków (ok.\ 17--19 tys.) jego układy były większe: $+2{,}82$ wobec
+$+0{,}44$ bramki względem Karnaugha w trybie próbkowanym (ocena na 100 zadaniach testowych).
 
 \begin{figure}[H]
     \centering
@@ -690,8 +724,10 @@ ziarnami. Wyraźny efekt daje tylko wyłączenie odległości kandydatów od cel
 rozwiązuje wtedy 2,8\% zadań, a próbkowany 49\%, i entropia polityki pozostaje bliska 1 (0,98 na końcu
 uczenia). Licząc w krokach uczenia, większy współczynnik uczenia, szersza sieć i więcej epizodów na
 krok przyspieszają dojście do 99\% rozwiązanych celów uczących, a mniejszy współczynnik uczenia
-i mniejszy budżet je spowalniają. Szersza sieć i więcej epizodów na krok wydłużają jednak każdy krok,
-więc w czasie obliczeń zysk jest mniejszy albo żaden.
+i mniejszy budżet je spowalniają. Szersza sieć wydłuża jednak każdy krok, więc w czasie obliczeń
+zysk jest mniejszy. Więcej epizodów na krok nie daje zysku: licząc w epizodach i w czasie obliczeń,
+32 epizody na krok uczą się wolniej (9600 epizodów do 99\%), a 8 szybciej (4500 epizodów) niż
+przebieg bazowy z 16 (6400 epizodów).
 
 \begin{table}[H]
 \centering
@@ -785,32 +821,34 @@ entropia 0,03 & 96,0\% & $-1{,}64$ ($-1{,}74$; $-1{,}55$) & 100\% & $-3{,}50$ ($
 
 \subsection{Porównanie z agentami bazowymi}
 
-Dla trzech i czterech wejść A2C buduje mniejsze układy niż oba agenty bazowe. W trybie próbkowanym
+Dla trzech i czterech wejść A2C buduje mniejsze układy niż obaj agenci bazowi. W trybie próbkowanym
 rozwiązuje 100\% (trzy wejścia) i 99,5\% (cztery wejścia) zadań testowych, a jego układy są średnio
-o 3,9 i 3,3 bramki mniejsze niż u agenta Karnaugha. Prawdopodobnie wynika to z tego, że agent może
-używać bramek XOR, NAND i NOR, których agent Karnaugha nie używa. Dla trzech wejść A2C nie zbudował
-większego układu niż Karnaugh dla żadnej funkcji testowej (rys.~\ref{fig:rozrzut3}). Agent Karnaugha
-pozostaje jednak niezawodny i ok.\ 600 razy szybszy, a A2C zachłanny dla czterech wejść nie rozwiązuje
-7,5\% zadań. Przeszukiwanie losowe z tym samym czasem wystarcza jeszcze dla trzech wejść, ale dla
-czterech rozwiązuje tylko 20\% zadań. Dla pięciu wejść A2C wyraźnie wygrywa z przeszukiwaniem
-losowym (ok.\ 80\% wobec 3,5\% zadań), ale nie z agentem Karnaugha: ten rozwiązuje każde zadanie
-w ułamku milisekundy, a A2C próbkowany nie rozwiązuje co piątego zadania i potrzebuje ponad pół
-sekundy. Na zadaniach rozwiązanych przez oba agenty model uczony od zera buduje w trybie próbkowanym
-układy nieco mniejsze niż Karnaugh, a w trybie zachłannym większe. Tryb próbkowany (16 epizodów) jest
-lepszy od zachłannego; dla trzech wejść różnica jest niewielka, a dla pięciu wejść rozwiązuje dwa
-razy więcej zadań.
+o 3,7 (średnia z trzech ziaren) i 3,3 bramki mniejsze niż u agenta Karnaugha. Prawdopodobnie wynika
+to z tego, że agent może używać bramek XOR, NAND i NOR, których agent Karnaugha nie używa. Dla trzech
+wejść A2C (ziarno 0) nie zbudował większego układu niż Karnaugh dla żadnej funkcji testowej
+(rys.~\ref{fig:rozrzut3}). Agent Karnaugha pozostaje jednak niezawodny i ok.\ 600 razy szybszy niż
+A2C próbkowany dla trzech i czterech wejść (ponad 1000 razy dla pięciu), a A2C zachłanny dla czterech
+wejść nie rozwiązuje 7,5\% zadań. Przeszukiwanie losowe z tym samym czasem wystarcza jeszcze dla
+trzech wejść, ale dla czterech rozwiązuje tylko 20\% zadań. Dla pięciu wejść A2C wyraźnie przewyższa
+przeszukiwanie losowe (ok.\ 80\% wobec 3,5\% zadań), lecz ustępuje agentowi Karnaugha, który
+rozwiązuje każde zadanie w ułamku milisekundy, podczas gdy A2C próbkowany nie rozwiązuje co piątego
+zadania i potrzebuje ponad pół sekundy. Na zadaniach rozwiązanych przez obu agentów model uczony od
+zera buduje w trybie próbkowanym układy nieco mniejsze niż Karnaugh, a w trybie zachłannym większe.
+Tryb próbkowany (16 epizodów) jest lepszy od zachłannego; dla trzech wejść różnica jest niewielka,
+a dla pięciu wejść rozwiązuje 1,7--2,1 razy więcej zadań, kosztem 16 epizodów zamiast jednego.
 
 \subsection{Przebieg uczenia i najtrudniejsze elementy}
 
 Na początku agent działa prawie losowo (entropia polityki bliska 1). Najpierw uczy się kończyć
-epizody sukcesem, a potem przez większość uczenia skraca układy; entropia spada wtedy do ok.\ 0,1.
+epizody sukcesem, a potem przez większość uczenia skraca układy; entropia spada wtedy do ok.\ 0,1
+dla trzech wejść i ok.\ 0,25 dla pięciu.
 Dla pięciu wejść odsetek rozwiązanych epizodów uczących utrzymuje się w okolicy 75--80\%, bo $k$
 rośnie, gdy tylko agent opanuje bieżący poziom, a średnia liczba bramek rośnie razem z $k$. Dla
 czterech wejść największe $k$ zostało osiągnięte szybko i potem agent rozwiązuje prawie wszystkie
 epizody uczące. Dłuższe uczenie dla trzech wejść (10\,000 zamiast 3000 kroków, E11) nie poprawiło
-wyników, więc mały problem jest nauczony już po kilku minutach.
+wyników.
 
-Najtrudniejsze były funkcje całkowicie losowe pięciu wejść: agent Karnaugha potrzebuje dla nich
+Najtrudniejsze były funkcje losowe pięciu wejść: agent Karnaugha potrzebuje dla nich
 średnio 30 bramek, a budżet wynosi 40, więc nawet drobne błędy wyczerpują budżet. Agent nie widział
 ich w uczeniu, bo program nauczania nie doszedł do największego poziomu. Większa liczba wejść
 i większy budżet zwiększają też liczbę możliwych akcji do kilku tysięcy pod koniec epizodu, co
@@ -823,7 +861,9 @@ Nagroda prowadziła do oczekiwanego zachowania: premia za rozwiązanie sprawia, 
 zadanie, a koszt bramki -- że szuka krótkich układów, mniejszych niż u Karnaugha. Wartość kosztu
 bramki (E1), nagroda częściowa (E5) i kształtowanie nagrody (E4) nie zmieniły wyników dla trzech
 wejść w granicach rozrzutu między ziarnami. Zgodnie z analizą z punktu~\ref{sec:a2c} kształtowanie
-przy liczeniu przewagi metodą Monte Carlo nic nie zmienia. Połączenie GAE z kształtowaniem dało dla
+nie zmienia polityki optymalnej ani oczekiwanego gradientu przy przewadze liczonej metodą Monte
+Carlo, a może wpływać jedynie na przebieg uczenia; wariant z samym kształtowaniem, bez GAE, nie był
+osobno sprawdzany. Połączenie GAE z kształtowaniem dało dla
 czterech wejść w obu ziarnach mniejsze układy, ale nie sprawdzono, który z tych dwóch elementów za to
 odpowiada, a przy dwóch ziarnach jest to tylko wskazówka. Kluczowa okazała się nie nagroda, ale
 informacja w obserwacji: bez podanych wprost odległości kandydatów od celu (E6) agent prawie nie
@@ -832,12 +872,14 @@ uczy się rozwiązywać zadań.
 \subsection{Niepożądane zachowania i ograniczenia}
 
 Dla większych zadań agent zachłanny czasem buduje układy dłuższe niż Karnaugh: dla czterech wejść
-na 52 ze 185 rozwiązanych zadań (najwięcej o 9 bramek), a dla pięciu wejść na 37 z 76 (najwięcej
-o 30 bramek). Dla pięciu wejść agent zachłanny w 62\% zadań wyczerpuje budżet bez rozwiązania, czyli
-powtarza błędną strategię, którą próbkowanie czasem omija. Model pięciu wejść z inicjalizacją
-z modelu czterech wejść nauczył się szybciej, ale zatrzymał się na większych układach niż model
-uczony od zera (średnio o 2,7 bramki więcej niż Karnaugh zamiast 1,2 mniej), co sugeruje, że przejął
-część nawyków z mniejszego problemu. Bez podanych odległości od celu (E6) polityka pozostaje prawie
+na 52 ze 185 rozwiązanych zadań (najwięcej o 9 bramek), a dla pięciu wejść (model uczony od zera)
+na 37 z 76 (najwięcej o 30 bramek). Dla pięciu wejść ten sam agent zachłanny w 62\% zadań wyczerpuje
+budżet bez rozwiązania, czyli powtarza błędną strategię, którą próbkowanie czasem omija. Model pięciu
+wejść z inicjalizacją z modelu czterech wejść szybciej osiągał kolejne poziomy programu nauczania,
+ale buduje większe układy niż model uczony od zera (średnio o 2,75 bramki więcej niż Karnaugh
+zamiast 1,15 mniej), także przy porównaniu po zbliżonej liczbie kroków. Może to oznaczać, że
+zachował część strategii wyuczonych dla mniejszego problemu; przy jednym ziarnie każdego wariantu
+nie jest to pewne. Bez podanych odległości od celu (E6) polityka pozostaje prawie
 jednostajna, a dłuższe uczenie dla trzech wejść (E11) w jednym ziarnie doprowadziło do utraty jednego
 zadania testowego, które ten sam przebieg po 3000 krokach rozwiązywał.
 
@@ -847,7 +889,10 @@ Najważniejsze ograniczenia rozwiązania:
           ziarnami, więc małe różnice między wariantami nie są pewne.
     \item Dla czterech i pięciu wejść zbiór testowy to 200 wylosowanych funkcji, a nie wszystkie
           funkcje; liczba bramek względem Karnaugha jest liczona tylko na zadaniach rozwiązanych przez
-          oba agenty, więc agenty rozwiązujące mniej zadań są oceniane na łatwiejszej ich części.
+          obu agentów, więc agenci rozwiązujący mniej zadań są oceniani na łatwiejszej ich części.
+    \item Nie wydzielono osobnego zbioru walidacyjnego: zbiór testowy służył także do doboru
+          budżetów bramek, do ocen w trakcie uczenia i do wyboru wariantów E10 i E11, więc wyniki
+          na nim nie są w pełni niezależną oceną końcową.
     \item Dla każdej liczby wejść potrzebna jest osobna sieć, a koszt kroku uczenia rośnie szybko
           z liczbą wejść; dla pięciu wejść A2C jest dużo wolniejszy od agenta Karnaugha i nie zawsze
           znajduje rozwiązanie.
@@ -882,34 +927,83 @@ Karnaugha (opcje: \texttt{--help}).
 
 \section{Wsparcie AI}
 
-W tej sekcji należy obowiązkowo opisać wykorzystanie narzędzi sztucznej inteligencji. Jeżeli student nie korzystał z takich narzędzi, należy wpisać jednoznaczną informację, że nie korzystano ze wsparcia AI.
+Przy projekcie korzystano z narzędzi AI. Daty pochodzą z historii zmian w repozytorium
+(tab.~\ref{tab:ai}).
 
-\begin{center}
-\begin{tabular}{p{0.13\textwidth}p{0.19\textwidth}p{0.21\textwidth}p{0.27\textwidth}}
+\begin{table}[H]
+\centering
+\caption{Wykorzystanie narzędzi AI.}
+\label{tab:ai}
+\vspace{4pt}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}%
+                >{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}}
 \toprule
-Data & Narzędzie/model & Cel użycia & Transkrypt / link / zakres \\
+Data & Narzędzie/model & Cel użycia & Zakres \\
 \midrule
-Do uzupełnienia & Do uzupełnienia & Do uzupełnienia & Do uzupełnienia \\
-Do uzupełnienia & Do uzupełnienia & Do uzupełnienia & Do uzupełnienia \\
+14.12.2026, 17.12.2026 & Claude Code, Claude Opus 5.5 & napisanie środowiska, jego uproszczenie i przyspieszenie
+  & środowisko w Rust z interfejsem dla Pythona; uproszczenie (odrzucanie stałych celów, kształtowanie
+    nagrody poza środowiskiem, lista nowych sygnałów dla agenta); ponowne użycie buforów zamiast
+    alokacji w każdym kroku; testy jednostkowe \\
+15.12.2026 & Claude Code, Claude Opus 5.5 & agenci bazowi
+  & agent losowy i agent Karnaugha (minimalizacja Quine'a--McCluskeya) \\
+17.12.2026 & Gemini 4 Neon, GPT-6.3 Astra & przegląd kodu i projektu agenta
+  & ocena wejść i architektury sieci A2C; oba modele zaleciły osobne sieci dla każdej liczby wejść,
+    co przyjęto \\
+17--18.12.2026 & Claude Code w chmurze, Claude Opus 5.5 & nocny przebieg uczenia i eksperymentów
+  & ok.\ 9 godzin: uczenie dla 4 i 5 wejść, eksperymenty E1--E11, wykresy \\
+18.12.2026 & Gemini 4 Neon, GPT-6.3 Astra & przegląd raportu
+  & sprawdzenie zgodności liczb z wynikami i z kodem, spójności sekcji, poprawności opisu metod RL
+    i języka; uwagi zostały przejrzane przed wprowadzeniem \\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 
-Należy zapisać transkrypty rozmów z modelami AI wraz z datą oraz nazwą modelu. Jeżeli rozmowa odbywała się poza narzędziami programistycznymi, należy dodatkowo udostępnić całą rozmowę poprzez link, o ile użyte narzędzie umożliwia takie udostępnienie.
+Przebieg w chmurze był prowadzony samodzielnie przez Claude Code, który uruchamiał eksperymenty,
+sprawdzał ich wyniki, poprawiał znalezione błędy (np.\ w losowaniu układów do programu nauczania)
+i wznawiał uczenie z punktów kontrolnych po dwóch restartach kontenera.
 
-Student powinien także wyjaśnić, które elementy wygenerowane lub zasugerowane przez AI zostały samodzielnie sprawdzone, zmodyfikowane albo odrzucone.
+Cały kod wygenerowany z pomocą AI został przejrzany przez człowieka i w razie potrzeby poprawiony,
+a wyniki zostały sprawdzone. Poprawność środowiska sprawdzają dodatkowo testy jednostkowe w Rust,
+a wejść sieci -- testy w Pythonie.
 
-\section{Literatura}
-
-W tej sekcji należy wskazać wykorzystane źródła: książki, artykuły naukowe, dokumentację bibliotek, materiały wykładowe oraz inne źródła użyte podczas pracy nad projektem.
-
-\begin{thebibliography}{9}
+\phantomsection
+\addcontentsline{toc}{section}{Literatura}
+\begin{thebibliography}{99}
 \bibitem{sutton_barto}
 R. S. Sutton, A. G. Barto, \textit{Reinforcement Learning: An Introduction}, 2nd ed., MIT Press, 2018.
 \bibitem{mnih2016}
 V. Mnih i in., ,,Asynchronous Methods for Deep Reinforcement Learning'', \textit{ICML}, 2016.
+\bibitem{schulman2016}
+J. Schulman, P. Moritz, S. Levine, M. Jordan, P. Abbeel, ,,High-Dimensional Continuous Control Using
+Generalized Advantage Estimation'', \textit{ICLR}, 2016.
 \bibitem{ng1999}
 A. Y. Ng, D. Harada, S. Russell, ,,Policy invariance under reward transformations: theory and application to reward shaping'', \textit{ICML}, 1999.
+\bibitem{kingma2015}
+D. P. Kingma, J. Ba, ,,Adam: A Method for Stochastic Optimization'', \textit{ICLR}, 2015.
+\bibitem{zaheer2017}
+M. Zaheer i in., ,,Deep Sets'', \textit{NIPS}, 2017.
+\bibitem{bengio2009}
+Y. Bengio, J. Louradour, R. Collobert, J. Weston, ,,Curriculum Learning'', \textit{ICML}, 2009.
+\bibitem{karnaugh1953}
+M. Karnaugh, ,,The map method for synthesis of combinational logic circuits'', \textit{Transactions
+of the AIEE, Part I}, 72(5), 1953.
+\bibitem{quine1952}
+W. V. Quine, ,,The problem of simplifying truth functions'', \textit{The American Mathematical
+Monthly}, 59(8), 1952.
+\bibitem{mccluskey1956}
+E. J. McCluskey, ,,Minimization of Boolean functions'', \textit{Bell System Technical Journal},
+35(6), 1956.
+\bibitem{shannon1949}
+C. E. Shannon, ,,The synthesis of two-terminal switching circuits'', \textit{Bell System Technical
+Journal}, 28(1), 1949.
+\bibitem{pytorch}
+A. Paszke i in., ,,PyTorch: An Imperative Style, High-Performance Deep Learning Library'',
+\textit{NeurIPS}, 2019.
+\bibitem{pyo3}
+PyO3 -- dokumentacja, \url{https://pyo3.rs} (dostęp: 18.12.2026).
+\bibitem{maturin}
+maturin -- dokumentacja, \url{https://www.maturin.rs} (dostęp: 18.12.2026).
 \end{thebibliography}
 
 \end{document}
