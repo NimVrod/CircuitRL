@@ -1,0 +1,16 @@
+warm start from results/runs/main_n4/checkpoint.pt (update 43700)
+update 17: curriculum k raised to 3
+update    20 | sampled: solved  97%, mean gates  3.9 | greedy on 20 train targets: solved  65%, mean gates  8.8 | entropy 0.15, value loss 0.768 | k 3 |     2 s
+update 39: curriculum k raised to 4
+update    40 | sampled: solved  92%, mean gates  5.0 | greedy on 20 train targets: solved  60%, mean gates  8.7 | entropy 0.19, value loss 0.795 | k 4 |     7 s
+update 59: curriculum k raised to 5
+update    60 | sampled: solved  91%, mean gates  6.6 | greedy on 20 train targets: solved  65%, mean gates  9.2 | entropy 0.20, value loss 0.704 | k 5 |    13 s
+update    80 | sampled: solved  86%, mean gates  8.7 | greedy on 20 train targets: solved  70%, mean gates  8.9 | entropy 0.21, value loss 0.817 | k 5 |    23 s
+update 81: curriculum k raised to 6
+update   100 | sampled: solved  81%, mean gates  9.4 | greedy on 20 train targets: solved  65%, mean gates  6.8 | entropy 0.22, value loss 0.820 | k 6 |    34 s
+update   120 | sampled: solved  74%, mean gates  8.8 | greedy on 20 train targets: solved  65%, mean gates  7.5 | entropy 0.23, value loss 0.884 | k 6 |    47 s
+update   140 | sampled: solved  79%, mean gates  8.5 | greedy on 20 train targets: solved  65%, mean gates  8.4 | entropy 0.21, value loss 0.845 | k 6 |    57 s
+update   160 | sampled: solved  79%, mean gates  8.7 | greedy on 20 train targets: solved  65%, mean gates  8.2 | entropy 0.22, value loss 0.837 | k 6 |    66 s
+update   180 | sampled: solved  80%, mean gates  8.9 | greedy on 20 train targets: solved  65%, mean gates  7.1 | entropy 0.21, value loss 0.832 | k 6 |    74 s
+update   200 | sampled: solved  85%, mean gates  8.3 | greedy on 20 train targets: solved  60%, mean gates  7.1 | entropy 0.21, value loss 0.792 | k 6 |    81 s
+update   220 | sampled: solved  83%, mean gates  8.9 | greedy on 20 train targets: solved  65%, mean gates  8.4 | entropy 0.19, value loss 0.799 | k 6 |    90 s

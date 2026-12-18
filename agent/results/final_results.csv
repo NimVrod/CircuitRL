@@ -1,0 +1,9 @@
+run,n_in,update,method,n_targets,solved_pct,gates_vs_karnaugh,ms_per_target
+n3_baseline_s0,3,3000,Karnaugh,36,100.0,0.0,0.06
+n3_baseline_s0,3,3000,A2C greedy,36,100.0,-3.694,2.11
+n3_baseline_s0,3,3000,A2C sampled,36,100.0,-3.861,37.25
+n3_baseline_s0,3,3000,random search,36,100.0,-3.056,37.81
+main_n4,4,43700,Karnaugh,200,100.0,0.0,0.2
+main_n4,4,43700,A2C greedy,200,92.5,-2.238,7.79
+main_n4,4,43700,A2C sampled,200,99.5,-3.266,119.44
+main_n4,4,43700,random search,200,20.0,3.7,119.88
