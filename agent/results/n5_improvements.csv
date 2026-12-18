@@ -73,3 +73,30 @@ main_n5_scratch_pruned_64samples,5,35122,Karnaugh,200,100.0,0.0,0.62
 main_n5_scratch_pruned_64samples,5,35122,A2C greedy,200,38.0,-3.75,39.43
 main_n5_scratch_pruned_64samples,5,35122,A2C sampled,200,89.5,-7.335,2399.95
 main_n5_scratch_pruned_64samples,5,35122,random search,200,8.5,-5.059,2400.51
+planner_n3model_davio_n4_pruned,4,,Karnaugh,200,100.0,0.0,0.14
+planner_n3model_davio_n4_pruned,4,,decomposition planned,200,100.0,-7.145,5.6
+planner_n3model_davio_n4_pruned,4,,random search,200,1.0,1.5,5.95
+n5_cont_default_pruned,5,5574,Karnaugh,200,100.0,0.0,0.55
+n5_cont_default_pruned,5,5574,A2C greedy,200,47.0,-3.989,31.05
+n5_cont_default_pruned,5,5574,A2C sampled,200,86.0,-6.506,524.79
+n5_cont_default_pruned,5,5574,random search,200,3.0,-7.5,525.18
+n5_cont_gae_shaping_uniform,5,4802,Karnaugh,200,100.0,0.0,0.54
+n5_cont_gae_shaping_uniform,5,4802,A2C greedy,200,44.5,0.303,33.16
+n5_cont_gae_shaping_uniform,5,4802,A2C sampled,200,85.0,-1.694,537.07
+n5_cont_gae_shaping_uniform,5,4802,random search,200,3.0,17.667,537.5
+n5_cont_default,5,5574,Karnaugh,200,100.0,0.0,0.55
+n5_cont_default,5,5574,A2C greedy,200,47.0,0.426,32.88
+n5_cont_default,5,5574,A2C sampled,200,86.0,-0.767,560.42
+n5_cont_default,5,5574,random search,200,3.5,7.286,560.86
+n5_cont_gae_shaping,5,6019,Karnaugh,200,100.0,0.0,0.56
+n5_cont_gae_shaping,5,6019,A2C greedy,200,46.0,0.37,33.74
+n5_cont_gae_shaping,5,6019,A2C sampled,200,83.5,-1.257,570.85
+n5_cont_gae_shaping,5,6019,random search,200,2.0,8.25,571.27
+n5_cont_gae_shaping_uniform_pruned,5,4802,Karnaugh,200,100.0,0.0,0.51
+n5_cont_gae_shaping_uniform_pruned,5,4802,A2C greedy,200,44.5,-3.933,31.8
+n5_cont_gae_shaping_uniform_pruned,5,4802,A2C sampled,200,85.0,-6.876,526.96
+n5_cont_gae_shaping_uniform_pruned,5,4802,random search,200,3.5,-5.429,527.38
+n5_cont_gae_shaping_pruned,5,6019,Karnaugh,200,100.0,0.0,0.53
+n5_cont_gae_shaping_pruned,5,6019,A2C greedy,200,46.0,-4.054,32.69
+n5_cont_gae_shaping_pruned,5,6019,A2C sampled,200,83.5,-6.916,552.14
+n5_cont_gae_shaping_pruned,5,6019,random search,200,4.5,-2.889,552.52

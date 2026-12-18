@@ -68,7 +68,8 @@ them (an upper bound of the optimum).
 ## 4 and 6 inputs
 
 4 inputs (200 test targets): A2C 4-in sampled 99.5% −3.27 (pruned −4.63); Shannon tree −4.89; Shannon/Davio tree
-−6.26; 1 level + 3-input A2C −6.41; with Davio −7.12; pruned **−7.25** (100%, 71 ms). Splitting down to the 3-input
+−6.26; 1 level + 3-input A2C −6.41; with Davio −7.12; pruned **−7.25** (100%, 71 ms); the planner, pruned, −7.14 in
+6 ms. Splitting down to the 3-input
 policy beats the 4-input policy that trained 3.5 h.
 
 6 inputs (new set `test_targets_n6.json`: 100 targets, circuits of 3–16 gates and uniform functions; no 6-input model
@@ -92,12 +93,27 @@ leaves **−25.84** (112 ms); with 4- and 3-input A2C −25.91 (672 ms).
 - Adding the 4-input model to the planner next to the 3-input one: no change at 5 inputs (−11.15 on 20 targets
   either way), +0.07 at 6.
 
-CONTINUED_TRAINING_PLACEHOLDER
+## More training of the 5-input A2C
+
+Three runs continued `main_n5_scratch` (35k updates) for 2 h each with a new optimizer, curriculum k from 12 to 16
+(the overnight run had reached k = 12 and never 16), on the same machine while the decomposition runs went on.
+
+| run | extra updates | k reached | greedy | sampled 16 | sampled 16, pruned | uniform functions solved (sampled) |
+|---|---|---|---|---|---|---|
+| overnight `main_n5_scratch` | 0 | 12 | 38.0% / +1.75 | 79.5% / −1.15 | 79.5% / −6.66 | 62% |
+| `n5_cont_default` | 5574 | 14 | 47.0% / +0.43 | **86.0%** / −0.77 | 86.0% / −6.51 | 74% |
+| `n5_cont_gae_shaping` (GAE λ 0.95 + shaping) | 6019 | 12 | 46.0% / +0.37 | 83.5% / −1.26 | 83.5% / −6.92 | 71% |
+| `n5_cont_gae_shaping_uniform` (+ 20% uniform from k 12) | 4802 | 12 | 44.5% / +0.30 | 85.0% / −1.69 | 85.0% / −6.88 | 74% |
+
+(cells: solved / gates vs K on the solved targets.) Two more hours of training raise the solve rate by 4–6.5 points
+(mostly on uniform functions: 62% → 71–74%) and the gate counts barely move; one run each, so the differences between
+the three variants are within noise. At this pace the 5-input agent would need many more hours to reach 100%.
 
 ## Conclusions
 
-- The largest gain for 5 inputs is not more training of the 5-input policy but **reusing smaller policies through
-  decomposition**: 100% solved and −12.8 gates vs Karnaugh, against 79.5% and −1.15 for the 5-input agent. Per
+- The largest gain for 5 inputs is not more training of the 5-input policy (2 h more: 79.5% → 86% solved) but
+  **reusing smaller policies through decomposition**: 100% solved and −12.8 gates vs Karnaugh, against 79.5% and
+  −1.15 for the 5-input agent. Per
   target the decomposed circuits have ~9.5 gates on average against ~22 for Karnaugh.
 - **Davio splits** matter almost as much as the learned leaves: the plain Shannon tree gets −8.8, Shannon/Davio −11.0,
   and the 3-input policy at the leaves adds another ~1.5–1.8 gates. The learned policy contributes, but most of the
