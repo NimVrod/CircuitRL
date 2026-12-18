@@ -14,11 +14,13 @@
 
 | run | updates | final curriculum k | training time |
 |---|---|---|---|
-| main_n3_s0 | 3000 |  | 797 s (0.22 h) |
-| main_n3_s1 | 3000 |  | 807 s (0.22 h) |
-| main_n3_s2 | 3000 |  | 811 s (0.23 h) |
-| main_n4_s0 | 34314 | 12 | 12600 s (3.50 h) |
-| main_n4_s1 | 35140 | 12 | 12600 s (3.50 h) |
+| main_n3_s0 | 3000 | none (no curriculum) | 797 s (0.22 h) |
+| main_n3_s1 | 3000 | none (no curriculum) | 807 s (0.22 h) |
+| main_n3_s2 | 3000 | none (no curriculum) | 811 s (0.23 h) |
+| main_n4_s0 | 34314 | 12
+ | 12600 s (3.50 h) |
+| main_n4_s1 | 35140 | 12
+ | 12600 s (3.50 h) |
 
 ## Results
 
