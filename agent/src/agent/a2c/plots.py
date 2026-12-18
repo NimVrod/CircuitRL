@@ -51,6 +51,9 @@ SIZE_COLORS = {3: "#8c564b", 4: "#17becf", 5: "#d62728"}
 MAIN_RUN_LABELS = {"main_n5_scratch": "od zera", "main_n5_warm": "z inicjalizacją z modelu 4-wejściowego"}
 MAIN_RUN_COLORS = {"main_n5_scratch": "#d62728", "main_n5_warm": "#9467bd"}
 BASELINE_COLOR = "#7f7f7f"
+# Experiments that are compared with one of their own variants instead of the 3-input baseline run.
+OWN_BASELINE_VARIANTS = {"E10": "n4_default", "E11": "long_default"}
+VARIANT_PREFIXES = ("n4_", "long_")
 VARIANT_COLORS = ["#1f77b4", "#ff7f0e", "#2ca02c", "#9467bd", "#e377c2", "#8c564b", "#17becf", "#bcbd22"]
 
 LABEL_UPDATES = "Liczba kroków uczenia"
@@ -58,6 +61,11 @@ LABEL_SOLVED = "Odsetek rozwiązanych zadań [%]"
 LABEL_SOLVED_SHORT_PANEL = "Odsetek rozwiązanych\nzadań [%]"
 LABEL_GATES_VS_KARNAUGH = "Bramki względem Karnaugha"
 LABEL_GATES_VS_KARNAUGH_SHORT_PANEL = "Bramki względem\nKarnaugha"
+EXPERIMENT_BAR_PANELS = [
+    ("greedy_solved_pct", "A2C zachłanny:\nrozwiązane [%]"),
+    ("greedy_gates_vs_karnaugh", "A2C zachłanny:\nbramki wzgl. Karnaugha"),
+    ("sampled_gates_vs_karnaugh", "A2C próbkowany:\nbramki wzgl. Karnaugha"),
+]
 LABEL_MEAN_GATES = "Średnia liczba bramek\n(rozwiązane)"
 LABEL_ENTROPY = "Entropia polityki (znormalizowana)"
 LABEL_CURRICULUM = "Poziom programu nauczania k"
@@ -142,6 +150,8 @@ def variant_part_label(part: str) -> str:
 
 def variant_label(variant: str) -> str:
     """Short Polish label of an experiment variant, e.g. 'gae0.95+shaping' -> 'GAE λ=0,95 + kształtowanie'."""
+    for prefix in VARIANT_PREFIXES:
+        variant = variant.removeprefix(prefix)
     return " + ".join(variant_part_label(part) for part in variant.split("+") if part)
 
 
@@ -486,20 +496,32 @@ def baseline_experiment_rows(experiment_rows: list[Row]) -> list[Row]:
     return [row for row in experiment_rows if row.get("experiment") == "baseline"]
 
 
+def experiment_groups(experiment_rows: list[Row], experiment: str) -> list[tuple[str, list[Row], bool]]:
+    """(variant, rows, is_baseline) of one experiment, its baseline first.
+
+    E1-E9 are compared with the 3-input baseline run; experiments in OWN_BASELINE_VARIANTS
+    with their own baseline variant (e.g. E10 with n4_default)."""
+    variants = experiment_runs(experiment_rows, experiment)
+    own_baseline = OWN_BASELINE_VARIANTS.get(experiment)
+    if own_baseline is not None:
+        baseline_rows = variants.pop(own_baseline, [])
+    else:
+        baseline_rows = baseline_experiment_rows(experiment_rows)
+    groups = [(variant, rows, False) for variant, rows in variants.items()]
+    return ([("default", baseline_rows, True)] if baseline_rows else []) + groups
+
+
 def chart_experiment_bars(writer: ChartWriter, experiment_rows: list[Row], experiment: str) -> None:
     name = f"experiment_{experiment}"
-    variants = experiment_runs(experiment_rows, experiment)
-    baseline_rows = baseline_experiment_rows(experiment_rows)
-    groups = ([("default", baseline_rows)] if baseline_rows else []) + list(variants.items())
-    if not variants:
+    groups = experiment_groups(experiment_rows, experiment)
+    if not any(not is_baseline for _variant, _rows, is_baseline in groups):
         return skip(name)
-    height = max(2.4, 1.2 + 0.45 * len(groups))
-    figure, (solve_axes, gates_axes) = new_figure((4.8, height), columns=2, sharey=True)
+    height = max(2.4, 1.3 + 0.4 * len(groups))
+    figure, panels = new_figure((7.2, height), columns=len(EXPERIMENT_BAR_PANELS), sharey=True)
     positions = np.arange(len(groups))[::-1]
-    for panel, column_name in ((solve_axes, "greedy_solved_pct"), (gates_axes, "greedy_gates_vs_karnaugh")):
-        for position, (variant, rows) in zip(positions, groups):
+    for panel, (column_name, panel_label) in zip(panels, EXPERIMENT_BAR_PANELS):
+        for position, (_variant, rows, is_baseline) in zip(positions, groups):
             mean, lowest, highest = mean_and_range(rows, column_name)
-            is_baseline = rows is baseline_rows
             if math.isnan(mean):
                 continue
             panel.barh(position, mean, height=0.6, color=BASELINE_COLOR if is_baseline else METHOD_COLORS["A2C greedy"],
@@ -508,11 +530,14 @@ def chart_experiment_bars(writer: ChartWriter, experiment_rows: list[Row], exper
                        error_kw={"elinewidth": 0.9, "capsize": 2.5, "ecolor": "#333333"})
         panel.axvline(0, color="#333333", linewidth=0.8)
         panel.grid(axis="y", visible=False)
-    solve_axes.set_yticks(positions, [variant_label(variant) for variant, _rows in groups], fontsize=8)
-    solve_axes.set_xlabel(LABEL_SOLVED)
-    solve_axes.set_xlim(0, 105)
-    gates_axes.set_xlabel(LABEL_GATES_VS_KARNAUGH)
-    gates_axes.tick_params(axis="y", left=False)
+        panel.set_xlabel(panel_label)
+        if column_name.endswith("solved_pct"):
+            panel.set_xlim(0, 105)
+        else:
+            panel.margins(x=0.1)
+    panels[0].set_yticks(positions, [variant_label(variant) for variant, _rows, _is_baseline in groups], fontsize=8)
+    for panel in panels[1:]:
+        panel.tick_params(axis="y", left=False)
     writer.save(figure, name)
 
 
@@ -523,15 +548,20 @@ def experiment_training_logs(results_dir: Path, rows: list[Row]) -> list[list[Ro
 
 def chart_experiment_curves(writer: ChartWriter, results_dir: Path, experiment_rows: list[Row], experiment: str) -> None:
     name = f"experiment_{experiment}_curves"
+    groups = experiment_groups(experiment_rows, experiment)
     variant_logs = {variant: experiment_training_logs(results_dir, rows)
-                    for variant, rows in experiment_runs(experiment_rows, experiment).items()}
+                    for variant, rows, is_baseline in groups if not is_baseline}
     variant_logs = {variant: logs for variant, logs in variant_logs.items() if logs}
-    if not variant_logs:
+    baseline_logs: list[list[Row]] = []
+    for _variant, rows, is_baseline in groups:
+        if is_baseline:
+            baseline_logs = experiment_training_logs(results_dir, rows)
+    if not baseline_logs and experiment not in OWN_BASELINE_VARIANTS:
+        run, logs = main_run_logs(results_dir, 3)
+        baseline_logs = logs if run == "baseline" else []
+    # an experiment with its own baseline (e.g. the long E11 run) is drawn even before its other variants exist
+    if not variant_logs and not (experiment in OWN_BASELINE_VARIANTS and baseline_logs):
         return skip(name)
-    baseline_logs = experiment_training_logs(results_dir, baseline_experiment_rows(experiment_rows))
-    if not baseline_logs:
-        _run, baseline_logs = main_run_logs(results_dir, 3)
-        baseline_logs = baseline_logs if _run == "baseline" else []
     figure, (axes,) = new_figure()
     if baseline_logs:
         plot_band(axes, baseline_logs, "sampled_solve_rate", BASELINE_COLOR, "bazowy", scale=100, linestyle="--")
@@ -547,8 +577,8 @@ def chart_experiment_curves(writer: ChartWriter, results_dir: Path, experiment_r
 
 def chart_experiments_overview(writer: ChartWriter, experiment_rows: list[Row]) -> None:
     name = "experiments_overview"
-    experiments = sorted({row["experiment"] for row in experiment_rows if experiment_number(row.get("experiment", "")) > 0},
-                         key=experiment_number)
+    experiments = sorted({row["experiment"] for row in experiment_rows if experiment_number(row.get("experiment", "")) > 0
+                          and row["experiment"] not in OWN_BASELINE_VARIANTS}, key=experiment_number)
     bars: list[tuple[str, float, float, float]] = []
     for experiment in experiments:
         for variant, rows in experiment_runs(experiment_rows, experiment).items():

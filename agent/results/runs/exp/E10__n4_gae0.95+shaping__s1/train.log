@@ -325,3 +325,7 @@ update  7850 | sampled: solved  97%, mean gates 11.2 | greedy on 20 train target
 update  7875 | sampled: solved  98%, mean gates 11.2 | greedy on 20 train targets: solved 100%, mean gates  7.7 | entropy 0.21, value loss 0.045 | k 12 |  2154 s
 update  7900 | sampled: solved  97%, mean gates 10.6 | greedy on 20 train targets: solved 100%, mean gates  7.2 | entropy 0.20, value loss 0.072 | k 12 |  2159 s
 update  7925 | sampled: solved  96%, mean gates 11.1 | greedy on 20 train targets: solved  95%, mean gates  7.3 | entropy 0.21, value loss 0.078 | k 12 |  2165 s
+update  7950 | sampled: solved  99%, mean gates 11.1 | greedy on 20 train targets: solved  95%, mean gates  7.3 | entropy 0.21, value loss 0.044 | k 12 |  2170 s
+update  7975 | sampled: solved  98%, mean gates 10.3 | greedy on 20 train targets: solved 100%, mean gates  7.7 | entropy 0.21, value loss 0.048 | k 12 |  2176 s
+update  8000 | sampled: solved  98%, mean gates 10.9 | greedy on 20 train targets: solved 100%, mean gates  7.2 | entropy 0.21, value loss 0.053 | k 12 |  2184 s
+saved model to results/runs/exp/E10__n4_gae0.95+shaping__s1/checkpoint.pt
