@@ -13,7 +13,7 @@ import torch
 from crl_env import CircuitEnv
 
 from agent.a2c.curriculum import Curriculum, load_test_targets, random_circuit
-from agent.a2c.features import N_EXTRAS, observe
+from agent.a2c.features import observe
 from agent.a2c.model import ActorCritic
 from agent.a2c.targets import split_targets
 
@@ -186,9 +186,6 @@ def greedy_results(targets: list[int], model: ActorCritic, n_in: int, max_gates:
     return len(solved_gates) / len(targets), mean_gates
 
 
-MODEL_OPTIONS = ["hidden_size", "encoder_layers", "head_layers", "distance_extras"]
-
-
 def model_from_checkpoint(checkpoint: dict) -> ActorCritic:
     """Rebuilds the saved model; checkpoints without options are the default network."""
     options = checkpoint.get("options", {})
@@ -242,7 +239,7 @@ class LogWindow:
         self.episodes += episodes
         self.losses.append(losses)
 
-    def row(self) -> dict[str, float]:
+    def row(self) -> dict[str, float | int | str]:
         solved = [episode for episode in self.episodes if episode.solved]
         return {
             "sampled_solve_rate": len(solved) / max(1, len(self.episodes)),
@@ -294,7 +291,7 @@ def main() -> None:
     parser.add_argument("--curriculum", action="store_true",
                         help="train on random circuits of growing size k instead of a fixed target list")
     parser.add_argument("--curriculum-min-k", type=int, default=2)
-    parser.add_argument("--curriculum-max-k", type=int, help="default: 8 for 4 inputs, 12 for 5")
+    parser.add_argument("--curriculum-max-k", type=int, help="default: 12 for 4 inputs, 16 for 5")
     parser.add_argument("--test-targets", help="test set file; its groups are never trained on (curriculum)")
     parser.add_argument("--init-from", help="warm start from a model for one input less (widened)")
     parser.add_argument("--log-every", type=int, default=50)
@@ -322,7 +319,7 @@ def main() -> None:
             test_n_in, test_targets = load_test_targets(args.test_targets)
             assert test_n_in == n_in, f"test targets are for {test_n_in} inputs"
             held_out = {int(entry["canonical"], 16) for entry in test_targets}
-        curriculum = Curriculum(n_in, args.curriculum_min_k, args.curriculum_max_k or {4: 8, 5: 12}.get(n_in, 8),
+        curriculum = Curriculum(n_in, args.curriculum_min_k, args.curriculum_max_k or {4: 12, 5: 16}.get(n_in, 12),
                                 held_out)
         # fixed train targets for greedy progress logs: 20 random circuits of sizes spread over the whole range
         progress_rng = random.Random(args.seed + 1)

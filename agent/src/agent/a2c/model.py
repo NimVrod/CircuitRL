@@ -20,7 +20,6 @@ class ActorCritic(nn.Module):
         self.rows = rows
         self.distance_extras = distance_extras  # False: the candidate extras are set to 0
         # signal and target encoders: encoder_layers layers of hidden_size each
-        # (each network is built in full before the next, so the default sizes get the same initial weights as before)
         signal_layers: list[nn.Module] = [nn.Linear(rows, hidden_size), nn.ReLU()]
         for _ in range(encoder_layers - 1):
             signal_layers += [nn.Linear(hidden_size, hidden_size), nn.ReLU()]

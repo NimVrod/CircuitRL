@@ -16,22 +16,6 @@ pub enum Gate {
 pub const GATES: [Gate; 7] = [Gate::And, Gate::Or, Gate::Xor, Gate::Nand, Gate::Nor, Gate::Xnor, Gate::Not];
 
 impl Gate {
-    pub fn name(self) -> &'static str {
-        match self {
-            Gate::And => "AndGate",
-            Gate::Or => "OrGate",
-            Gate::Xor => "XorGate",
-            Gate::Nand => "NandGate",
-            Gate::Nor => "NorGate",
-            Gate::Xnor => "XnorGate",
-            Gate::Not => "NotGate",
-        }
-    }
-
-    pub fn from_name(name: &str) -> Option<Gate> {
-        GATES.iter().copied().find(|gate| gate.name() == name)
-    }
-
     pub fn apply(self, a: u64, b: u64, mask: u64) -> u64 {
         match self {
             Gate::And => a & b,
@@ -76,6 +60,9 @@ impl Env {
     pub fn new(n_in: usize, targets: Vec<u64>, max_gates: usize, gate_cost: f64, solve_bonus: f64) -> Result<Env, String> {
         if !(1..=6).contains(&n_in) {
             return Err(format!("n_in must be 1..=6, got {n_in}"));
+        }
+        if max_gates == 0 {
+            return Err("max_gates must be at least 1".to_string());
         }
         let mask = mask(n_in);
         if let Some(target) = targets.iter().find(|&&target| target & !mask != 0) {
@@ -235,6 +222,11 @@ mod tests {
         assert!(done && solved);
         assert!((reward - 0.95).abs() < 1e-12);
         assert_eq!(*e.signals.last().unwrap(), 0x6);
+    }
+
+    #[test]
+    fn rejects_zero_max_gates() {
+        assert!(Env::new(2, vec![0b0110], 0, 0.05, 1.0).is_err());
     }
 
     #[test]

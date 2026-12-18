@@ -277,7 +277,9 @@ Budget 10 slows learning (875 updates to 99%) but same final quality; 25 no chan
 - Gates vs Karnaugh at 3 inputs now reads −3.69 (greedy) instead of the earlier −3.14: Karnaugh now gets its own
   budget of 200 gates (before it shared the 15-gate budget and failed some targets, changing the compared set).
 
-## Contradictions with other report sections (not edited)
+## Contradictions with other report sections (resolved)
+
+All points below were fixed in the report after the cloud run; they are kept as a record.
 
 - 3.5 (Warunki zakończenia): "najwyżej kilkanaście kroków" — at 4/5 inputs episodes last up to 25/40 steps.
 - 3.6: the budget of 15 gates holds for 3 inputs only; 4 and 5 inputs use 25 and 40.

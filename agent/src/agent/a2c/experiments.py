@@ -49,7 +49,7 @@ QUEUE: list[tuple[str, str, list[str], list[int]]] = [
     ("E9", "max_gates=25", ["--max-gates", "25"], [0, 1]),
 ]
 
-# 4 inputs with the curriculum: the most promising 3-input variants again, with their own baseline (one seed each,
+# 4 inputs with the curriculum: the most promising 3-input variants again, with their own baseline (two seeds each,
 # FOUR_INPUT_UPDATES updates, evaluated on the first FOUR_INPUT_TEST_TARGETS targets of the 4-input test set)
 FOUR_INPUT_OPTIONS = ["--max-gates", "25", "--curriculum", "--curriculum-max-k", "12",
                       "--test-targets", "results/test_targets_n4.json"]
@@ -185,9 +185,8 @@ def main() -> None:
                 continue
             if not claim(os.path.join(args.results, "runs", "exp", name)):
                 continue
-            if n_in == 4:
-                options = FOUR_INPUT_OPTIONS + options
-            run_experiment(experiment, variant, options, seed, updates, n_in, args.results)
+            run_options = FOUR_INPUT_OPTIONS + options if n_in == 4 else options
+            run_experiment(experiment, variant, run_options, seed, updates, n_in, args.results)
     print("queue empty", flush=True)
 
 

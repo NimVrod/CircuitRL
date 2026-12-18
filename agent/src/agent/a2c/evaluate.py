@@ -144,7 +144,7 @@ def main() -> None:
     print("| method | solved | gates vs Karnaugh | ms per target |")
     print("|---|---|---|---|")
     for summary in summaries:
-        print(f"| {summary.method} | {summary.solved_pct:.0f}% | {summary.gates_vs_karnaugh:+.2f} | "
+        print(f"| {summary.method} | {summary.solved_pct:.1f}% | {summary.gates_vs_karnaugh:+.2f} | "
               f"{summary.ms_per_target:.1f} |")
 
     if args.summary_csv:
