@@ -56,10 +56,18 @@ FOUR_INPUT_OPTIONS = ["--max-gates", "25", "--curriculum", "--curriculum-max-k",
 FOUR_INPUT_UPDATES = 8000
 FOUR_INPUT_TEST_TARGETS = 100
 QUEUE_FOUR_INPUTS: list[tuple[str, str, list[str], list[int]]] = [
-    ("E10", "n4_default", [], [0]),
-    ("E10", "n4_gae0.95+shaping", ["--advantage", "gae", "--gae-lambda", "0.95", "--shaping"], [0]),
+    ("E10", "n4_default", [], [0, 1]),
+    ("E10", "n4_gae0.95+shaping", ["--advantage", "gae", "--gae-lambda", "0.95", "--shaping"], [0, 1]),
     ("E10", "n4_hidden=128", ["--hidden-size", "128"], [0]),
     ("E10", "n4_entropy=0.03", ["--entropy-coef", "0.03"], [0]),
+]
+
+# 3 inputs, longer: the best settings together against the baseline, COMBINED_UPDATES updates, 3 seeds each
+COMBINED_UPDATES = 10000
+QUEUE_COMBINED: list[tuple[str, str, list[str], list[int]]] = [
+    ("E11", "long_default", [], [0, 1, 2]),
+    ("E11", "long_entropy=0.03+gae0.95+shaping",
+     ["--entropy-coef", "0.03", "--advantage", "gae", "--gae-lambda", "0.95", "--shaping"], [0, 1, 2]),
 ]
 
 
@@ -161,11 +169,13 @@ def main() -> None:
     parser.add_argument("--results", default="results")
     parser.add_argument("--only", nargs="*", help="run only these experiments (e.g. E1 E2)")
     parser.add_argument("--four-inputs", action="store_true", help="run the 4-input queue instead")
+    parser.add_argument("--combined", action="store_true", help="run the long 3-input queue instead")
     args = parser.parse_args()
     torch.set_num_threads(1)
     experiments_csv = os.path.join(args.results, "experiments.csv")
-    queue = QUEUE_FOUR_INPUTS if args.four_inputs else QUEUE
-    n_in, updates = (4, FOUR_INPUT_UPDATES) if args.four_inputs else (3, BASELINE_UPDATES)
+    queue = QUEUE_FOUR_INPUTS if args.four_inputs else QUEUE_COMBINED if args.combined else QUEUE
+    n_in, updates = (4, FOUR_INPUT_UPDATES) if args.four_inputs else \
+        (3, COMBINED_UPDATES) if args.combined else (3, BASELINE_UPDATES)
     for experiment, variant, options, seeds in queue:
         if args.only and experiment not in args.only:
             continue

@@ -12,6 +12,8 @@ case $run in
   main_n5_warm)    args="--n-in 5 --max-gates 40 --curriculum --test-targets results/test_targets_n5.json --curriculum-max-k 16 --time-limit-hours 3.4 --init-from results/runs/main_n4/checkpoint.pt" ;;
   experiments3|experiments4) setsid nohup .venv/bin/python -m agent.a2c.experiments --four-inputs > $dir/worker.log 2>&1 < /dev/null &
                    echo $! > $dir/pid; exit 0 ;;
+  experiments5|experiments6) setsid nohup bash -c ".venv/bin/python -m agent.a2c.experiments --four-inputs; .venv/bin/python -m agent.a2c.experiments --combined" > $dir/worker.log 2>&1 < /dev/null &
+                   echo $! > $dir/pid; exit 0 ;;
   experiments*)    setsid nohup .venv/bin/python -m agent.a2c.experiments > $dir/worker.log 2>&1 < /dev/null &
                    echo $! > $dir/pid; exit 0 ;;
   *) echo "unknown run $run"; exit 1 ;;

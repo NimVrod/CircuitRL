@@ -40,3 +40,4 @@ Branch: a2c-v2-cloud (from a2c-v2). Push only there.
 - 00:56-01:00 container restart killed all jobs; resumed from checkpoints (lost <5 min of training per run)
 - 01:29 3-input queue (E1-E9, 49 runs) finished; E10 at 4 inputs started: n4_default, gae0.95+shaping, hidden=128, entropy=0.03 (seed 0, 8000 updates, eval on first 100 test targets)
 - 02:08 main_n4 finished at update 43700 (3.5 h); final eval on 200 targets done; main_n5_warm started 02:08. 3-input final = baseline seed 0 (run name n3_baseline_s0)
+- 02:55 added E10 seed 1 for n4_default and n4_gae0.95+shaping; E11 = 3-input 10000 updates, 3 seeds: long_default vs long_entropy=0.03+gae0.95+shaping (best two single changes at 3 and 4 inputs by sampled gates)
