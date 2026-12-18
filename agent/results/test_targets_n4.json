@@ -1,0 +1,1207 @@
+{
+ "n_in": 4,
+ "seed": 12345,
+ "max_circuit_gates": 8,
+ "targets": [
+  {
+   "target": "0x888f",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0xeee"
+  },
+  {
+   "target": "0x22f8",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0xaec"
+  },
+  {
+   "target": "0xf101",
+   "kind": "circuit",
+   "circuit_gates": 5,
+   "canonical": "0xefe"
+  },
+  {
+   "target": "0xffd5",
+   "kind": "circuit",
+   "circuit_gates": 7,
+   "canonical": "0x2a"
+  },
+  {
+   "target": "0x4b84",
+   "kind": "circuit",
+   "circuit_gates": 6,
+   "canonical": "0x28c6"
+  },
+  {
+   "target": "0x6fff",
+   "kind": "circuit",
+   "circuit_gates": 8,
+   "canonical": "0x6fff"
+  },
+  {
+   "target": "0x64a8",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x2ce0"
+  },
+  {
+   "target": "0xe76c",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x1893"
+  },
+  {
+   "target": "0xde97",
+   "kind": "circuit",
+   "circuit_gates": 8,
+   "canonical": "0x698"
+  },
+  {
+   "target": "0x2f61",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x1acb"
+  },
+  {
+   "target": "0x2130",
+   "kind": "circuit",
+   "circuit_gates": 6,
+   "canonical": "0x9a"
+  },
+  {
+   "target": "0x82a5",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x2dfa"
+  },
+  {
+   "target": "0xf69b",
+   "kind": "circuit",
+   "circuit_gates": 6,
+   "canonical": "0x692"
+  },
+  {
+   "target": "0xbcff",
+   "kind": "circuit",
+   "circuit_gates": 4,
+   "canonical": "0x282"
+  },
+  {
+   "target": "0x8abb",
+   "kind": "circuit",
+   "circuit_gates": 7,
+   "canonical": "0x8fa"
+  },
+  {
+   "target": "0xf7b7",
+   "kind": "circuit",
+   "circuit_gates": 8,
+   "canonical": "0x288"
+  },
+  {
+   "target": "0x2faf",
+   "kind": "circuit",
+   "circuit_gates": 8,
+   "canonical": "0x2aff"
+  },
+  {
+   "target": "0x86",
+   "kind": "circuit",
+   "circuit_gates": 6,
+   "canonical": "0x86"
+  },
+  {
+   "target": "0xdaa8",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x797"
+  },
+  {
+   "target": "0xf021",
+   "kind": "circuit",
+   "circuit_gates": 5,
+   "canonical": "0xbfe"
+  },
+  {
+   "target": "0x3320",
+   "kind": "circuit",
+   "circuit_gates": 6,
+   "canonical": "0xea"
+  },
+  {
+   "target": "0x5dc4",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x28ee"
+  },
+  {
+   "target": "0x36e4",
+   "kind": "circuit",
+   "circuit_gates": 8,
+   "canonical": "0x1be8"
+  },
+  {
+   "target": "0xf6cc",
+   "kind": "circuit",
+   "circuit_gates": 4,
+   "canonical": "0x387"
+  },
+  {
+   "target": "0xfb20",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x2bf"
+  },
+  {
+   "target": "0xd9ce",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x2d9"
+  },
+  {
+   "target": "0x1818",
+   "kind": "circuit",
+   "circuit_gates": 3,
+   "canonical": "0x3c0"
+  },
+  {
+   "target": "0x4346",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x3c6"
+  },
+  {
+   "target": "0xaf5a",
+   "kind": "circuit",
+   "circuit_gates": 4,
+   "canonical": "0xaa5"
+  },
+  {
+   "target": "0x2ab",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x2ab"
+  },
+  {
+   "target": "0x8421",
+   "kind": "circuit",
+   "circuit_gates": 3,
+   "canonical": "0x6ff6"
+  },
+  {
+   "target": "0x8397",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x3ce8"
+  },
+  {
+   "target": "0xeb46",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x6e3"
+  },
+  {
+   "target": "0x406",
+   "kind": "circuit",
+   "circuit_gates": 7,
+   "canonical": "0x1a"
+  },
+  {
+   "target": "0x505f",
+   "kind": "circuit",
+   "circuit_gates": 4,
+   "canonical": "0x3cf"
+  },
+  {
+   "target": "0xfca9",
+   "kind": "circuit",
+   "circuit_gates": 5,
+   "canonical": "0x356"
+  },
+  {
+   "target": "0x8bfd",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x9a8"
+  },
+  {
+   "target": "0x1555",
+   "kind": "circuit",
+   "circuit_gates": 3,
+   "canonical": "0x7f"
+  },
+  {
+   "target": "0x6c90",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x6898"
+  },
+  {
+   "target": "0xefff",
+   "kind": "circuit",
+   "circuit_gates": 3,
+   "canonical": "0x8"
+  },
+  {
+   "target": "0x5b79",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x1ef3"
+  },
+  {
+   "target": "0xfc1c",
+   "kind": "circuit",
+   "circuit_gates": 6,
+   "canonical": "0x3cb"
+  },
+  {
+   "target": "0xc66d",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x28d6"
+  },
+  {
+   "target": "0xa959",
+   "kind": "circuit",
+   "circuit_gates": 5,
+   "canonical": "0x1be4"
+  },
+  {
+   "target": "0xa68c",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x19f3"
+  },
+  {
+   "target": "0x6dee",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x6bee"
+  },
+  {
+   "target": "0x40be",
+   "kind": "circuit",
+   "circuit_gates": 6,
+   "canonical": "0x8f6"
+  },
+  {
+   "target": "0x4c55",
+   "kind": "circuit",
+   "circuit_gates": 5,
+   "canonical": "0x8bb"
+  },
+  {
+   "target": "0x1f97",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x19f7"
+  },
+  {
+   "target": "0x4833",
+   "kind": "circuit",
+   "circuit_gates": 8,
+   "canonical": "0x1991"
+  },
+  {
+   "target": "0x2de1",
+   "kind": "circuit",
+   "circuit_gates": 4,
+   "canonical": "0x2de1"
+  },
+  {
+   "target": "0x997c",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x2cd1"
+  },
+  {
+   "target": "0xda5a",
+   "kind": "circuit",
+   "circuit_gates": 7,
+   "canonical": "0x1999"
+  },
+  {
+   "target": "0x7733",
+   "kind": "circuit",
+   "circuit_gates": 6,
+   "canonical": "0xaff"
+  },
+  {
+   "target": "0x9",
+   "kind": "circuit",
+   "circuit_gates": 3,
+   "canonical": "0x9"
+  },
+  {
+   "target": "0x10",
+   "kind": "circuit",
+   "circuit_gates": 4,
+   "canonical": "0x2"
+  },
+  {
+   "target": "0xd209",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x2df6"
+  },
+  {
+   "target": "0xf533",
+   "kind": "circuit",
+   "circuit_gates": 8,
+   "canonical": "0xaca"
+  },
+  {
+   "target": "0xf035",
+   "kind": "circuit",
+   "circuit_gates": 7,
+   "canonical": "0xafc"
+  },
+  {
+   "target": "0x173f",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x77f"
+  },
+  {
+   "target": "0x7699",
+   "kind": "circuit",
+   "circuit_gates": 6,
+   "canonical": "0x3ccb"
+  },
+  {
+   "target": "0x95a5",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x2df0"
+  },
+  {
+   "target": "0x4360",
+   "kind": "circuit",
+   "circuit_gates": 8,
+   "canonical": "0x6a4"
+  },
+  {
+   "target": "0x2b3f",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0xbbf"
+  },
+  {
+   "target": "0xc4c8",
+   "kind": "circuit",
+   "circuit_gates": 5,
+   "canonical": "0x9ff"
+  },
+  {
+   "target": "0x4f97",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x29df"
+  },
+  {
+   "target": "0x719c",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x2bc6"
+  },
+  {
+   "target": "0xeddd",
+   "kind": "circuit",
+   "circuit_gates": 6,
+   "canonical": "0x6a"
+  },
+  {
+   "target": "0xf7c6",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x389"
+  },
+  {
+   "target": "0x3256",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x3da"
+  },
+  {
+   "target": "0xa659",
+   "kind": "circuit",
+   "circuit_gates": 4,
+   "canonical": "0x2dd2"
+  },
+  {
+   "target": "0x9d6e",
+   "kind": "circuit",
+   "circuit_gates": 5,
+   "canonical": "0x28c3"
+  },
+  {
+   "target": "0x459f",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0xbb7"
+  },
+  {
+   "target": "0xb478",
+   "kind": "circuit",
+   "circuit_gates": 6,
+   "canonical": "0x28d7"
+  },
+  {
+   "target": "0xd3f0",
+   "kind": "circuit",
+   "circuit_gates": 7,
+   "canonical": "0x8f3"
+  },
+  {
+   "target": "0x4109",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x285"
+  },
+  {
+   "target": "0xc9ce",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x2ed"
+  },
+  {
+   "target": "0x28c0",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x28c0"
+  },
+  {
+   "target": "0x787c",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x3cdc"
+  },
+  {
+   "target": "0xeeb7",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x258"
+  },
+  {
+   "target": "0x1d73",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x179b"
+  },
+  {
+   "target": "0x28b7",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x289f"
+  },
+  {
+   "target": "0x4cb3",
+   "kind": "circuit",
+   "circuit_gates": 5,
+   "canonical": "0x2ad5"
+  },
+  {
+   "target": "0x67bf",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x3ddf"
+  },
+  {
+   "target": "0xd97d",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x18a2"
+  },
+  {
+   "target": "0xfa3",
+   "kind": "circuit",
+   "circuit_gates": 8,
+   "canonical": "0xaf3"
+  },
+  {
+   "target": "0xdcbf",
+   "kind": "circuit",
+   "circuit_gates": 8,
+   "canonical": "0x2c4"
+  },
+  {
+   "target": "0xa5a0",
+   "kind": "circuit",
+   "circuit_gates": 6,
+   "canonical": "0xff3"
+  },
+  {
+   "target": "0x11a0",
+   "kind": "circuit",
+   "circuit_gates": 8,
+   "canonical": "0x388"
+  },
+  {
+   "target": "0x7437",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0xbdb"
+  },
+  {
+   "target": "0xb998",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x7f1"
+  },
+  {
+   "target": "0x164f",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x67b"
+  },
+  {
+   "target": "0x5302",
+   "kind": "circuit",
+   "circuit_gates": 6,
+   "canonical": "0x38a"
+  },
+  {
+   "target": "0x62c9",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x2ce1"
+  },
+  {
+   "target": "0x1e07",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x2bd"
+  },
+  {
+   "target": "0xcd70",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0xbe3"
+  },
+  {
+   "target": "0xcffa",
+   "kind": "circuit",
+   "circuit_gates": 6,
+   "canonical": "0x189"
+  },
+  {
+   "target": "0xc396",
+   "kind": "circuit",
+   "circuit_gates": 3,
+   "canonical": "0x1ee1"
+  },
+  {
+   "target": "0x77aa",
+   "kind": "circuit",
+   "circuit_gates": 4,
+   "canonical": "0x3cfc"
+  },
+  {
+   "target": "0x55a",
+   "kind": "circuit",
+   "circuit_gates": 4,
+   "canonical": "0x33c"
+  },
+  {
+   "target": "0xa254",
+   "kind": "circuit",
+   "circuit_gates": 8,
+   "canonical": "0x2ff1"
+  },
+  {
+   "target": "0x95f5",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x28cc"
+  },
+  {
+   "target": "0xfa0f",
+   "kind": "circuit",
+   "circuit_gates": 5,
+   "canonical": "0x3cc"
+  },
+  {
+   "target": "0x40a",
+   "kind": "circuit",
+   "circuit_gates": 7,
+   "canonical": "0x2c"
+  },
+  {
+   "target": "0xfc5a",
+   "kind": "circuit",
+   "circuit_gates": 8,
+   "canonical": "0x399"
+  },
+  {
+   "target": "0x3fbf",
+   "kind": "circuit",
+   "circuit_gates": 6,
+   "canonical": "0x2fff"
+  },
+  {
+   "target": "0xc941",
+   "kind": "circuit",
+   "circuit_gates": 6,
+   "canonical": "0x1bee"
+  },
+  {
+   "target": "0x30a7",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x9ad"
+  },
+  {
+   "target": "0xd675",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x289a"
+  },
+  {
+   "target": "0xd2d2",
+   "kind": "circuit",
+   "circuit_gates": 3,
+   "canonical": "0xaf5"
+  },
+  {
+   "target": "0x6c26",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x2bc4"
+  },
+  {
+   "target": "0xa165",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x2df8"
+  },
+  {
+   "target": "0x25ff",
+   "kind": "circuit",
+   "circuit_gates": 4,
+   "canonical": "0x19ff"
+  },
+  {
+   "target": "0xf56c",
+   "kind": "circuit",
+   "circuit_gates": 7,
+   "canonical": "0x9a3"
+  },
+  {
+   "target": "0x2f",
+   "kind": "circuit",
+   "circuit_gates": 5,
+   "canonical": "0x2f"
+  },
+  {
+   "target": "0x54f",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x23f"
+  },
+  {
+   "target": "0xf10f",
+   "kind": "circuit",
+   "circuit_gates": 8,
+   "canonical": "0xef0"
+  },
+  {
+   "target": "0x4a4a",
+   "kind": "circuit",
+   "circuit_gates": 6,
+   "canonical": "0xaf0"
+  },
+  {
+   "target": "0xaa75",
+   "kind": "circuit",
+   "circuit_gates": 6,
+   "canonical": "0xbf0"
+  },
+  {
+   "target": "0x8e39",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x29bc"
+  },
+  {
+   "target": "0xc0d2",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0xefb"
+  },
+  {
+   "target": "0xbabd",
+   "kind": "circuit",
+   "circuit_gates": 7,
+   "canonical": "0x1ac"
+  },
+  {
+   "target": "0xc2a2",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x1bf3"
+  },
+  {
+   "target": "0xd206",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x2df9"
+  },
+  {
+   "target": "0x51bf",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0xbf7"
+  },
+  {
+   "target": "0x42eb",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x18f9"
+  },
+  {
+   "target": "0x46de",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x1abe"
+  },
+  {
+   "target": "0x3cc4",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x3cc4"
+  },
+  {
+   "target": "0xe831",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x17ae"
+  },
+  {
+   "target": "0x12f1",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x6ab"
+  },
+  {
+   "target": "0xcfa4",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x6a7"
+  },
+  {
+   "target": "0xbf0f",
+   "kind": "circuit",
+   "circuit_gates": 5,
+   "canonical": "0x8aa"
+  },
+  {
+   "target": "0xdca8",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x3d7"
+  },
+  {
+   "target": "0x1810",
+   "kind": "circuit",
+   "circuit_gates": 8,
+   "canonical": "0x380"
+  },
+  {
+   "target": "0x6a6f",
+   "kind": "circuit",
+   "circuit_gates": 8,
+   "canonical": "0x3cdd"
+  },
+  {
+   "target": "0xa7fd",
+   "kind": "circuit",
+   "circuit_gates": 6,
+   "canonical": "0x9a0"
+  },
+  {
+   "target": "0x5a80",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x2cc0"
+  },
+  {
+   "target": "0x51ee",
+   "kind": "circuit",
+   "circuit_gates": 8,
+   "canonical": "0xbfc"
+  },
+  {
+   "target": "0xa791",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x1be2"
+  },
+  {
+   "target": "0x8155",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x6eea"
+  },
+  {
+   "target": "0xc22c",
+   "kind": "circuit",
+   "circuit_gates": 4,
+   "canonical": "0x3cd7"
+  },
+  {
+   "target": "0xc228",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x3dd7"
+  },
+  {
+   "target": "0x5a44",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0xae4"
+  },
+  {
+   "target": "0xb2c8",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x199f"
+  },
+  {
+   "target": "0xc9bb",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x7a8"
+  },
+  {
+   "target": "0xf648",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x9b7"
+  },
+  {
+   "target": "0x3503",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x29b"
+  },
+  {
+   "target": "0x402",
+   "kind": "circuit",
+   "circuit_gates": 6,
+   "canonical": "0x18"
+  },
+  {
+   "target": "0x61f7",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x29bf"
+  },
+  {
+   "target": "0xa69a",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x18e7"
+  },
+  {
+   "target": "0xd1e3",
+   "kind": "circuit",
+   "circuit_gates": 8,
+   "canonical": "0x9f8"
+  },
+  {
+   "target": "0x41c1",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x899"
+  },
+  {
+   "target": "0xfef0",
+   "kind": "circuit",
+   "circuit_gates": 7,
+   "canonical": "0x1f"
+  },
+  {
+   "target": "0x95c0",
+   "kind": "circuit",
+   "circuit_gates": 4,
+   "canonical": "0x2ddd"
+  },
+  {
+   "target": "0x5ffa",
+   "kind": "circuit",
+   "circuit_gates": 6,
+   "canonical": "0x3ffc"
+  },
+  {
+   "target": "0x8024",
+   "kind": "circuit",
+   "circuit_gates": 8,
+   "canonical": "0x6ffb"
+  },
+  {
+   "target": "0x9fff",
+   "kind": "circuit",
+   "circuit_gates": 7,
+   "canonical": "0x880"
+  },
+  {
+   "target": "0x632e",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x19f2"
+  },
+  {
+   "target": "0x9ff6",
+   "kind": "circuit",
+   "circuit_gates": 4,
+   "canonical": "0x1881"
+  },
+  {
+   "target": "0x6931",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x28c7"
+  },
+  {
+   "target": "0x7c73",
+   "kind": "circuit",
+   "circuit_gates": 7,
+   "canonical": "0x2ded"
+  },
+  {
+   "target": "0x8112",
+   "kind": "circuit",
+   "circuit_gates": 8,
+   "canonical": "0x7eeb"
+  },
+  {
+   "target": "0x76c9",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x3ce9"
+  },
+  {
+   "target": "0x9915",
+   "kind": "circuit",
+   "circuit_gates": 8,
+   "canonical": "0x3cec"
+  },
+  {
+   "target": "0xaeae",
+   "kind": "circuit",
+   "circuit_gates": 4,
+   "canonical": "0xaf"
+  },
+  {
+   "target": "0xc125",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x3dea"
+  },
+  {
+   "target": "0x6af0",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x6aca"
+  },
+  {
+   "target": "0x3373",
+   "kind": "circuit",
+   "circuit_gates": 4,
+   "canonical": "0x2ff"
+  },
+  {
+   "target": "0x1203",
+   "kind": "circuit",
+   "circuit_gates": 5,
+   "canonical": "0x2d"
+  },
+  {
+   "target": "0x5c19",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0xad9"
+  },
+  {
+   "target": "0x3fb0",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x2cfc"
+  },
+  {
+   "target": "0x9775",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x688a"
+  },
+  {
+   "target": "0x5545",
+   "kind": "circuit",
+   "circuit_gates": 8,
+   "canonical": "0xef"
+  },
+  {
+   "target": "0x1416",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x13c"
+  },
+  {
+   "target": "0x5248",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x6e0"
+  },
+  {
+   "target": "0x7470",
+   "kind": "circuit",
+   "circuit_gates": 6,
+   "canonical": "0xaea"
+  },
+  {
+   "target": "0x55b2",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0xbf2"
+  },
+  {
+   "target": "0xfdec",
+   "kind": "circuit",
+   "circuit_gates": 7,
+   "canonical": "0x1b"
+  },
+  {
+   "target": "0x9bff",
+   "kind": "circuit",
+   "circuit_gates": 5,
+   "canonical": "0x8a0"
+  },
+  {
+   "target": "0x8423",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x6ef6"
+  },
+  {
+   "target": "0xf044",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0xbfb"
+  },
+  {
+   "target": "0x2300",
+   "kind": "circuit",
+   "circuit_gates": 5,
+   "canonical": "0x8a"
+  },
+  {
+   "target": "0xceb3",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x7b0"
+  },
+  {
+   "target": "0xffb6",
+   "kind": "circuit",
+   "circuit_gates": 8,
+   "canonical": "0x29"
+  },
+  {
+   "target": "0xd22f",
+   "kind": "circuit",
+   "circuit_gates": 8,
+   "canonical": "0x2dd0"
+  },
+  {
+   "target": "0x3382",
+   "kind": "circuit",
+   "circuit_gates": 5,
+   "canonical": "0x8f2"
+  },
+  {
+   "target": "0xeb20",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x6bf"
+  },
+  {
+   "target": "0x87ba",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x28d9"
+  },
+  {
+   "target": "0x422a",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x1780"
+  },
+  {
+   "target": "0xcf6f",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x8a2"
+  },
+  {
+   "target": "0xfca6",
+   "kind": "circuit",
+   "circuit_gates": 4,
+   "canonical": "0x359"
+  },
+  {
+   "target": "0x684c",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x2cc4"
+  },
+  {
+   "target": "0x3e95",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x2dd9"
+  },
+  {
+   "target": "0x30fc",
+   "kind": "circuit",
+   "circuit_gates": 3,
+   "canonical": "0xafa"
+  },
+  {
+   "target": "0x49db",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x29bd"
+  },
+  {
+   "target": "0x5a77",
+   "kind": "circuit",
+   "circuit_gates": 7,
+   "canonical": "0x1bf5"
+  },
+  {
+   "target": "0x4093",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x893"
+  },
+  {
+   "target": "0xa948",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x1be7"
+  },
+  {
+   "target": "0x76e8",
+   "kind": "uniform",
+   "circuit_gates": null,
+   "canonical": "0x3ee8"
+  },
+  {
+   "target": "0x3777",
+   "kind": "circuit",
+   "circuit_gates": 7,
+   "canonical": "0x7ff"
+  }
+ ]
+}

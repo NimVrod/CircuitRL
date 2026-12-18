@@ -1,0 +1,11 @@
+01:00:09 start E8__episodes=32__s1
+01:08:31 done E8__episodes=32__s1: greedy 100% -3.25, sampled 100% -3.42
+01:08:31 start E8__lr=3e-3__s0
+01:13:04 done E8__lr=3e-3__s0: greedy 100% -2.75, sampled 100% -3.22
+01:13:04 start E8__lr=3e-3__s1
+01:17:40 done E8__lr=3e-3__s1: greedy 100% -3.47, sampled 100% -3.58
+01:17:40 start E9__max_gates=10__s1
+01:22:09 done E9__max_gates=10__s1: greedy 100% -3.42, sampled 100% -3.69
+01:22:09 start E9__max_gates=25__s1
+01:27:54 done E9__max_gates=25__s1: greedy 100% -3.06, sampled 100% -3.61
+queue empty
