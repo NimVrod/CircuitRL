@@ -1,14 +1,16 @@
-"""Shannon decomposition: builds an n-input target with a model trained for fewer inputs.
+"""Shannon/Davio decomposition: builds an n-input target with models trained for fewer inputs.
 
-f = x_v ? f1 : f0, where f0 and f1 (the cofactors) do not depend on input x_v. Both cofactors are built one after
+Shannon split: f = x_v ? f1 : f0, where f0 and f1 (the cofactors) do not depend on input x_v. Both are built one after
 the other in the n-input env, then joined with at most 3 gates: f = f0 XOR (x_v AND (f0 XOR f1)) (fewer when a
-cofactor is constant). With one split level the cofactors are built by the (n-1)-input policy; with two levels each
-cofactor is split again on another input and its cofactors are built by the (n-2)-input policy.
+cofactor is constant). Davio split (--davio): builds f0 and the difference f0 XOR f1 instead, joined with 2 gates.
+Each part is split again (--levels) or built by the policy for the inputs left (n - number of splits); without a
+model (--model none) splitting goes on until one input is left.
 
 The policy only sees the signals that do not depend on the split inputs (projected to its own number of inputs) and
 only scores the legal gates whose output does not depend on them, so it plays the same game it was trained on; the
-gates it builds for one cofactor can be reused for the next. Every choice of split inputs can be tried; the best
-circuit over all attempts counts.
+gates it builds for one part can be reused for the next. Either the same split is used at every node of a level and
+every choice of inputs (and kinds) is tried, or the planner (--planner) chooses for each node from estimated gate
+counts. The best circuit over all attempts counts; --prune counts it without gates the target does not depend on.
 """
 
 import argparse

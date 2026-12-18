@@ -63,3 +63,9 @@ decomposition_n3model_n4_davio_pruned,4,,Karnaugh,200,100.0,0.0,0.19
 decomposition_n3model_n4_davio_pruned,4,,decomposition greedy,200,100.0,-7.035,18.38
 decomposition_n3model_n4_davio_pruned,4,,decomposition sampled,200,100.0,-7.245,71.42
 decomposition_n3model_n4_davio_pruned,4,,random search,200,8.0,-2.188,71.8
+planner_n5n3models_davio_pruned,5,,Karnaugh,200,100.0,0.0,0.87
+planner_n5n3models_davio_pruned,5,,decomposition planned,200,100.0,-12.44,105.89
+planner_n5n3models_davio_pruned,5,,random search,200,0.5,-5.0,107.89
+planner_davio_tree_pruned,5,,Karnaugh,200,100.0,0.0,0.54
+planner_davio_tree_pruned,5,,decomposition planned,200,100.0,-11.455,3.22
+planner_davio_tree_pruned,5,,random search,200,0.5,-5.0,4.02

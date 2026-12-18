@@ -1,0 +1,13 @@
+Planner at 5 inputs (--levels 4 --davio --prune --planner --sampled-episodes 0), 200 test targets, leaves built by
+different 3-input models from the overnight experiments (results/runs/exp/<run>/checkpoint.pt):
+baseline__default__s0                         | decomposition planned | 100.0% | -12.40 | 28.9 |
+baseline__default__s1                         | decomposition planned | 100.0% | -12.38 | 30.8 |
+baseline__default__s2                         | decomposition planned | 100.0% | -12.40 | 30.3 |
+E11__long_default__s0                         | decomposition planned | 100.0% | -12.38 | 26.3 |
+E11__long_default__s1                         | decomposition planned | 100.0% | -12.44 | 22.5 |
+E11__long_default__s2                         | decomposition planned | 100.0% | -12.45 | 23.1 |
+E11__long_entropy=0.03+gae0.95+shaping__s0    | decomposition planned | 100.0% | -12.44 | 29.3 |
+E2__hidden=256__s0                            | decomposition planned | 100.0% | -12.44 | 48.0 |
+E4__gae0.95+shaping__s0                       | decomposition planned | 100.0% | -12.39 | 30.0 |
+E9__max_gates=10__s0                          | decomposition planned | 100.0% | -12.25 | 33.6 |
+no model (--model none)                       | decomposition planned | 100.0% | -11.46 | 3.2 |
