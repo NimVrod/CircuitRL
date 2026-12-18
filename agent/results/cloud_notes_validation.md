@@ -7,3 +7,5 @@
 
 ## Timeline (UTC)
 - 12:36 started main_n3_s0..s2, main_n4_s0/s1, main_n5_scratch_s0/s1
+- 12:55 main_n3_s0..s2 finished (3000 updates each)
+- 13:02 user asked to skip 5 inputs for now: stopped main_n5_scratch_s0/s1 (checkpoints kept, resumable); warm-start runs will not be started; no longer running watchdog.sh (it would restart the 5-input runs), only restarting the 4-input runs by hand if they die

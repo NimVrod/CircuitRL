@@ -1,0 +1,25 @@
+run,n_in,update,method,n_targets,solved_pct,gates_vs_karnaugh,ms_per_target
+main_n4_s0,4,8687,Karnaugh,100,100.0,0.0,0.22
+main_n4_s0,4,8687,A2C greedy,100,94.0,-1.947,9.48
+main_n4_s0,4,8687,A2C sampled,100,100.0,-3.6,146.6
+main_n4_s0,4,8687,random search,100,28.0,5.321,146.71
+main_n4_s1,4,8711,Karnaugh,100,100.0,0.0,0.21
+main_n4_s1,4,8711,A2C greedy,100,98.0,-1.878,8.04
+main_n4_s1,4,8711,A2C sampled,100,100.0,-3.65,129.6
+main_n4_s1,4,8711,random search,100,22.0,6.136,129.73
+main_n5_scratch_s0,5,366,Karnaugh,100,100.0,0.0,0.6
+main_n5_scratch_s0,5,366,A2C greedy,100,0.0,nan,41.78
+main_n5_scratch_s0,5,366,A2C sampled,100,0.0,nan,922.94
+main_n5_scratch_s0,5,366,random search,100,9.0,8.444,923.42
+main_n5_scratch_s1,5,371,Karnaugh,100,100.0,0.0,0.57
+main_n5_scratch_s1,5,371,A2C greedy,100,0.0,nan,43.71
+main_n5_scratch_s1,5,371,A2C sampled,100,1.0,33.0,935.09
+main_n5_scratch_s1,5,371,random search,100,10.0,12.4,935.5
+main_n4_s0,4,18846,Karnaugh,100,100.0,0.0,0.18
+main_n4_s0,4,18846,A2C greedy,100,97.0,-2.412,6.86
+main_n4_s0,4,18846,A2C sampled,100,100.0,-3.77,108.31
+main_n4_s0,4,18846,random search,100,24.0,5.083,108.43
+main_n4_s1,4,19181,Karnaugh,100,100.0,0.0,0.19
+main_n4_s1,4,19181,A2C greedy,100,98.0,-2.367,6.84
+main_n4_s1,4,19181,A2C sampled,100,100.0,-3.71,108.17
+main_n4_s1,4,19181,random search,100,19.0,4.263,108.28
