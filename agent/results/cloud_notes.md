@@ -38,3 +38,4 @@ Branch: a2c-v2-cloud (from a2c-v2). Push only there.
 - experiments: log every 25 updates; "first full solve" = first log window (400 episodes) with sampled solve rate >= 99%
 - main runs started before the reviewer finished (to save time); restart if reviewer finds a training bug
 - 00:56-01:00 container restart killed all jobs; resumed from checkpoints (lost <5 min of training per run)
+- 01:29 3-input queue (E1-E9, 49 runs) finished; E10 at 4 inputs started: n4_default, gae0.95+shaping, hidden=128, entropy=0.03 (seed 0, 8000 updates, eval on first 100 test targets)

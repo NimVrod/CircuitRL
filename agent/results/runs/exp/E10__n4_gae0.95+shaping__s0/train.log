@@ -1,0 +1,34 @@
+update    25 | sampled: solved   8%, mean gates 10.3 | greedy on 20 train targets: solved   0%, mean gates  nan | entropy 1.00, value loss 0.142 | k 2 |    15 s
+update    50 | sampled: solved   4%, mean gates  6.1 | greedy on 20 train targets: solved   0%, mean gates  nan | entropy 1.00, value loss 0.083 | k 2 |    34 s
+update    75 | sampled: solved   6%, mean gates  7.7 | greedy on 20 train targets: solved   0%, mean gates  nan | entropy 1.00, value loss 0.062 | k 2 |    53 s
+update   100 | sampled: solved   6%, mean gates  6.5 | greedy on 20 train targets: solved   0%, mean gates  nan | entropy 0.99, value loss 0.053 | k 2 |    72 s
+update   125 | sampled: solved   5%, mean gates  6.5 | greedy on 20 train targets: solved   0%, mean gates  nan | entropy 1.00, value loss 0.043 | k 2 |    92 s
+update   150 | sampled: solved   6%, mean gates  7.3 | greedy on 20 train targets: solved   0%, mean gates  nan | entropy 0.99, value loss 0.050 | k 2 |   111 s
+update   175 | sampled: solved   5%, mean gates  9.7 | greedy on 20 train targets: solved   0%, mean gates  nan | entropy 0.99, value loss 0.048 | k 2 |   128 s
+update   200 | sampled: solved   7%, mean gates  5.3 | greedy on 20 train targets: solved   0%, mean gates  nan | entropy 0.99, value loss 0.056 | k 2 |   142 s
+update   225 | sampled: solved  10%, mean gates  8.0 | greedy on 20 train targets: solved   5%, mean gates  4.0 | entropy 0.99, value loss 0.064 | k 2 |   156 s
+update   250 | sampled: solved  11%, mean gates  6.6 | greedy on 20 train targets: solved   5%, mean gates  2.0 | entropy 0.98, value loss 0.073 | k 2 |   169 s
+update   275 | sampled: solved  10%, mean gates  8.4 | greedy on 20 train targets: solved   0%, mean gates  nan | entropy 0.96, value loss 0.071 | k 2 |   183 s
+update   300 | sampled: solved  17%, mean gates  8.2 | greedy on 20 train targets: solved  10%, mean gates  1.5 | entropy 0.94, value loss 0.109 | k 2 |   196 s
+update   325 | sampled: solved  35%, mean gates  7.0 | greedy on 20 train targets: solved  30%, mean gates  2.7 | entropy 0.89, value loss 0.203 | k 2 |   209 s
+update   350 | sampled: solved  72%, mean gates  5.2 | greedy on 20 train targets: solved  35%, mean gates  4.3 | entropy 0.70, value loss 0.360 | k 2 |   215 s
+update 368: curriculum k raised to 3
+update   375 | sampled: solved  84%, mean gates  4.9 | greedy on 20 train targets: solved  50%, mean gates  5.0 | entropy 0.51, value loss 0.302 | k 3 |   220 s
+update 394: curriculum k raised to 4
+update   400 | sampled: solved  87%, mean gates  4.7 | greedy on 20 train targets: solved  50%, mean gates  6.7 | entropy 0.44, value loss 0.292 | k 4 |   224 s
+update   425 | sampled: solved  81%, mean gates  6.1 | greedy on 20 train targets: solved  45%, mean gates  4.9 | entropy 0.45, value loss 0.336 | k 4 |   229 s
+update   450 | sampled: solved  86%, mean gates  5.8 | greedy on 20 train targets: solved  55%, mean gates  7.0 | entropy 0.40, value loss 0.287 | k 4 |   234 s
+update   475 | sampled: solved  82%, mean gates  5.2 | greedy on 20 train targets: solved  45%, mean gates  4.3 | entropy 0.40, value loss 0.321 | k 4 |   239 s
+update   500 | sampled: solved  80%, mean gates  5.6 | greedy on 20 train targets: solved  55%, mean gates  5.5 | entropy 0.41, value loss 0.313 | k 4 |   245 s
+update   525 | sampled: solved  85%, mean gates  5.7 | greedy on 20 train targets: solved  65%, mean gates  9.8 | entropy 0.37, value loss 0.312 | k 4 |   250 s
+update 542: curriculum k raised to 5
+update   550 | sampled: solved  83%, mean gates  5.6 | greedy on 20 train targets: solved  60%, mean gates  6.7 | entropy 0.36, value loss 0.303 | k 5 |   255 s
+update   575 | sampled: solved  78%, mean gates  5.7 | greedy on 20 train targets: solved  60%, mean gates  6.8 | entropy 0.37, value loss 0.326 | k 5 |   261 s
+update   600 | sampled: solved  72%, mean gates  6.0 | greedy on 20 train targets: solved  65%, mean gates  8.1 | entropy 0.38, value loss 0.320 | k 5 |   267 s
+update   625 | sampled: solved  82%, mean gates  6.8 | greedy on 20 train targets: solved  60%, mean gates  6.8 | entropy 0.36, value loss 0.314 | k 5 |   273 s
+update   650 | sampled: solved  86%, mean gates  6.4 | greedy on 20 train targets: solved  60%, mean gates  7.0 | entropy 0.35, value loss 0.286 | k 5 |   278 s
+update   675 | sampled: solved  82%, mean gates  6.1 | greedy on 20 train targets: solved  60%, mean gates  6.0 | entropy 0.35, value loss 0.308 | k 5 |   284 s
+update   700 | sampled: solved  83%, mean gates  6.0 | greedy on 20 train targets: solved  65%, mean gates  7.5 | entropy 0.33, value loss 0.310 | k 5 |   289 s
+update   725 | sampled: solved  84%, mean gates  5.9 | greedy on 20 train targets: solved  70%, mean gates  8.3 | entropy 0.34, value loss 0.309 | k 5 |   294 s
+update   750 | sampled: solved  85%, mean gates  5.9 | greedy on 20 train targets: solved  70%, mean gates  8.5 | entropy 0.33, value loss 0.296 | k 5 |   299 s
+update 766: curriculum k raised to 6

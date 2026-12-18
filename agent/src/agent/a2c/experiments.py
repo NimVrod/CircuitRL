@@ -55,7 +55,12 @@ FOUR_INPUT_OPTIONS = ["--max-gates", "25", "--curriculum", "--curriculum-max-k",
                       "--test-targets", "results/test_targets_n4.json"]
 FOUR_INPUT_UPDATES = 8000
 FOUR_INPUT_TEST_TARGETS = 100
-QUEUE_FOUR_INPUTS: list[tuple[str, str, list[str], list[int]]] = []
+QUEUE_FOUR_INPUTS: list[tuple[str, str, list[str], list[int]]] = [
+    ("E10", "n4_default", [], [0]),
+    ("E10", "n4_gae0.95+shaping", ["--advantage", "gae", "--gae-lambda", "0.95", "--shaping"], [0]),
+    ("E10", "n4_hidden=128", ["--hidden-size", "128"], [0]),
+    ("E10", "n4_entropy=0.03", ["--entropy-coef", "0.03"], [0]),
+]
 
 
 def run_name(experiment: str, variant: str, seed: int) -> str:

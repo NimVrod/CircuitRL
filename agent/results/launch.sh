@@ -10,6 +10,8 @@ case $run in
   main_n5_scratch) args="--n-in 5 --max-gates 40 --curriculum --test-targets results/test_targets_n5.json --curriculum-max-k 16 --time-limit-hours 7.0" ;;
   main_n4)         args="--n-in 4 --max-gates 25 --curriculum --test-targets results/test_targets_n4.json --curriculum-max-k 12 --time-limit-hours 3.5" ;;
   main_n5_warm)    args="--n-in 5 --max-gates 40 --curriculum --test-targets results/test_targets_n5.json --curriculum-max-k 16 --time-limit-hours 3.4 --init-from results/runs/main_n4/checkpoint.pt" ;;
+  experiments3|experiments4) setsid nohup .venv/bin/python -m agent.a2c.experiments --four-inputs > $dir/worker.log 2>&1 < /dev/null &
+                   echo $! > $dir/pid; exit 0 ;;
   experiments*)    setsid nohup .venv/bin/python -m agent.a2c.experiments > $dir/worker.log 2>&1 < /dev/null &
                    echo $! > $dir/pid; exit 0 ;;
   *) echo "unknown run $run"; exit 1 ;;
